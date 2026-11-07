@@ -125,7 +125,7 @@ También se corrigió visualmente la navegación lateral de la pantalla de creac
 ## Uso de IA:
 
 He utilizado IA como apoyo para organizar componentes y realizar varios ajustes visuales.
-El detalle está en el archivo [`ORBITA2.md`](ORBITA2.md) en el punto 5-Revisión del diseño y organización de componentes:
+El detalle está en el punto 5, «Revisión del diseño y organización de componentes», del archivo [CHANGELOG.md](CHANGELOG.md#5-revisión-del-diseño-y-organización-de-componentes).
 
 
 ## Lo que ha quedado pendiente:
