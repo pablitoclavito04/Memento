@@ -4,8 +4,9 @@
 
 | Qué | Enlace |
 |---|---|
-| Archivo de Figma (versión "Entrega Órbita 2") | |
-| Prototipo del mockup |https://www.figma.com/proto/uZ3e3QeUTAd20Y5Rz2PAVp/Mockup?node-id=59-1590&t=ho5uARPCP9kxCHPP-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=59%3A1590&show-proto-sidebar=1 |
+| Archivo de Figma (Mockup) | https://www.figma.com/design/uZ3e3QeUTAd20Y5Rz2PAVp/Mockup?node-id=0-1&p=f&t=1kL9NNRnGFXBMErF-0 |
+| Archivo de Figma (Guía de estilo) | https://www.figma.com/design/vVABDLa5WE39g6ro31ITc6/WireFrame-Memento?node-id=300-22&p=f&t=enbvoDtnJetKDWCM-0 |
+| Prototipo del mockup | https://www.figma.com/proto/uZ3e3QeUTAd20Y5Rz2PAVp/Mockup?node-id=59-1590&t=ho5uARPCP9kxCHPP-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=59%3A1590&show-proto-sidebar=1 |
 
 
 
@@ -13,11 +14,11 @@
 
 | Entregable | Página y sección del archivo |
 |---|---|
-| Componentes | |
-| Mockups del happy path | |
-| Pantalla principal en el segundo ancho | |
-| Pantallas en modo oscuro | |
-| Guía de estilo | |
+| Componentes | Se encuentra en la carpeta "Proyecto Memento" dentro del archivo Figma Design "Mockup". Enlace directo: https://www.figma.com/design/uZ3e3QeUTAd20Y5Rz2PAVp/Mockup?node-id=59-867&p=f&t=1kL9NNRnGFXBMErF-0 |
+| Mockups del happy path | Se encuentra en la carpeta "Proyecto Memento" dentro del archivo Figma Design "Mockup". Enlace directo: https://www.figma.com/design/uZ3e3QeUTAd20Y5Rz2PAVp/Mockup?node-id=0-1&p=f&t=1kL9NNRnGFXBMErF-0 |
+| Pantalla principal en el segundo ancho | Se encuentra entre la pantalla principal de modo escritorio en modo oscuro y la pantalla de perfil de modo escritorio en modo claro. Enlace directo: https://www.figma.com/design/uZ3e3QeUTAd20Y5Rz2PAVp/Mockup?node-id=0-1&p=f&t=1kL9NNRnGFXBMErF-0 |
+| Pantallas en modo oscuro | Se encuentran justo a la derecha de las pantallas en modo claro. Enlace directo: https://www.figma.com/design/uZ3e3QeUTAd20Y5Rz2PAVp/Mockup?node-id=0-1&p=f&t=1kL9NNRnGFXBMErF-0 |
+| Guía de estilo | Se encuentra en la carpeta "Proyecto Memento" dentro del archivo Figma Design "Wireframe Memento". Enlace directo: https://www.figma.com/design/vVABDLa5WE39g6ro31ITc6/WireFrame-Memento?node-id=300-22&p=f&t=enbvoDtnJetKDWCM-0 |
 
 
 ## Lista de comprobación de Figma:
@@ -71,7 +72,7 @@ Las familias utilizadas son:
 Inter: para textos, formularios, botones y títulos. Se utilizan los pesos 400, 500, 600 y 700.
 Space Mono: para el nombre de Memento y títulos.
 
-La elección se justifica por la necesidad de diferenciar los niveles de información: Inter mantiene una apariencia uniforme en la interfaz, y sus pesos permiten destacar títulos y acciones. Space Mono aporta una identidad diferenciada al nombre de la aplicación u otros títulos sin extender ese tratamiento a todos los textos.
+Inter mantiene una apariencia uniforme en la interfaz, y sus pesos permiten destacar títulos y acciones. Space Mono aporta una identidad diferenciada al nombre de la aplicación u otros títulos sin extender ese tratamiento a todos los textos.
 
 
 ### Espaciado y retícula:
@@ -124,6 +125,7 @@ También se corrigió visualmente la navegación lateral de la pantalla de creac
 ## Uso de IA:
 
 He utilizado IA como apoyo para organizar componentes y realizar varios ajustes visuales.
+El detalle está en el archivo [`ORBITA2.md`](ORBITA2.md) en el punto 5-Revisión del diseño y organización de componentes:
 
 
 ## Lo que ha quedado pendiente:

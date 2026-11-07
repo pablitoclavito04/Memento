@@ -99,3 +99,5 @@ Como objetivo técnico inicial, el peso transferido en la primera carga de la p�
 - [README del proyecto](README.md)
 - [CHANGELOG - Registro de cambios y uso de IA](CHANGELOG.md)
 - [ORBITA2 - Mockup, variables, guía de estilo y componentes](ORBITA2.md)
+- [Mockup del proyecto (Figma Design)](https://www.figma.com/design/uZ3e3QeUTAd20Y5Rz2PAVp/Mockup?node-id=0-1&p=f&t=1kL9NNRnGFXBMErF-0)
+- [Presentación del prototipo del Mockup](https://www.figma.com/proto/uZ3e3QeUTAd20Y5Rz2PAVp/Mockup?node-id=59-1590&t=ho5uARPCP9kxCHPP-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=59%3A1590&show-proto-sidebar=1)
