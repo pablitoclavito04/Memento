@@ -38,7 +38,10 @@ El proceso de diseño incluirá investigación de usuarios, definición del alca
 La documentación del proyecto incluirá los siguientes archivos:
 
 - [`BRIEF.md`](BRIEF.md): definición del problema, alcance, personas, criterios de éxito y restricciones del proyecto.
+
 - [`CHANGELOG.md`](CHANGELOG.md): registro de los cambios y del uso de herramientas de inteligencia artificial durante el desarrollo.
+
+- [`ORBITA2.md`](ORBITA2.md): Mockup, variables, guía de estilo y componentes.
 
 ## Estado del proyecto:
 
