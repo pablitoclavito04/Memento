@@ -4,8 +4,7 @@
 
 | Qué | Enlace |
 |---|---|
-| Archivo de Figma (Mockup) | https://www.figma.com/design/uZ3e3QeUTAd20Y5Rz2PAVp/Mockup?node-id=0-1&p=f&t=1kL9NNRnGFXBMErF-0 |
-| Archivo de Figma (Guía de estilo) | https://www.figma.com/design/vVABDLa5WE39g6ro31ITc6/WireFrame-Memento?node-id=300-22&p=f&t=enbvoDtnJetKDWCM-0 |
+| Archivo de Figma Design (Mockup, componentes y guía de estilo) | https://www.figma.com/design/uZ3e3QeUTAd20Y5Rz2PAVp/Mockup?node-id=0-1&p=f&t=aF90XPZzqaCS0iGk-0 |
 | Prototipo del mockup | https://www.figma.com/proto/uZ3e3QeUTAd20Y5Rz2PAVp/Mockup?node-id=59-1590&t=ho5uARPCP9kxCHPP-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=59%3A1590&show-proto-sidebar=1 |
 
 
@@ -18,7 +17,7 @@
 | Mockups del happy path | Se encuentra en la carpeta "Proyecto Memento" dentro del archivo Figma Design "Mockup". Enlace directo: https://www.figma.com/design/uZ3e3QeUTAd20Y5Rz2PAVp/Mockup?node-id=0-1&p=f&t=1kL9NNRnGFXBMErF-0 |
 | Pantalla principal en el segundo ancho | Se encuentra entre la pantalla principal de modo escritorio en modo oscuro y la pantalla de perfil de modo escritorio en modo claro. Enlace directo: https://www.figma.com/design/uZ3e3QeUTAd20Y5Rz2PAVp/Mockup?node-id=0-1&p=f&t=1kL9NNRnGFXBMErF-0 |
 | Pantallas en modo oscuro | Se encuentran justo a la derecha de las pantallas en modo claro. Enlace directo: https://www.figma.com/design/uZ3e3QeUTAd20Y5Rz2PAVp/Mockup?node-id=0-1&p=f&t=1kL9NNRnGFXBMErF-0 |
-| Guía de estilo | Se encuentra en la carpeta "Proyecto Memento" dentro del archivo Figma Design "Wireframe Memento". Enlace directo: https://www.figma.com/design/vVABDLa5WE39g6ro31ITc6/WireFrame-Memento?node-id=300-22&p=f&t=enbvoDtnJetKDWCM-0 |
+| Guía de estilo | Se encuentra en la carpeta "Proyecto Memento" dentro del archivo Figma Design "Mockup". Enlace directo: https://www.figma.com/design/uZ3e3QeUTAd20Y5Rz2PAVp/Mockup?node-id=293-2159&p=f&t=aF90XPZzqaCS0iGk-0 |
 
 
 ## Lista de comprobación de Figma:
