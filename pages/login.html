@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pantalla de inicio de sesión</title>
+</head>
+<body>
+    <main>
+        <section class="bloque-login">
+            
+            <header>
+                <h1>MEMENTO</h1>
+                <button type="button" aria-label="Cerrar ventana">X</button>
+            </header>
+
+            <h2>Inicia sesión en tu cuenta</h2>
+
+            <form action="" method="post">
+                <fieldset>
+                    <legend>Datos de acceso</legend>
+
+                    <p class="campo-nombre">
+                        <label for="usuario">Nombre de usuario</label>
+                        <input type="text" id="usuario" name="usuario" placeholder="Nombre de usuario" required>
+                    </p>
+
+                    <p class="campo-contrasena">
+                        <label for="contrasena">Contraseña</label>
+                        <input type="password" id="contrasena" name="contrasena" placeholder="Contraseña" required>
+                    </p>
+
+                     <p>
+                        <button type="submit">Iniciar sesión</button>
+                    </p>
+                </fieldset>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
