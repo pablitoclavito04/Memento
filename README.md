@@ -43,6 +43,8 @@ La documentación del proyecto incluirá los siguientes archivos:
 
 - [`ORBITA2.md`](ORBITA2.md): Mockup, variables, guía de estilo y componentes.
 
+- [`ORBITA3.md`](ORBITA3.md): Maquetar para dar forma.
+
 ## Estado del proyecto:
 
 Actualmente, Memento se encuentra en su fase inicial de planificación y diseño. Se están definiendo las necesidades de los usuarios, el alcance de la primera versión y la estructura de la aplicación antes de comenzar su implementación.

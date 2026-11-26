@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/main.css">
     <title>Página de bienvenida de Memento</title>
 </head>
 <body>
-    <header>
-        <h1>MEMENTO</h1>
-        <nav class="buttons" aria-label="Acceso">
-            <ul>
-                <li><a class="login" href="pages/login.html">Iniciar sesión</a></li>
-                <li><a class="register" href="pages/register.html">Crear cuenta</a></li>
+    <header class="header">
+        <h1 class="header__logo">MEMENTO</h1>
+        <nav class="header__nav" aria-label="Acceso">
+            <ul class="header__list">
+                <li><a class="button button--secondary" href="pages/login.html">Iniciar sesión</a></li>
+                <li><a class="button button--primary" href="pages/register.html">Crear cuenta</a></li>
             </ul>
         </nav>
     </header>
@@ -78,50 +78,40 @@
         </section>
     </main>
 
-    <footer>
-       <section class="footer-content">
+    <footer class="footer">
+        <div class="footer__brand">
+            <h2 class="footer__logo">MEMENTO</h2>
+            <p class="footer__text">Organiza tus tareas y recibe recordatorios en un solo lugar.</p>
+        </div>
 
-            <section class="footer_brand">
-                <h2>MEMENTO</h2>
-                <p>Organiza tus tareas y recibe recordatorios en un solo lugar.</p>
-            </section>
+        <nav aria-label="Enlaces de información">
+            <h3 class="footer__heading">Enlaces</h3>
+            <ul class="footer__list">
+                <li><a class="footer__link" href="#">Sobre nosotros</a></li>
+                <li><a class="footer__link" href="#">Características</a></li>
+                <li><a class="footer__link" href="#">Cómo funciona</a></li>
+                <li><a class="footer__link" href="#">Contacto</a></li>
+            </ul>
+        </nav>
 
-            <nav class="footer_links" aria-label="Enlaces de información">
-                <h3>Enlaces</h3>
+        <nav aria-label="Información legal">
+            <h3 class="footer__heading">Legal</h3>
+            <ul class="footer__list">
+                <li><a class="footer__link" href="#">Política de privacidad</a></li>
+                <li><a class="footer__link" href="#">Términos de servicio</a></li>
+                <li><a class="footer__link" href="#">Configuración de cookies</a></li>
+            </ul>
+        </nav>
 
-                <ul>
-                    <li><a href="#">Sobre nosotros</a></li>
-                    <li><a href="#">Características</a></li>
-                    <li><a href="#">Cómo funciona</a></li>
-                    <li><a href="#">Contacto</a></li>
-                </ul>
-            </nav>
+        <p class="footer__copy">© 2026. Todos los derechos reservados</p>
 
-            <nav class="footer_legal" aria-label="Información legal">
-                <h3>Legal</h3>
-
-                <ul>
-                    <li><a href="#">Política de privacidad</a></li>
-                    <li><a href="#">Términos de servicio</a></li>
-                    <li><a href="#">Configuración de cookies</a></li>
-                </ul>
-            </nav>
-
-       </section>
-
-       <section class="footer_bottom">
-
-            <p>© 2026. Todos los derechos reservados</p>
-
-            <nav class="footer_social" aria-label="Redes sociales">
-                <ul>
-                    <li><a href="#">X</a></li>
-                    <li><a href="#">GitHub</a></li>
-                    <li><a href="#">LinkedIn</a></li>
-                </ul>
-            </nav>
-
-       </section>
+        <nav class="footer__social" aria-label="Redes sociales">
+            <ul class="footer__list footer__list--row">
+                <li><a class="footer__link" href="#">X</a></li>
+                <li><a class="footer__link" href="#">GitHub</a></li>
+                <li><a class="footer__link" href="#">LinkedIn</a></li>
+            </ul>
+        </nav>
     </footer>
 </body>
 </html>
