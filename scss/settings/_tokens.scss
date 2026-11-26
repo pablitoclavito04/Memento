@@ -1,0 +1,22 @@
+:root {
+    --color-primary: #325B75;
+    --color-primary-hover: #234153;
+    --color-on-primary: #FFFFFF;
+    --color-text-primary: #101F28;
+    --color-surface: #FFFFFF;
+    --color-background: #F0F4F7;
+    --color-secondary-hover: #C7D8E3;
+
+    // PENDIENTE: los usas en el footer pero no estaban definidos
+    // --color-text-secondary
+    // --color-border
+
+    --font-heading: "Space Mono", monospace;
+    --font-body: "Inter", sans-serif;
+
+    --font-size-small: 0.875rem;       // 14px
+    --font-size-normal: 1rem;          // 16px
+    --font-size-extra-large: 4rem;     // 64px
+
+    --border-radius: 6px;
+}

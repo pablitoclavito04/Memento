@@ -1,0 +1,25 @@
+{
+  "name": "memento",
+  "version": "1.0.0",
+  "description": "Memento es una aplicación web diseñada para ayudar a las personas a organizar sus tareas cotidianas, recordar cuándo deben realizarlas y llevar un seguimiento de su estado.",
+  "main": "index.js",
+ "scripts": {
+  "sass": "sass scss/main.scss css/main.css",
+  "sass:watch": "sass --watch scss/main.scss css/main.css"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pablitoclavito04/Memento.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/pablitoclavito04/Memento/issues"
+  },
+  "homepage": "https://github.com/pablitoclavito04/Memento#readme",
+  "devDependencies": {
+    "sass": "^1.108.2"
+  }
+}
