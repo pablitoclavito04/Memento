@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.    <link rel="stylesheet" href="https://unpkg.com/lucide-static@0.460.0/font/lucide.css">
+    <link rel="stylesheet" href="css/main.css">
+    <title>Página principal de Memento</title>
+</head>
+<body>
+    <header class="header">
+        <h1 class="header__logo">MEMENTO</h1>
+        <nav class="header__nav" aria-label="Opciones de usuario">
+            <ul class="header__list">
+                <li>
+                    <button class="header__icon-button" type="button" aria-label="Cambiar a modo oscuro">
+                            <i class="icon-moon" aria-hidden="true"></i>
+                    </button>
+                </li>
+                <li>
+                    <button class="header__icon-button" type="button" aria-label="Notificaciones">
+                        <i class="icon-bell" aria-hidden="true"></i>
+                    </button>
+                </li>
+                <li>
+                    <a class="header__icon-button" href="#" aria-label="Perfil">
+                        <i class="icon-user" aria-hidden="true"></i>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main class="dashboard">
+        <nav class="sidebar" aria-label="Menú principal">
+            <ul class="sidebar__list">
+                <li>
+                    <a class="sidebar__link sidebar__link--active" href="pagina-princiapl.html" aria-current="page">
+                        <i class="icon-house" aria-hidden="true"></i>
+                        Hoy
+                    </a>
+                </li>
+                <li>
+                    <a class="sidebar__link" href="#">
+                        <i class="icon-list" aria-hidden="true"></i>
+                        Mis tareas
+                    </a>
+                </li>
+                <li>
+                    <a class="sidebar__link" href="#">
+                        <i class="icon-user" aria-hidden="true"></i>
+                        Perfil
+                    </a>
+                </li>
+            </ul>
+
+            <a class="sidebar__link sidebar__link--logout" href="index.html">
+                <i class="icon-log-out" aria-hidden="true"></i>
+                Cerrar sesión
+            </a>
+        </nav>
+
+        <section class="dashboard__content">
+            <header class="dashboard__intro">
+                <h2 class="dashboard__title">Saludos ¿Qué tal tu día?</h2>
+                <p class="dashboard__date"><time datetime="2026-11-24">Martes, X de X del 20XX</time></p>
+            </header>
+
+            <article class="card card--next-task">
+                <header class="card__header">
+                    <h3 class="card__title">Próxima tarea</h3>
+                    <span class="badge badge--pending">Pendiente</span>
+                </header>
+
+                <p class="next-task">
+                    <span class="next-task__icon">
+                        <i class="icon-clock" aria-hidden="true"></i>
+                    </span>
+                    <strong class="next-task__name">Partido de padel</strong>
+                    <span class="next-task__time">Hoy - <time datetime="20:00">20:00</time></span>
+                </p>
+
+                <a class="button button--secondary card__action" href="#">Ver tarea</a>
+
+                <p class="card__empty" hidden>No tienes tareas pendientes. Crea una para empezar.</p>
+            </article>
+
+            <article class="card card--progress">
+                <header class="card__header">
+                    <h3 class="card__title">Tareas de hoy</h3>
+                    <i class="icon-circle-check card__icon" aria-hidden="true"></i>
+                </header>
+
+                <p class="progress-summary">
+                    <strong class="progress-summary__count">2/3</strong>
+                    <span class="progress-summary__label">Tareas completadas hoy</span>
+                    <strong class="progress-summary__percent">66%</strong>
+                </p>
+
+                <progress class="progress-bar" value="2" max="3" aria-label="Tareas completadas hoy">2 de 3</progress>
+
+                <p class="card__note">Un paso más para completar tu día.</p>
+
+                <p class="card__empty" hidden>Aún no tienes tareas para hoy.</p>
+            </article>
+
+            <section class="card card--tasks">
+                <header class="card__header">
+                    <h3 class="card__title">Tareas de hoy (3)</h3>
+                    <a class="button button--primary" href="#">
+                        <i class="icon-plus" aria-hidden="true"></i>
+                        Nueva tarea
+                            <path d="M5 12h14"/>
+                            <path d="M12 5v14"/>
+                        </svg>
+                        Nueva tarea
+                    </a>
+                </header>
+
+                <table class="task-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Estado</th>
+                            <th scope="col">Hora</th>
+                            <th scope="col">Tarea</th>
+                            <th scope="col">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="task-table__row">
+                            <td><input class="task-table__check" type="checkbox" checked aria-label="Marcar Sacar al perro como realizada"></td>
+                            <td><time datetime="10:00">10:00</time></td>
+                            <th scope="row">Sacar al perro</th>
+                            <td><span class="badge badge--done">Realizada</span></td>
+                        </tr>
+                        <tr class="task-table__row">
+                            <td><input class="task-table__check" type="checkbox" checked aria-label="Marcar Comprar el pan como realizada"></td>
+                            <td><time datetime="13:00">13:00</time></td>
+                            <th scope="row">Comprar el pan</th>
+                            <td><span class="badge badge--done">Realizada</span></td>
+                        </tr>
+                        <tr class="task-table__row task-table__row--highlight">
+                            <td><input class="task-table__check" type="checkbox" aria-label="Marcar Partido de padel como realizada"></td>
+                            <td><time datetime="20:00">20:00</time></td>
+                            <th scope="row">Partido de padel</th>
+                            <td><span class="badge badge--pending">Pendiente</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p class="card__empty" hidden>No hay tareas para hoy. Pulsa «Nueva tarea» para añadir la primera.</p>
+            </section>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__brand">
+            <h2 class="footer__logo">MEMENTO</h2>
+            <p class="footer__text">Organiza tus tareas y recibe recordatorios en un solo lugar.</p>
+        </div>
+
+        <nav aria-label="Enlaces de información">
+            <h3 class="footer__heading">Enlaces</h3>
+            <ul class="footer__list">
+                <li><a class="footer__link" href="#">Sobre nosotros</a></li>
+                <li><a class="footer__link" href="#">Características</a></li>
+                <li><a class="footer__link" href="#">Cómo funciona</a></li>
+                <li><a class="footer__link" href="#">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <nav aria-label="Información legal">
+            <h3 class="footer__heading">Legal</h3>
+            <ul class="footer__list">
+                <li><a class="footer__link" href="#">Política de privacidad</a></li>
+                <li><a class="footer__link" href="#">Términos de servicio</a></li>
+                <li><a class="footer__link" href="#">Configuración de cookies</a></li>
+            </ul>
+        </nav>
+
+        <p class="footer__copy">© 2026. Todos los derechos reservados</p>
+
+        <nav class="footer__social" aria-label="Redes sociales">
+            <ul class="footer__list footer__list--row">
+                <li><a class="footer__link" href="#">X</a></li>
+                <li><a class="footer__link" href="#">GitHub</a></li>
+                <li><a class="footer__link" href="#">LinkedIn</a></li>
+            </ul>
+        </nav>
+    </footer>
+</body>
+</html>
