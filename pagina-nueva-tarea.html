@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/lucide-static@0.460.0/font/lucide.css">
+    <link rel="stylesheet" href="css/main.css">
+    <title>Nueva tarea - Memento</title>
+</head>
+<body>
+    <header class="header">
+        <h1 class="header__logo">MEMENTO</h1>
+        <nav class="header__nav" aria-label="Opciones de usuario">
+            <ul class="header__list">
+                <li>
+                    <button class="header__icon-button" type="button" aria-label="Cambiar a modo oscuro">
+                        <i class="icon-moon" aria-hidden="true"></i>
+                    </button>
+                </li>
+                <li>
+                    <button class="header__icon-button" type="button" aria-label="Notificaciones">
+                        <i class="icon-bell" aria-hidden="true"></i>
+                    </button>
+                </li>
+                <li>
+                    <a class="header__icon-button" href="#" aria-label="Perfil">
+                        <i class="icon-user" aria-hidden="true"></i>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <nav class="sidebar" aria-label="Menú principal">
+            <ul class="sidebar__list">
+                <li>
+                    <a class="sidebar__link sidebar__link--active" href="pagina-princiapl.html">
+                        <i class="icon-house" aria-hidden="true"></i>
+                        Hoy
+                    </a>
+                </li>
+                <li>
+                    <a class="sidebar__link" href="#">
+                        <i class="icon-list" aria-hidden="true"></i>
+                        Mis tareas
+                    </a>
+                </li>
+                <li>
+                    <a class="sidebar__link" href="#">
+                        <i class="icon-user" aria-hidden="true"></i>
+                        Perfil
+                    </a>
+                </li>
+            </ul>
+
+            <a class="sidebar__link sidebar__link--logout" href="index.html">
+                <i class="icon-log-out" aria-hidden="true"></i>
+                Cerrar sesión
+            </a>
+        </nav>
+
+        <section class="dashboard__content">
+            <header class="dashboard__intro">
+                <h2 class="dashboard__title">Nueva tarea</h2>
+                <p class="dashboard__subtitle">Rellena los datos de la tarea para añadirla a tu lista.</p>
+                <a class="dashboard__back" href="pagina-princiapl.html">
+                    <i class="icon-undo-2" aria-hidden="true"></i>
+                    Atrás
+                </a>
+            </header>
+
+            <form class="card task-form" action="#" method="post">
+                <p class="task-form__field">
+                    <label class="task-form__label" for="nombre">Nombre de la tarea</label>
+                    <input class="task-form__input" type="text" id="nombre" name="nombre" placeholder="Escribe el nombre de la tarea" required>
+                </p>
+
+                <p class="task-form__field">
+                    <label class="task-form__label" for="fecha">Fecha</label>
+                    <input class="task-form__input" type="date" id="fecha" name="fecha" required>
+                </p>
+
+                <p class="task-form__field">
+                    <label class="task-form__label" for="hora">Hora</label>
+                    <input class="task-form__input" type="time" id="hora" name="hora" required>
+                </p>
+
+                <p class="task-form__field">
+                    <label class="task-form__label" for="repeticion">Repetición</label>
+                    <select class="task-form__input" id="repeticion" name="repeticion">
+                        <option value="ninguna" selected>Sin repetición</option>
+                        <option value="diaria">Cada día</option>
+                        <option value="semanal">Cada semana</option>
+                        <option value="mensual">Cada mes</option>
+                    </select>
+                </p>
+
+                <p class="task-form__field task-form__field--description">
+                    <label class="task-form__label" for="descripcion">Descripción (Opcional)</label>
+                    <textarea class="task-form__input task-form__textarea" id="descripcion" name="descripcion" rows="5" placeholder="Agrega detalles o notas adicionales"></textarea>
+                </p>
+
+                <p class="task-form__field">
+                    <label class="task-form__label" for="recordatorio">Recordatorio</label>
+                    <select class="task-form__input" id="recordatorio" name="recordatorio">
+                        <option value="ninguno" selected>Sin recordatorio</option>
+                        <option value="0">A la hora de la tarea</option>
+                        <option value="15">15 minutos antes</option>
+                        <option value="60">1 hora antes</option>
+                        <option value="1440">1 día antes</option>
+                    </select>
+                </p>
+
+                <p class="task-form__actions">
+                    <button class="button button--primary" type="submit">Crear tarea</button>
+                    <a class="button button--secondary" href="pagina-princiapl.html">Cancelar</a>
+                </p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__brand">
+            <h2 class="footer__logo">MEMENTO</h2>
+            <p class="footer__text">Organiza tus tareas y recibe recordatorios en un solo lugar.</p>
+        </div>
+
+        <nav aria-label="Enlaces de información">
+            <h3 class="footer__heading">Enlaces</h3>
+            <ul class="footer__list">
+                <li><a class="footer__link" href="#">Sobre nosotros</a></li>
+                <li><a class="footer__link" href="#">Características</a></li>
+                <li><a class="footer__link" href="#">Cómo funciona</a></li>
+                <li><a class="footer__link" href="#">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <nav aria-label="Información legal">
+            <h3 class="footer__heading">Legal</h3>
+            <ul class="footer__list">
+                <li><a class="footer__link" href="#">Política de privacidad</a></li>
+                <li><a class="footer__link" href="#">Términos de servicio</a></li>
+                <li><a class="footer__link" href="#">Configuración de cookies</a></li>
+            </ul>
+        </nav>
+
+        <p class="footer__copy">© 2026. Todos los derechos reservados</p>
+
+        <nav class="footer__social" aria-label="Redes sociales">
+            <ul class="footer__list footer__list--row">
+                <li><a class="footer__link" href="#">X</a></li>
+                <li><a class="footer__link" href="#">GitHub</a></li>
+                <li><a class="footer__link" href="#">LinkedIn</a></li>
+            </ul>
+        </nav>
+    </footer>
+</body>
+</html>
