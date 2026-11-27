@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página de perfil.</title>
+    <link rel="stylesheet" href="https://unpkg.com/lucide-static@0.460.0/font/lucide.css">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <header class="header">
+        <h1 class="header__logo">MEMENTO</h1>
+        <nav class="header__nav" aria-label="Opciones de usuario">
+            <ul class="header__list">
+                <li>
+                    <button class="header__icon-button" type="button" aria-label="Cambiar a modo oscuro">
+                        <i class="icon-moon" aria-hidden="true"></i>
+                    </button>
+                </li>
+                <li>
+                    <button class="header__icon-button" type="button" aria-label="Notificaciones">
+                        <i class="icon-bell" aria-hidden="true"></i>
+                    </button>
+                </li>
+                <li>
+                    <a class="header__icon-button" href="perfil.html" aria-label="Perfil">
+                        <i class="icon-user" aria-hidden="true"></i>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <nav class="sidebar" aria-label="Menú principal">
+            <ul class="sidebar__list">
+                <li>
+                    <a class="sidebar__link" href="pagina-princiapl.html">
+                        <i class="icon-house" aria-hidden="true"></i>
+                        Hoy
+                    </a>
+                </li>
+                <li>
+                    <a class="sidebar__link" href="mis-tareas.html">
+                        <i class="icon-list" aria-hidden="true"></i>
+                        Mis tareas
+                    </a>
+                </li>
+                <li>
+                    <a class="sidebar__link sidebar__link--active" href="perfil.html" aria-current="page">
+                        <i class="icon-user" aria-hidden="true"></i>
+                        Perfil
+                    </a>
+                </li>
+            </ul>
+
+            <a class="sidebar__link sidebar__link--logout" href="index.html">
+                <i class="icon-log-out" aria-hidden="true"></i>
+                Cerrar sesión
+            </a>
+        </nav>
+
+        <section class="dashboard__content">
+            <header class="dashboard__intro">
+                <h2 class="dashboard__title">Perfil</h2>
+                <p class="dashboard__subtitle">Aquí puedes ver y modificar tu información personal.</p>
+                <a class="button button--primary" href="#">Ajustes</a>
+            </header>
+
+            <form class="card profile" action="#" method="post" enctype="multipart/form-data">
+                <figure class="profile__photo">
+                    <i class="icon-circle-user profile__avatar" aria-hidden="true"></i>
+                    <figcaption>
+                        <label class="button button--primary" for="foto">Cambiar foto</label>
+                        <input class="profile__file" type="file" id="foto" name="foto" accept="image/*">
+                    </figcaption>
+                </figure>
+
+                <p class="task-form__field">
+                    <label class="task-form__label" for="usuario">Nombre de usuario</label>
+                    <input class="task-form__input" type="text" id="usuario" name="usuario" placeholder="Nombre de usuario" autocomplete="username">
+                </p>
+
+                <p class="task-form__field">
+                    <label class="task-form__label" for="correo">Correo electrónico</label>
+                    <input class="task-form__input" type="email" id="correo" name="correo" placeholder="Correo electrónico" autocomplete="email">
+                </p>
+            </form>
+
+            <section class="card account-info">
+                <h3 class="card__title">Información de la cuenta</h3>
+
+                <dl class="account-info__list">
+                    <dt class="account-info__term">
+                        <i class="icon-calendar account-info__icon" aria-hidden="true"></i>
+                        Fecha de registro
+                    </dt>
+                    <dd class="account-info__value"><time datetime="2026-02-01">X de febrero del 20XX</time></dd>
+
+                    <dt class="account-info__term">
+                        <i class="icon-globe account-info__icon" aria-hidden="true"></i>
+                        Idioma
+                    </dt>
+                    <dd class="account-info__value">Español</dd>
+
+                    <dt class="account-info__term">
+                        <i class="icon-clock account-info__icon" aria-hidden="true"></i>
+                        Zona horaria
+                    </dt>
+                    <dd class="account-info__value">(UTC+01:00) Madrid</dd>
+                </dl>
+            </section>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__brand">
+            <h2 class="footer__logo">MEMENTO</h2>
+            <p class="footer__text">Organiza tus tareas y recibe recordatorios en un solo lugar.</p>
+        </div>
+
+        <nav aria-label="Enlaces de información">
+            <h3 class="footer__heading">Enlaces</h3>
+            <ul class="footer__list">
+                <li><a class="footer__link" href="#">Sobre nosotros</a></li>
+                <li><a class="footer__link" href="#">Características</a></li>
+                <li><a class="footer__link" href="#">Cómo funciona</a></li>
+                <li><a class="footer__link" href="#">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <nav aria-label="Información legal">
+            <h3 class="footer__heading">Legal</h3>
+            <ul class="footer__list">
+                <li><a class="footer__link" href="#">Política de privacidad</a></li>
+                <li><a class="footer__link" href="#">Términos de servicio</a></li>
+                <li><a class="footer__link" href="#">Configuración de cookies</a></li>
+            </ul>
+        </nav>
+
+        <p class="footer__copy">© 2026. Todos los derechos reservados</p>
+
+        <nav class="footer__social" aria-label="Redes sociales">
+            <ul class="footer__list footer__list--row">
+                <li><a class="footer__link" href="#">X</a></li>
+                <li><a class="footer__link" href="#">GitHub</a></li>
+                <li><a class="footer__link" href="#">LinkedIn</a></li>
+            </ul>
+        </nav>
+    </footer>
+</body>
+</html>
