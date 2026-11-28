@@ -2,12 +2,12 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 40px;
-    background-color: var(--color-surface);
+    background-color: var(--colores-surface);
     padding: 40px;
 }
 
 .footer__logo {
-    font-family: var(--font-heading);
+    font-family: var(--tipos-de-fuente-fuente-2);
     font-size: 2rem; // 32px
     margin-bottom: 12px;
 }
@@ -18,7 +18,7 @@
 }
 
 .footer__heading {
-    font-size: var(--font-size-normal);
+    font-size: var(--tamano-de-fuente-16);
     font-weight: 600;
     margin-bottom: 16px;
 }
@@ -37,12 +37,12 @@
 }
 
 .footer__link {
-    font-size: var(--font-size-small);
-    color: var(--color-text-secondary);
+    font-size: var(--tamano-de-fuente-14);
+    color: var(--colores-text-secondary);
     transition: color 0.3s ease;
 
     &:hover {
-        color: var(--color-primary);
+        color: var(--colores-primary);
     }
 }
 
@@ -50,8 +50,8 @@
 .footer__copy {
     grid-column: 1 / -1;
     grid-row: 2;
-    font-size: var(--font-size-small);
-    border-top: 1px solid var(--color-border);
+    font-size: var(--tamano-de-fuente-14);
+    border-top: 1px solid var(--colores-border);
     padding-top: 16px;
 }
 
@@ -67,14 +67,14 @@
         align-items: center;
         width: 36px;
         height: 36px;
-        border: 1px solid var(--color-border);
+        border: 1px solid var(--colores-border);
         border-radius: 8px;
-        color: var(--color-text-primary);
+        color: var(--colores-text);
         text-decoration: none;
         font-weight: 600;
 
         &:hover {
-            background-color: var(--color-secondary-hover);
+            background-color: var(--colores-border);
         }
     }
 }

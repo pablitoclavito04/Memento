@@ -1,22 +1,198 @@
+// ==========================================================================
+// TOKENS
+// Cada variable de Figma es una propiedad personalizada con el mismo nombre:
+// "Colección/Nombre" en Figma  ->  --coleccion-nombre en CSS
+// (en minúsculas, sin tildes y con guiones en lugar de "/" y espacios).
+// ==========================================================================
+
 :root {
-    --color-primary: #325B75;
-    --color-primary-hover: #234153;
-    --color-on-primary: #FFFFFF;
-    --color-text-primary: #101F28;
-    --color-surface: #FFFFFF;
-    --color-background: #F0F4F7;
-    --color-secondary-hover: #C7D8E3;
+    // Activa light-dark(): usa el primer valor en modo claro y el segundo en modo oscuro.
+    color-scheme: light dark;
 
-    // PENDIENTE: los usas en el footer pero no estaban definidos
-    // --color-text-secondary
-    // --color-border
+    // ----------------------------------------------------------------------
+    // 1. PRIMITIVOS (colección "Primitivos" de Figma, modo "Base")
+    //    Valores fijos. No se usan directamente en los componentes.
+    // ----------------------------------------------------------------------
 
-    --font-heading: "Space Mono", monospace;
-    --font-body: "Inter", sans-serif;
+    // Color: Coral
+    --coral-0: #FFFFFF;
+    --coral-50: #FDEDEE;
+    --coral-100: #FBDBDE;
+    --coral-200: #F6B6BC;
+    --coral-300: #F4A4AB;
+    --coral-400: #EF8089;
+    --coral-500: #E57580;
+    --coral-600: #D96873;
+    --coral-650: #C35260;
+    --coral-700: #B64A58;
+    --coral-750: #A3404E;
+    --coral-800: #8C3340;
+    --coral-850: #702532;
+    --coral-900: #301017;
+    --coral-950: #000000;
 
-    --font-size-small: 0.875rem;       // 14px
-    --font-size-normal: 1rem;          // 16px
-    --font-size-extra-large: 4rem;     // 64px
+    // Color: Honeydew
+    --honeydew-0: #FFFFFF;
+    --honeydew-50: #F8FCF7;
+    --honeydew-100: #F1FAEE;
+    --honeydew-200: #E4F4DE;
+    --honeydew-300: #D7EFCF;
+    --honeydew-400: #C3E5B7;
+    --honeydew-500: #AFD79E;
+    --honeydew-600: #93C67D;
+    --honeydew-650: #73AB59;
+    --honeydew-700: #629C4B;
+    --honeydew-750: #568C40;
+    --honeydew-800: #3D6D2D;
+    --honeydew-850: #2B5020;
+    --honeydew-900: #12260D;
+    --honeydew-950: #000000;
 
-    --border-radius: 6px;
+    // Color: Frosted blue
+    --frosted-blue-0: #FFFFFF;
+    --frosted-blue-50: #F1FAFA;
+    --frosted-blue-100: #E4F3F3;
+    --frosted-blue-200: #D0EBEC;
+    --frosted-blue-300: #BCE3E4;
+    --frosted-blue-400: #A8DADC;
+    --frosted-blue-500: #86C8CB;
+    --frosted-blue-600: #65B4B8;
+    --frosted-blue-650: #469DA1;
+    --frosted-blue-700: #34868A;
+    --frosted-blue-750: #235F63;
+    --frosted-blue-800: #1B4D50;
+    --frosted-blue-850: #143A3D;
+    --frosted-blue-900: #0B2325;
+    --frosted-blue-950: #000000;
+
+    // Color: Cerulean
+    --cerulean-0: #FFFFFF;
+    --cerulean-50: #F0F4F7;
+    --cerulean-100: #DFE8EE;
+    --cerulean-200: #C7D8E3;
+    --cerulean-300: #9CB9CC;
+    --cerulean-400: #457B9D;
+    --cerulean-500: #3B6A88;
+    --cerulean-600: #325B75;
+    --cerulean-650: #2B4E64;
+    --cerulean-700: #234153;
+    --cerulean-750: #1B3342;
+    --cerulean-800: #162A36;
+    --cerulean-850: #101F28;
+    --cerulean-900: #0A131A;
+    --cerulean-950: #000000;
+
+    // Color: Gris
+    --gris-0: #FFFFFF;
+    --gris-50: #F5F5F5;
+    --gris-100: #EBEBEB;
+    --gris-200: #DDDDDD;
+    --gris-300: #C5C5C5;
+    --gris-400: #808080;
+    --gris-500: #707070;
+    --gris-600: #606060;
+    --gris-650: #505050;
+    --gris-700: #444444;
+    --gris-750: #383838;
+    --gris-800: #282828;
+    --gris-850: #1C1C1C;
+    --gris-900: #101010;
+    --gris-950: #000000;
+
+    // Tipos de fuente
+    --tipos-de-fuente-fuente-1: "Inter", sans-serif;
+    --tipos-de-fuente-fuente-2: "Space Mono", monospace;
+
+    // Tamaño de fuente (px de Figma / 16 = rem)
+    --tamano-de-fuente-0: 0;              // 0px
+    --tamano-de-fuente-1: 0.0625rem;      // 1px
+    --tamano-de-fuente-2: 0.125rem;       // 2px
+    --tamano-de-fuente-4: 0.25rem;        // 4px
+    --tamano-de-fuente-12: 0.75rem;       // 12px
+    --tamano-de-fuente-14: 0.875rem;      // 14px
+    --tamano-de-fuente-16: 1rem;          // 16px
+    --tamano-de-fuente-18: 1.125rem;      // 18px
+    --tamano-de-fuente-20: 1.25rem;       // 20px
+    --tamano-de-fuente-24: 1.5rem;        // 24px
+    --tamano-de-fuente-28: 1.75rem;       // 28px
+    --tamano-de-fuente-32: 2rem;          // 32px
+    --tamano-de-fuente-36: 2.25rem;       // 36px
+    --tamano-de-fuente-40: 2.5rem;        // 40px
+    --tamano-de-fuente-48: 3rem;          // 48px
+    --tamano-de-fuente-56: 3.5rem;        // 56px
+    --tamano-de-fuente-64: 4rem;          // 64px
+
+    // Altura de línea (px de Figma / 16 = rem)
+    --altura-de-linea-2: 0.125rem;        // 2px
+    --altura-de-linea-4: 0.25rem;         // 4px
+    --altura-de-linea-8: 0.5rem;          // 8px
+    --altura-de-linea-12: 0.75rem;        // 12px
+    --altura-de-linea-16: 1rem;           // 16px
+    --altura-de-linea-20: 1.25rem;        // 20px
+    --altura-de-linea-24: 1.5rem;         // 24px
+    --altura-de-linea-28: 1.75rem;        // 28px
+    --altura-de-linea-32: 2rem;           // 32px
+    --altura-de-linea-40: 2.5rem;         // 40px
+    --altura-de-linea-48: 3rem;           // 48px
+    --altura-de-linea-56: 3.5rem;         // 56px
+    --altura-de-linea-64: 4rem;           // 64px
+
+    // Peso de la fuente
+    --peso-de-la-fuente-400: 400;
+    --peso-de-la-fuente-500: 500;
+    --peso-de-la-fuente-600: 600;
+    --peso-de-la-fuente-700: 700;
+
+    // Espaciado
+    --espaciado-numero-1: 0;
+    --espaciado-numero-2: 1px;
+    --espaciado-numero-3: 2px;
+    --espaciado-numero-4: 4px;
+    --espaciado-numero-5: 8px;
+    --espaciado-numero-6: 12px;
+    --espaciado-numero-7: 16px;
+    --espaciado-numero-8: 20px;
+    --espaciado-numero-9: 24px;
+    --espaciado-numero-10: 28px;
+    --espaciado-numero-11: 32px;
+    --espaciado-numero-12: 36px;
+    --espaciado-numero-13: 40px;
+    --espaciado-numero-14: 44px;
+    --espaciado-numero-15: 48px;
+    --espaciado-numero-16: 52px;
+    --espaciado-numero-17: 56px;
+    --espaciado-numero-18: 60px;
+    --espaciado-numero-19: 64px;
+
+    // Radio
+    --radio-nada: 0;
+    --radio-sm: 4px;
+    --radio-md: 8px;
+    --radio-lg: 12px;
+    --radio-xl: 16px;
+    --radio-xxl: 24px;
+    --radio-entero: 999px;
+
+    // ----------------------------------------------------------------------
+    // 2. SEMÁNTICOS (colección "Semánticos" de Figma)
+    //    Cada uno apunta a un primitivo: light-dark(modo claro, modo oscuro).
+    //    Son los que se usan en los componentes.
+    // ----------------------------------------------------------------------
+
+    --colores-primary: light-dark(var(--cerulean-600), var(--cerulean-200));           // Color principal de acciones y elementos destacados.
+    --colores-primary-hover: light-dark(var(--cerulean-700), var(--cerulean-100));     // Color de la acción principal al pasar el cursor.
+    --colores-on-primary: light-dark(var(--coral-0), var(--cerulean-900));             // Texto e iconos sobre el color principal.
+    --colores-accent: light-dark(var(--coral-400), var(--coral-400));                  // Color de acento para destacar elementos.
+    --colores-accent-subtle: light-dark(var(--coral-50), var(--coral-900));            // Fondo suave del color de acento.
+    --colores-on-accent: light-dark(var(--coral-900), var(--coral-100));               // Texto e iconos sobre el color de acento.
+    --colores-background: light-dark(var(--cerulean-50), var(--cerulean-800));         // Fondo general de la aplicación.
+    --colores-surface: light-dark(var(--coral-0), var(--frosted-blue-800));            // Fondo de tarjetas, paneles y contenedores.
+    --colores-surface-subtle: light-dark(var(--frosted-blue-50), var(--cerulean-750)); // Fondo secundario de superficies.
+    --colores-text: light-dark(var(--cerulean-850), var(--cerulean-50));               // Color del texto principal.
+    --colores-text-secondary: light-dark(var(--gris-650), var(--cerulean-200));        // Color del texto secundario.
+    --colores-border: light-dark(var(--cerulean-100), var(--cerulean-650));            // Color de bordes y separadores.
+    --colores-success: light-dark(var(--honeydew-800), var(--honeydew-300));           // Color del estado de éxito.
+    --colores-success-subtle: light-dark(var(--honeydew-100), var(--honeydew-900));    // Fondo suave del estado de éxito.
+    --colores-danger: light-dark(var(--coral-800), var(--coral-300));                  // Color de errores y acciones destructivas.
+    --colores-danger-subtle: light-dark(var(--coral-100), var(--coral-900));           // Fondo suave de errores y alertas.
 }

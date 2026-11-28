@@ -1,0 +1,23 @@
+// ==========================================================================
+// OBJETO: CONTENEDOR
+// Centra el contenido y limita su ancho. Sin color, bordes ni tipografía.
+//
+// <main class="container"> ... </main>
+// ==========================================================================
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: var(--espaciado-numero-9); // 24px
+}
+
+// Variante más estrecha, para formularios o textos largos.
+.container--narrow {
+    max-width: 720px;
+}
+
+// Variante que ocupa todo el ancho de la pantalla.
+.container--full {
+    max-width: none;
+}

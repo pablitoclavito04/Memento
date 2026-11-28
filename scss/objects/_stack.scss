@@ -1,0 +1,26 @@
+// ==========================================================================
+// OBJETO: PILA
+// Coloca los hijos uno debajo de otro con el mismo espacio entre ellos.
+// Sin color, bordes ni tipografía.
+//
+// <section class="stack stack--lg"> ... </section>
+// ==========================================================================
+
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-numero-7); // 16px
+}
+
+// Variantes de espacio entre elementos.
+.stack--sm {
+    gap: var(--espaciado-numero-5); // 8px
+}
+
+.stack--lg {
+    gap: var(--espaciado-numero-9); // 24px
+}
+
+.stack--xl {
+    gap: var(--espaciado-numero-13); // 40px
+}

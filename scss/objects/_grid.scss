@@ -1,0 +1,36 @@
+// ==========================================================================
+// OBJETO: CUADRÍCULA
+// Reparte los hijos en columnas. Sin color, bordes ni tipografía.
+//
+// <section class="grid grid--2"> ... </section>
+// ==========================================================================
+
+.grid {
+    display: grid;
+    gap: var(--espaciado-numero-9); // 24px
+    // Por defecto: tantas columnas como quepan, de mínimo 280px cada una.
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+}
+
+// Variante de 2 columnas iguales (pasa a 1 columna en móvil).
+.grid--2 {
+    grid-template-columns: repeat(2, 1fr);
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+// Variante de 3 columnas iguales (pasa a 1 columna en móvil).
+.grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+// Variante con menos espacio entre celdas.
+.grid--tight {
+    gap: var(--espaciado-numero-7); // 16px
+}

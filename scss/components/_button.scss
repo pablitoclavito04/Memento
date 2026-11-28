@@ -1,11 +1,11 @@
 .button {
     display: inline-block;
     text-decoration: none;
-    font-family: var(--font-body);
-    font-size: var(--font-size-normal);
+    font-family: var(--tipos-de-fuente-fuente-1);
+    font-size: var(--tamano-de-fuente-16);
     font-weight: 600;
-    border: 2px solid var(--color-primary);
-    border-radius: var(--border-radius);
+    border: 2px solid var(--colores-primary);
+    border-radius: var(--radio-md);
     padding: 12px 20px;
     cursor: pointer;
     transition: background-color 0.3s ease;
@@ -15,23 +15,23 @@
     }
 
     @media (max-width: 600px) {
-        font-size: var(--font-size-small);
+        font-size: var(--tamano-de-fuente-14);
     }
 }
 
 .button--primary {
-    background-color: var(--color-primary);
-    color: var(--color-on-primary);
+    background-color: var(--colores-primary);
+    color: var(--colores-on-primary);
 
     &:hover {
-        background-color: var(--color-primary-hover);
+        background-color: var(--colores-primary-hover);
     }
 }
 
 .button--secondary {
-    color: var(--color-text-primary);
+    color: var(--colores-text);
 
     &:hover {
-        background-color: var(--color-secondary-hover);
+        background-color: var(--colores-border);
     }
 }

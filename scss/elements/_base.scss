@@ -1,5 +1,95 @@
+// ==========================================================================
+// ELEMENTOS
+// Estilo por defecto de las etiquetas HTML, sin clases.
+// Solo se usan tokens semánticos y de tipografía.
+// ==========================================================================
+
 body {
-    font-family: var(--font-body);
-    color: var(--color-text-primary);
-    background-color: var(--color-background);
+    font-family: var(--tipos-de-fuente-fuente-1);
+    font-size: var(--tamano-de-fuente-16);
+    line-height: var(--altura-de-linea-24);
+    font-weight: var(--peso-de-la-fuente-400);
+    color: var(--colores-text);
+    background-color: var(--colores-background);
+}
+
+// Títulos
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: var(--peso-de-la-fuente-700);
+    color: var(--colores-text);
+}
+
+h1 {
+    font-size: var(--tamano-de-fuente-40);
+    line-height: var(--altura-de-linea-48);
+}
+
+h2 {
+    font-size: var(--tamano-de-fuente-32);
+    line-height: var(--altura-de-linea-40);
+}
+
+h3 {
+    font-size: var(--tamano-de-fuente-20);
+    line-height: var(--altura-de-linea-28);
+}
+
+h4,
+h5,
+h6 {
+    font-size: var(--tamano-de-fuente-16);
+    line-height: var(--altura-de-linea-24);
+}
+
+// Texto
+small {
+    font-size: var(--tamano-de-fuente-12);
+}
+
+strong,
+b,
+th {
+    font-weight: var(--peso-de-la-fuente-600);
+}
+
+// Enlaces
+a {
+    text-decoration: none;
+
+    &:hover {
+        color: var(--colores-primary-hover);
+    }
+}
+
+// Foco visible al navegar con el teclado
+:focus-visible {
+    outline: 2px solid var(--colores-primary);
+    outline-offset: 2px;
+}
+
+// Formularios
+label {
+    font-weight: var(--peso-de-la-fuente-600);
+}
+
+input,
+select,
+textarea {
+    font-size: var(--tamano-de-fuente-16);
+}
+
+// Tablas
+th {
+    text-align: left;
+}
+
+// Separador
+hr {
+    border: none;
+    border-top: 1px solid var(--colores-border);
 }

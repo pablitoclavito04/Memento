@@ -1,7 +1,101 @@
+// ==========================================================================
+// RESET
+// Deja todas las etiquetas a cero para partir de la misma base en todos
+// los navegadores. Aquí no hay colores ni tipografía del proyecto.
+// ==========================================================================
+
+// 1. Las medidas incluyen el padding y el borde.
 *,
 *::before,
 *::after {
+    box-sizing: border-box;
+}
+
+// 2. Quita los márgenes y rellenos que pone cada navegador por defecto.
+* {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+}
+
+// 3. Evita que el texto cambie de tamaño al girar el móvil.
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+// 4. La página ocupa como mínimo toda la altura de la pantalla.
+body {
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+// 5. Las listas no muestran viñetas ni números.
+ul,
+ol {
+    list-style: none;
+}
+
+// 6. Imágenes y multimedia no se salen de su contenedor.
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+// 7. Los campos de formulario heredan la tipografía de la página.
+input,
+button,
+textarea,
+select {
+    font: inherit;
+    color: inherit;
+}
+
+// 8. Los botones no traen fondo ni borde del navegador.
+button {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+// 9. Los enlaces heredan el color del texto.
+a {
+    color: inherit;
+}
+
+// 10. Las tablas no dejan espacio entre celdas.
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+// 11. Los textos largos parten de línea en vez de desbordarse.
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    overflow-wrap: break-word;
+}
+
+// 12. Los fieldset no traen borde ni margen.
+fieldset {
+    border: none;
+    min-width: 0;
+}
+
+// 13. Respeta a quien prefiere menos movimiento en pantalla.
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
