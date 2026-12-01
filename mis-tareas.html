@@ -8,125 +8,134 @@
     <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-    <header class="header">
-        <h1 class="header__logo">MEMENTO</h1>
-        <nav class="header__nav" aria-label="Opciones de usuario">
-            <ul class="header__list">
+    <header class="cabecera">
+        <h1 class="cabecera__logo">MEMENTO</h1>
+        <nav aria-label="Opciones de usuario">
+            <ul class="cabecera__acciones">
                 <li>
-                    <button class="header__icon-button" type="button" aria-label="Cambiar a modo oscuro">
+                    <button class="boton-utilidad" type="button" aria-label="Cambiar a modo oscuro">
                         <i class="icon-moon" aria-hidden="true"></i>
                     </button>
                 </li>
                 <li>
-                    <button class="header__icon-button" type="button" aria-label="Notificaciones">
+                    <button class="boton-utilidad" type="button" aria-label="Notificaciones">
                         <i class="icon-bell" aria-hidden="true"></i>
                     </button>
                 </li>
                 <li>
-                    <a class="header__icon-button" href="perfil.html" aria-label="Perfil">
+                    <a class="boton-utilidad boton-utilidad--escritorio" href="perfil.html" aria-label="Perfil">
                         <i class="icon-user" aria-hidden="true"></i>
                     </a>
+                </li>
+                <li>
+                    <button class="boton-utilidad boton-utilidad--menu" type="button" popovertarget="menu-principal" aria-label="Abrir menú">
+                        <i class="icon-menu" aria-hidden="true"></i>
+                    </button>
                 </li>
             </ul>
         </nav>
     </header>
 
-    <main class="dashboard">
-        <nav class="sidebar" aria-label="Menú principal">
-            <ul class="sidebar__list">
+    <main class="with-sidebar">
+        <nav class="navegacion-lateral" id="menu-principal" popover aria-label="Menú principal">
+            <ul class="navegacion-lateral__lista">
                 <li>
-                    <a class="sidebar__link" href="pagina-princiapl.html">
+                    <a class="elemento-navegacion" href="pagina-princiapl.html">
                         <i class="icon-house" aria-hidden="true"></i>
                         Hoy
                     </a>
                 </li>
                 <li>
-                    <a class="sidebar__link sidebar__link--active" href="mis-tareas.html" aria-current="page">
+                    <a class="elemento-navegacion elemento-navegacion--activo" href="mis-tareas.html" aria-current="page">
                         <i class="icon-list" aria-hidden="true"></i>
                         Mis tareas
                     </a>
                 </li>
                 <li>
-                    <a class="sidebar__link" href="perfil.html">
+                    <a class="elemento-navegacion" href="perfil.html">
                         <i class="icon-user" aria-hidden="true"></i>
                         Perfil
                     </a>
                 </li>
             </ul>
 
-            <a class="sidebar__link sidebar__link--logout" href="index.html">
+            <a class="cerrar-sesion" href="index.html">
                 <i class="icon-log-out" aria-hidden="true"></i>
                 Cerrar sesión
             </a>
         </nav>
 
-        <section class="dashboard__content">
-            <header class="dashboard__intro">
-                <h2 class="dashboard__title">Mis tareas</h2>
-                <p class="dashboard__subtitle">Aquí puedes ver y gestionar todas tus tareas.</p>
-                <a class="button button--primary" href="pagina-nueva-tarea.html">
+        <section class="with-sidebar__principal stack stack--xl">
+            <header class="cluster cluster--between">
+                <hgroup class="stack stack--sm">
+                    <h2>Mis tareas</h2>
+                    <p class="u-texto-secundario">Aquí puedes ver y gestionar todas tus tareas.</p>
+                </hgroup>
+                <a class="boton" href="pagina-nueva-tarea.html">
                     <i class="icon-plus" aria-hidden="true"></i>
                     Nueva tarea
                 </a>
             </header>
 
-            <section class="card card--tasks">
-                <h3 class="card__title">Tareas de hoy (3)</h3>
+            <section class="tarjeta">
+                <h3 class="tarjeta__titulo">Tareas de hoy (3)</h3>
 
-                <table class="task-table">
+                <table class="panel-tareas tarjeta__desplazable" tabindex="0" aria-label="Tareas">
                     <thead>
                         <tr>
-                            <th scope="col">Hecha</th>
-                            <th scope="col">Fecha</th>
-                            <th scope="col">Hora</th>
-                            <th scope="col">Tarea</th>
-                            <th scope="col">Estado</th>
-                            <th scope="col">Acción</th>
+                            <th class="panel-tareas__titulo-columna" scope="col">Hecha</th>
+                            <th class="panel-tareas__titulo-columna" scope="col">Fecha</th>
+                            <th class="panel-tareas__titulo-columna" scope="col">Hora</th>
+                            <th class="panel-tareas__titulo-columna" scope="col">Tarea</th>
+                            <th class="panel-tareas__titulo-columna" scope="col">Estado</th>
+                            <th class="panel-tareas__titulo-columna" scope="col">Acción</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr class="task-table__row">
-                            <td><input class="task-table__check" type="checkbox" checked aria-label="Marcar Sacar al perro como realizada"></td>
-                            <td><time datetime="2026-11-27">XX/XX/XXXX</time></td>
-                            <td><time datetime="10:00">10:00</time></td>
-                            <th scope="row">Sacar al perro</th>
-                            <td><span class="badge badge--done">Realizada</span></td>
-                            <td><a class="button button--secondary task-table__edit" href="editar-tarea.html" aria-label="Editar Sacar al perro">Editar</a></td>
+                        <tr class="fila-tarea">
+                            <td class="fila-tarea__celda"><input class="casilla-tarea" type="checkbox" checked aria-label="Marcar Sacar al perro como realizada"></td>
+                            <td class="fila-tarea__celda"><time datetime="2026-11-27">XX/XX/XXXX</time></td>
+                            <td class="fila-tarea__celda"><time datetime="10:00">10:00</time></td>
+                            <th class="fila-tarea__nombre" scope="row">Sacar al perro</th>
+                            <td class="fila-tarea__celda"><span class="etiqueta-estado etiqueta-estado--realizada">Realizada</span></td>
+                            <td class="fila-tarea__celda"><a class="boton boton--secundario" href="editar-tarea.html" aria-label="Editar Sacar al perro">Editar</a></td>
                         </tr>
-                        <tr class="task-table__row">
-                            <td><input class="task-table__check" type="checkbox" checked aria-label="Marcar Comprar el pan como realizada"></td>
-                            <td><time datetime="2026-11-27">XX/XX/XXXX</time></td>
-                            <td><time datetime="13:00">13:00</time></td>
-                            <th scope="row">Comprar el pan</th>
-                            <td><span class="badge badge--done">Realizada</span></td>
-                            <td><a class="button button--secondary task-table__edit" href="editar-tarea.html" aria-label="Editar Comprar el pan">Editar</a></td>
+                        <tr class="fila-tarea">
+                            <td class="fila-tarea__celda"><input class="casilla-tarea" type="checkbox" checked aria-label="Marcar Comprar el pan como realizada"></td>
+                            <td class="fila-tarea__celda"><time datetime="2026-11-27">XX/XX/XXXX</time></td>
+                            <td class="fila-tarea__celda"><time datetime="13:00">13:00</time></td>
+                            <th class="fila-tarea__nombre" scope="row">Comprar el pan</th>
+                            <td class="fila-tarea__celda"><span class="etiqueta-estado etiqueta-estado--realizada">Realizada</span></td>
+                            <td class="fila-tarea__celda"><a class="boton boton--secundario" href="editar-tarea.html" aria-label="Editar Comprar el pan">Editar</a></td>
                         </tr>
-                        <tr class="task-table__row">
-                            <td><input class="task-table__check" type="checkbox" aria-label="Marcar Partido de padel como realizada"></td>
-                            <td><time datetime="2026-11-27">XX/XX/XXXX</time></td>
-                            <td><time datetime="20:00">20:00</time></td>
-                            <th scope="row">Partido de padel</th>
-                            <td><span class="badge badge--pending">Pendiente</span></td>
-                            <td><a class="button button--secondary task-table__edit" href="editar-tarea.html" aria-label="Editar Partido de padel">Editar</a></td>
+                        <tr class="fila-tarea fila-tarea--pendiente">
+                            <td class="fila-tarea__celda"><input class="casilla-tarea" type="checkbox" aria-label="Marcar Partido de padel como realizada"></td>
+                            <td class="fila-tarea__celda"><time datetime="2026-11-27">XX/XX/XXXX</time></td>
+                            <td class="fila-tarea__celda"><time datetime="20:00">20:00</time></td>
+                            <th class="fila-tarea__nombre" scope="row">Partido de padel</th>
+                            <td class="fila-tarea__celda"><span class="etiqueta-estado etiqueta-estado--pendiente">Pendiente</span></td>
+                            <td class="fila-tarea__celda"><a class="boton boton--secundario" href="editar-tarea.html" aria-label="Editar Partido de padel">Editar</a></td>
                         </tr>
                     </tbody>
                 </table>
 
-                <p class="card__empty" hidden>Todavía no tienes tareas. Pulsa «Nueva tarea» para crear la primera.</p>
+                <p class="tarjeta__vacio" hidden>Todavía no tienes tareas. Pulsa «Nueva tarea» para crear la primera.</p>
 
-                <form class="task-search" role="search" action="#" method="get">
-                    <i class="icon-search" aria-hidden="true"></i>
-                    <input class="task-search__input" type="search" name="buscar" placeholder="Buscar tarea..." aria-label="Buscar tarea">
+                <form class="cluster cluster--between" role="search" action="#" method="get">
+                    <p class="cluster cluster--sm">
+                        <i class="icon-search" aria-hidden="true"></i>
+                        <input type="search" name="buscar" placeholder="Buscar tarea..." aria-label="Buscar tarea">
+                    </p>
+
+                    <p class="cluster cluster--sm">
+                        <label for="por-pagina">Tareas por página:</label>
+                        <select id="por-pagina" name="por-pagina">
+                            <option value="5" selected>5</option>
+                            <option value="10">10</option>
+                            <option value="20">20</option>
+                        </select>
+                    </p>
                 </form>
-
-                <p class="task-pagination">
-                    <label class="task-pagination__label" for="por-pagina">Tareas por página:</label>
-                    <select class="task-pagination__select" id="por-pagina" name="por-pagina">
-                        <option value="5" selected>5</option>
-                        <option value="10">10</option>
-                        <option value="20">20</option>
-                    </select>
-                </p>
             </section>
         </section>
     </main>
@@ -160,9 +169,9 @@
 
         <nav class="footer__social" aria-label="Redes sociales">
             <ul class="footer__list footer__list--row">
-                <li><a class="footer__link" href="#">X</a></li>
-                <li><a class="footer__link" href="#">GitHub</a></li>
-                <li><a class="footer__link" href="#">LinkedIn</a></li>
+                <li><a class="enlace-social" href="#" aria-label="X (Twitter)"><i class="icon-twitter" aria-hidden="true"></i></a></li>
+                <li><a class="enlace-social" href="#" aria-label="GitHub"><i class="icon-github" aria-hidden="true"></i></a></li>
+                <li><a class="enlace-social" href="#" aria-label="LinkedIn"><i class="icon-linkedin" aria-hidden="true"></i></a></li>
             </ul>
         </nav>
     </footer>

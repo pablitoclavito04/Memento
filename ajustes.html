@@ -8,169 +8,216 @@
     <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-    <header class="header">
-        <h1 class="header__logo">MEMENTO</h1>
-        <nav class="header__nav" aria-label="Opciones de usuario">
-            <ul class="header__list">
+    <header class="cabecera">
+        <h1 class="cabecera__logo">MEMENTO</h1>
+        <nav aria-label="Opciones de usuario">
+            <ul class="cabecera__acciones">
                 <li>
-                    <button class="header__icon-button" type="button" aria-label="Cambiar a modo oscuro">
+                    <button class="boton-utilidad" type="button" aria-label="Cambiar a modo oscuro">
                         <i class="icon-moon" aria-hidden="true"></i>
                     </button>
                 </li>
                 <li>
-                    <button class="header__icon-button" type="button" aria-label="Notificaciones">
+                    <button class="boton-utilidad" type="button" aria-label="Notificaciones">
                         <i class="icon-bell" aria-hidden="true"></i>
                     </button>
                 </li>
                 <li>
-                    <a class="header__icon-button" href="perfil.html" aria-label="Perfil">
+                    <a class="boton-utilidad boton-utilidad--escritorio" href="perfil.html" aria-label="Perfil">
                         <i class="icon-user" aria-hidden="true"></i>
                     </a>
+                </li>
+                <li>
+                    <button class="boton-utilidad boton-utilidad--menu" type="button" popovertarget="menu-principal" aria-label="Abrir menú">
+                        <i class="icon-menu" aria-hidden="true"></i>
+                    </button>
                 </li>
             </ul>
         </nav>
     </header>
 
-    <main class="dashboard">
-        <nav class="sidebar" aria-label="Menú principal">
-            <ul class="sidebar__list">
+    <main class="with-sidebar">
+        <nav class="navegacion-lateral" id="menu-principal" popover aria-label="Menú principal">
+            <ul class="navegacion-lateral__lista">
                 <li>
-                    <a class="sidebar__link" href="pagina-princiapl.html">
+                    <a class="elemento-navegacion" href="pagina-princiapl.html">
                         <i class="icon-house" aria-hidden="true"></i>
                         Hoy
                     </a>
                 </li>
                 <li>
-                    <a class="sidebar__link" href="mis-tareas.html">
+                    <a class="elemento-navegacion" href="mis-tareas.html">
                         <i class="icon-list" aria-hidden="true"></i>
                         Mis tareas
                     </a>
                 </li>
                 <li>
-                    <a class="sidebar__link sidebar__link--active" href="perfil.html">
+                    <a class="elemento-navegacion elemento-navegacion--activo" href="perfil.html">
                         <i class="icon-user" aria-hidden="true"></i>
                         Perfil
                     </a>
                 </li>
             </ul>
 
-            <a class="sidebar__link sidebar__link--logout" href="index.html">
+            <a class="cerrar-sesion" href="index.html">
                 <i class="icon-log-out" aria-hidden="true"></i>
                 Cerrar sesión
             </a>
         </nav>
 
-        <section class="dashboard__content">
-            <header class="dashboard__intro">
-                <h2 class="dashboard__title">Ajustes</h2>
-                <p class="dashboard__subtitle">Configura y personaliza tu experiencia.</p>
-                <a class="dashboard__back" href="perfil.html">
+        <section class="with-sidebar__principal stack stack--xl">
+            <header class="cluster cluster--between">
+                <hgroup class="stack stack--sm">
+                    <h2>Ajustes</h2>
+                    <p class="u-texto-secundario">Configura y personaliza tu experiencia.</p>
+                </hgroup>
+                <a class="boton boton--secundario" href="perfil.html">
                     <i class="icon-undo-2" aria-hidden="true"></i>
                     Atrás
                 </a>
             </header>
 
-            <form class="settings" action="#" method="post">
-                <fieldset class="card settings__group">
-                    <legend class="settings__title">
-                        <i class="icon-bell" aria-hidden="true"></i>
-                        Notificaciones
-                    </legend>
+            <form class="stack stack--lg" action="#" method="post">
+            <section class="tarjeta">
+                <h3 class="tarjeta__titulo cluster cluster--sm">
+                    <i class="icon-bell" aria-hidden="true"></i>
+                    Notificaciones
+                </h3>
 
-                    <p class="settings__row">
-                        <i class="icon-clock settings__icon" aria-hidden="true"></i>
-                        <label class="settings__label" for="recordatorios">Recordatorios de tareas</label>
-                        <span class="settings__description">Recibe un aviso cuando se acerca la hora de una tarea.</span>
-                        <input class="settings__switch" type="checkbox" role="switch" id="recordatorios" name="recordatorios" checked>
-                    </p>
+                <p class="cluster cluster--between">
+                    <span class="cluster cluster--sm">
+                        <i class="icon-clock" aria-hidden="true"></i>
+                        <label for="recordatorios">Recordatorios de tareas</label>
+                    </span>
+                    <span class="cluster">
+                        <span class="u-texto-secundario u-texto-pequeno">Recibe un aviso cuando se acerca la hora de una tarea.</span>
+                        <input type="checkbox" role="switch" id="recordatorios" name="recordatorios" checked>
+                    </span>
+                </p>
 
-                    <p class="settings__row">
-                        <i class="icon-mail settings__icon" aria-hidden="true"></i>
-                        <label class="settings__label" for="email">Notificaciones por email</label>
-                        <span class="settings__description">Recibe un resumen de tus tareas por email.</span>
-                        <input class="settings__switch" type="checkbox" role="switch" id="email" name="email" checked>
-                    </p>
-                </fieldset>
+                <p class="cluster cluster--between">
+                    <span class="cluster cluster--sm">
+                        <i class="icon-mail" aria-hidden="true"></i>
+                        <label for="email">Notificaciones por email</label>
+                    </span>
+                    <span class="cluster">
+                        <span class="u-texto-secundario u-texto-pequeno">Recibe un resumen de tus tareas por email.</span>
+                        <input type="checkbox" role="switch" id="email" name="email" checked>
+                    </span>
+                </p>
+            </section>
 
-                <fieldset class="card settings__group">
-                    <legend class="settings__title">
-                        <i class="icon-calendar" aria-hidden="true"></i>
-                        Preferencias de tareas
-                    </legend>
+            <section class="tarjeta">
+                <h3 class="tarjeta__titulo cluster cluster--sm">
+                    <i class="icon-calendar" aria-hidden="true"></i>
+                    Preferencias de tareas
+                </h3>
 
-                    <p class="settings__row">
-                        <i class="icon-layout-grid settings__icon" aria-hidden="true"></i>
-                        <label class="settings__label" for="vista">Vista por defecto</label>
-                        <span class="settings__description">Elige qué vista mostrar al iniciar sesión.</span>
-                        <select class="settings__select" id="vista" name="vista">
+                <p class="cluster cluster--between">
+                    <span class="cluster cluster--sm">
+                        <i class="icon-layout-grid" aria-hidden="true"></i>
+                        <label for="vista">Vista por defecto</label>
+                    </span>
+                    <span class="cluster">
+                        <span class="u-texto-secundario u-texto-pequeno">Elige qué vista mostrar al iniciar sesión.</span>
+                        <select id="vista" name="vista">
                             <option value="hoy" selected>Hoy</option>
                             <option value="mis-tareas">Mis tareas</option>
                         </select>
-                    </p>
+                    </span>
+                </p>
 
-                    <p class="settings__row">
-                        <i class="icon-arrow-up-narrow-wide settings__icon" aria-hidden="true"></i>
-                        <label class="settings__label" for="orden">Orden de tareas</label>
-                        <span class="settings__description">Elige cómo se ordenan las tareas en los listados.</span>
-                        <select class="settings__select" id="orden" name="orden">
+                <p class="cluster cluster--between">
+                    <span class="cluster cluster--sm">
+                        <i class="icon-arrow-up-narrow-wide" aria-hidden="true"></i>
+                        <label for="orden">Orden de tareas</label>
+                    </span>
+                    <span class="cluster">
+                        <span class="u-texto-secundario u-texto-pequeno">Elige cómo se ordenan las tareas en los listados.</span>
+                        <select id="orden" name="orden">
                             <option value="fecha" selected>Por fecha y hora</option>
                             <option value="nombre">Por nombre</option>
                             <option value="estado">Por estado</option>
                         </select>
-                    </p>
+                    </span>
+                </p>
 
-                    <p class="settings__row">
-                        <i class="icon-eye settings__icon" aria-hidden="true"></i>
-                        <label class="settings__label" for="completadas">Mostrar tareas completadas</label>
-                        <span class="settings__description">Muestra las tareas realizadas en los listados.</span>
-                        <input class="settings__switch" type="checkbox" role="switch" id="completadas" name="completadas" checked>
-                    </p>
-                </fieldset>
+                <p class="cluster cluster--between">
+                    <span class="cluster cluster--sm">
+                        <i class="icon-eye" aria-hidden="true"></i>
+                        <label for="completadas">Mostrar tareas completadas</label>
+                    </span>
+                    <span class="cluster">
+                        <span class="u-texto-secundario u-texto-pequeno">Muestra las tareas realizadas en los listados.</span>
+                        <input type="checkbox" role="switch" id="completadas" name="completadas" checked>
+                    </span>
+                </p>
+            </section>
 
-                <fieldset class="card settings__group">
-                    <legend class="settings__title">
+            <section class="tarjeta">
+                <h3 class="tarjeta__titulo cluster cluster--sm">
+                    <i class="icon-user" aria-hidden="true"></i>
+                    Cuenta
+                </h3>
+
+                <p class="cluster cluster--between">
+                    <span class="cluster cluster--sm">
                         <i class="icon-user" aria-hidden="true"></i>
-                        Cuenta
-                    </legend>
+                        <strong>Cambiar nombre de usuario</strong>
+                    </span>
+                    <span class="cluster">
+                        <span class="u-texto-secundario u-texto-pequeno">Actualiza tu nombre en la app.</span>
+                        <a class="boton boton--secundario" href="#" aria-label="Cambiar nombre de usuario">Cambiar</a>
+                    </span>
+                </p>
 
-                    <p class="settings__row">
-                        <i class="icon-user settings__icon" aria-hidden="true"></i>
-                        <strong class="settings__label">Cambiar nombre de usuario</strong>
-                        <span class="settings__description">Actualiza tu nombre en la app.</span>
-                        <a class="button button--secondary settings__button" href="#" aria-label="Cambiar nombre de usuario">Cambiar</a>
-                    </p>
+                <p class="cluster cluster--between">
+                    <span class="cluster cluster--sm">
+                        <i class="icon-mail" aria-hidden="true"></i>
+                        <strong>Cambiar correo electrónico</strong>
+                    </span>
+                    <span class="cluster">
+                        <span class="u-texto-secundario u-texto-pequeno">Actualiza tu email.</span>
+                        <a class="boton boton--secundario" href="#" aria-label="Cambiar correo electrónico">Cambiar</a>
+                    </span>
+                </p>
 
-                    <p class="settings__row">
-                        <i class="icon-mail settings__icon" aria-hidden="true"></i>
-                        <strong class="settings__label">Cambiar correo electrónico</strong>
-                        <span class="settings__description">Actualiza tu email.</span>
-                        <a class="button button--secondary settings__button" href="#" aria-label="Cambiar correo electrónico">Cambiar</a>
-                    </p>
+                <p class="cluster cluster--between">
+                    <span class="cluster cluster--sm">
+                        <i class="icon-lock" aria-hidden="true"></i>
+                        <strong>Cambiar contraseña</strong>
+                    </span>
+                    <span class="cluster">
+                        <span class="u-texto-secundario u-texto-pequeno">Actualiza tu contraseña de acceso.</span>
+                        <a class="boton boton--secundario" href="#" aria-label="Cambiar contraseña">Cambiar</a>
+                    </span>
+                </p>
 
-                    <p class="settings__row">
-                        <i class="icon-lock settings__icon" aria-hidden="true"></i>
-                        <strong class="settings__label">Cambiar contraseña</strong>
-                        <span class="settings__description">Actualiza tu contraseña de acceso.</span>
-                        <a class="button button--secondary settings__button" href="#" aria-label="Cambiar contraseña">Cambiar</a>
-                    </p>
-
-                    <p class="settings__row">
-                        <i class="icon-globe settings__icon" aria-hidden="true"></i>
-                        <label class="settings__label" for="idioma">Cambiar idioma</label>
-                        <span class="settings__description">Cambia el idioma de la app.</span>
-                        <select class="settings__select" id="idioma" name="idioma">
+                <p class="cluster cluster--between">
+                    <span class="cluster cluster--sm">
+                        <i class="icon-globe" aria-hidden="true"></i>
+                        <label for="idioma">Cambiar idioma</label>
+                    </span>
+                    <span class="cluster">
+                        <span class="u-texto-secundario u-texto-pequeno">Cambia el idioma de la app.</span>
+                        <select id="idioma" name="idioma">
                             <option value="es" selected>Español</option>
                             <option value="en">English</option>
                         </select>
-                    </p>
+                    </span>
+                </p>
 
-                    <p class="settings__row">
-                        <i class="icon-trash-2 settings__icon" aria-hidden="true"></i>
-                        <strong class="settings__label">Eliminar cuenta</strong>
-                        <span class="settings__description">Elimina tu cuenta junto a todos tus datos.</span>
-                        <button class="button button--danger settings__button" type="submit" name="accion" value="eliminar-cuenta">Eliminar cuenta</button>
-                    </p>
-                </fieldset>
+                <p class="cluster cluster--between">
+                    <span class="cluster cluster--sm">
+                        <i class="icon-trash-2" aria-hidden="true"></i>
+                        <strong>Eliminar cuenta</strong>
+                    </span>
+                    <span class="cluster">
+                        <span class="u-texto-secundario u-texto-pequeno">Elimina tu cuenta junto a todos tus datos.</span>
+                        <button class="boton boton--peligro" type="submit" name="accion" value="eliminar-cuenta">Eliminar cuenta</button>
+                    </span>
+                </p>
+            </section>
             </form>
         </section>
     </main>
@@ -204,9 +251,9 @@
 
         <nav class="footer__social" aria-label="Redes sociales">
             <ul class="footer__list footer__list--row">
-                <li><a class="footer__link" href="#">X</a></li>
-                <li><a class="footer__link" href="#">GitHub</a></li>
-                <li><a class="footer__link" href="#">LinkedIn</a></li>
+                <li><a class="enlace-social" href="#" aria-label="X (Twitter)"><i class="icon-twitter" aria-hidden="true"></i></a></li>
+                <li><a class="enlace-social" href="#" aria-label="GitHub"><i class="icon-github" aria-hidden="true"></i></a></li>
+                <li><a class="enlace-social" href="#" aria-label="LinkedIn"><i class="icon-linkedin" aria-hidden="true"></i></a></li>
             </ul>
         </nav>
     </footer>

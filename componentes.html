@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Componentes de Memento</title>
+    <link rel="stylesheet" href="https://unpkg.com/lucide-static@0.460.0/font/lucide.css">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <header class="cabecera">
+        <h1 class="cabecera__logo">MEMENTO</h1>
+        <p class="u-texto-secundario">Página de componentes</p>
+    </header>
+
+    <main class="stack stack--xl">
+        <section class="u-modo-claro">
+            <section class="container stack stack--lg">
+                <h2>Modo claro</h2>
+                <p>Todos los componentes de Memento con sus variantes y estados, en modo claro y en modo oscuro. Los nombres son los mismos que en la página «Componentes» de Figma.</p>
+                <p class="u-texto-secundario u-texto-pequeno">Los estados hover y foco se ven al pasar el ratón o al navegar con la tecla Tab. Para ver la container query de la tarjeta, estrecha la ventana: el botón «Nueva tarea» pasa a ocupar todo el ancho cuando la tarjeta mide menos de 30rem.</p>
+                <article class="tarjeta">
+                    <header class="stack stack--xs">
+                        <h3 class="tarjeta__titulo">Botón</h3>
+                        <p class="u-texto-secundario u-texto-pequeno">Figma: «Botón principal», «Botón secundario», «Botón principal con icono», «Botón secundario con icono» y «Botón crear tarea». Hover y foco: pasa el ratón o usa la tecla Tab.</p>
+                    </header>
+                    <p class="stack stack--xs">
+                        <span class="u-texto-secundario u-texto-pequeno">Principal: normal · con icono · deshabilitado</span>
+                        <span class="cluster"><button class="boton" type="button">Crear tarea</button><button class="boton" type="button"><i class="icon-plus" aria-hidden="true"></i>Nueva tarea</button><button class="boton" type="button" disabled>Deshabilitado</button></span>
+                    </p>
+                    <p class="stack stack--xs">
+                        <span class="u-texto-secundario u-texto-pequeno">Secundario: normal · con icono · deshabilitado</span>
+                        <span class="cluster"><button class="boton boton--secundario" type="button">Ver tarea</button><button class="boton boton--secundario" type="button"><i class="icon-undo-2" aria-hidden="true"></i>Atrás</button><button class="boton boton--secundario" type="button" disabled>Deshabilitado</button></span>
+                    </p>
+                    <p class="stack stack--xs">
+                        <span class="u-texto-secundario u-texto-pequeno">Peligro: normal · deshabilitado</span>
+                        <span class="cluster"><button class="boton boton--peligro" type="button">Eliminar tarea</button><button class="boton boton--peligro" type="button" disabled>Deshabilitado</button></span>
+                    </p>
+                </article>
+
+                <article class="tarjeta">
+                    <header class="stack stack--xs">
+                        <h3 class="tarjeta__titulo">Botón de utilidad</h3>
+                        <p class="u-texto-secundario u-texto-pequeno">Figma: «Botón de utilidad» (Tema, Notificaciones, Perfil). El de menú solo aparece en móvil.</p>
+                    </header>
+                    <p class="stack stack--xs">
+                        <span class="u-texto-secundario u-texto-pequeno">Tema · Notificaciones · Perfil · deshabilitado</span>
+                        <span class="cluster"><button class="boton-utilidad" type="button" aria-label="Cambiar a modo oscuro"><i class="icon-moon" aria-hidden="true"></i></button><button class="boton-utilidad" type="button" aria-label="Notificaciones"><i class="icon-bell" aria-hidden="true"></i></button><a class="boton-utilidad" href="perfil.html" aria-label="Perfil"><i class="icon-user" aria-hidden="true"></i></a><button class="boton-utilidad" type="button" aria-label="Notificaciones (deshabilitado)" disabled><i class="icon-bell" aria-hidden="true"></i></button></span>
+                    </p>
+                </article>
+
+                <article class="tarjeta">
+                    <header class="stack stack--xs">
+                        <h3 class="tarjeta__titulo">Casilla de tarea</h3>
+                        <p class="u-texto-secundario u-texto-pequeno">Figma: «Casilla de tarea» (Marcada, Vacía, Deshabilitado). El error se muestra con :user-invalid; aquí se fuerza con aria-invalid.</p>
+                    </header>
+                    <p class="stack stack--xs">
+                        <span class="u-texto-secundario u-texto-pequeno">Marcada · vacía · deshabilitada · error</span>
+                        <span class="cluster"><input class="casilla-tarea" type="checkbox" checked aria-label="Ejemplo marcada"><input class="casilla-tarea" type="checkbox" aria-label="Ejemplo vacía"><input class="casilla-tarea" type="checkbox" checked disabled aria-label="Ejemplo deshabilitada"><input class="casilla-tarea" type="checkbox" aria-invalid="true" aria-label="Ejemplo con error"></span>
+                    </p>
+                </article>
+
+                <article class="tarjeta">
+                    <header class="stack stack--xs">
+                        <h3 class="tarjeta__titulo">Etiqueta de estado</h3>
+                        <p class="u-texto-secundario u-texto-pequeno">Figma: «Etiqueta de estado» (Realizada, Pendiente). No es interactiva: no tiene hover, foco ni deshabilitado.</p>
+                    </header>
+                    <p class="stack stack--xs">
+                        <span class="u-texto-secundario u-texto-pequeno">Realizada · Pendiente</span>
+                        <span class="cluster"><span class="etiqueta-estado etiqueta-estado--realizada">Realizada</span><span class="etiqueta-estado etiqueta-estado--pendiente">Pendiente</span></span>
+                    </p>
+                </article>
+
+                <article class="tarjeta">
+                    <header class="stack stack--xs">
+                        <h3 class="tarjeta__titulo">Elemento de navegación y Cerrar sesión</h3>
+                        <p class="u-texto-secundario u-texto-pequeno">Figma: «Elemento de navegación» (Activo, Normal, Hover, Foco) y «Cerrar sesión». Hover y foco: pasa el ratón o usa la tecla Tab.</p>
+                    </header>
+                    <ul class="stack stack--sm">
+                        <li><a class="elemento-navegacion elemento-navegacion--activo" href="#"><i class="icon-house" aria-hidden="true"></i>Hoy (activo)</a></li>
+                        <li><a class="elemento-navegacion" href="#"><i class="icon-list" aria-hidden="true"></i>Mis tareas (normal)</a></li>
+                        <li><a class="cerrar-sesion" href="#"><i class="icon-log-out" aria-hidden="true"></i>Cerrar sesión</a></li>
+                    </ul>
+                </article>
+
+                <article class="tarjeta">
+                    <header class="stack stack--xs">
+                        <h3 class="tarjeta__titulo">Enlace social</h3>
+                        <p class="u-texto-secundario u-texto-pequeno">Figma: «Enlace social» (Twitter, GitHub, LinkedIn). Foco: usa la tecla Tab.</p>
+                    </header>
+                    <p class="stack stack--xs">
+                        <span class="u-texto-secundario u-texto-pequeno">Twitter · GitHub · LinkedIn</span>
+                        <span class="cluster"><a class="enlace-social" href="#" aria-label="X (Twitter)"><i class="icon-twitter" aria-hidden="true"></i></a><a class="enlace-social" href="#" aria-label="GitHub"><i class="icon-github" aria-hidden="true"></i></a><a class="enlace-social" href="#" aria-label="LinkedIn"><i class="icon-linkedin" aria-hidden="true"></i></a></span>
+                    </p>
+                </article>
+
+                <section class="grid grid--2">
+                    <article class="tarjeta">
+                        <header class="tarjeta__cabecera">
+                            <h3 class="tarjeta__titulo">Próxima tarea</h3>
+                            <span class="etiqueta-estado etiqueta-estado--pendiente">Pendiente</span>
+                        </header>
+                        <p class="tarjeta__detalle">
+                            <span class="tarjeta__icono"><i class="icon-clock" aria-hidden="true"></i></span>
+                            <strong class="tarjeta__nombre">Partido de padel</strong>
+                            <span class="tarjeta__hora">Hoy - 20:00</span>
+                        </p>
+                        <a class="boton boton--secundario tarjeta__accion" href="#">Ver tarea</a>
+                    </article>
+
+                    <article class="tarjeta">
+                        <header class="tarjeta__cabecera">
+                            <h3 class="tarjeta__titulo">Tareas de hoy</h3>
+                            <i class="icon-circle-check tarjeta__icono-estado" aria-hidden="true"></i>
+                        </header>
+                        <p class="tarjeta__resumen">
+                            <strong class="tarjeta__cifra">2/3</strong>
+                            <span class="tarjeta__etiqueta">Tareas completadas hoy</span>
+                            <strong class="tarjeta__porcentaje">66%</strong>
+                        </p>
+                        <progress class="tarjeta__barra" value="2" max="3" aria-label="Tareas completadas hoy">2 de 3</progress>
+                        <p class="tarjeta__nota">Un paso más para completar tu día.</p>
+                    </article>
+                </section>
+
+                <section class="tarjeta">
+                    <header class="tarjeta__cabecera">
+                        <h3 class="tarjeta__titulo">Panel de tareas del día y Fila de tarea</h3>
+                        <a class="boton tarjeta__boton" href="#"><i class="icon-plus" aria-hidden="true"></i>Nueva tarea</a>
+                    </header>
+                    <table class="panel-tareas">
+                        <thead>
+                            <tr>
+                                <th class="panel-tareas__titulo-columna" scope="col">Estado</th>
+                                <th class="panel-tareas__titulo-columna" scope="col">Hora</th>
+                                <th class="panel-tareas__titulo-columna" scope="col">Tarea</th>
+                                <th class="panel-tareas__titulo-columna" scope="col">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="fila-tarea">
+                                <td class="fila-tarea__celda"><input class="casilla-tarea" type="checkbox" checked aria-label="Marcar Sacar al perro como realizada"></td>
+                                <td class="fila-tarea__celda">10:00</td>
+                                <th class="fila-tarea__nombre" scope="row">Sacar al perro</th>
+                                <td class="fila-tarea__celda"><span class="etiqueta-estado etiqueta-estado--realizada">Realizada</span></td>
+                            </tr>
+                            <tr class="fila-tarea fila-tarea--pendiente">
+                                <td class="fila-tarea__celda"><input class="casilla-tarea" type="checkbox" aria-label="Marcar Partido de padel como realizada"></td>
+                                <td class="fila-tarea__celda">20:00</td>
+                                <th class="fila-tarea__nombre" scope="row">Partido de padel</th>
+                                <td class="fila-tarea__celda"><span class="etiqueta-estado etiqueta-estado--pendiente">Pendiente</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+            </section>
+        </section>
+
+        <section class="u-modo-oscuro">
+            <section class="container stack stack--lg">
+                <h2>Modo oscuro</h2>
+                <article class="tarjeta">
+                    <header class="stack stack--xs">
+                        <h3 class="tarjeta__titulo">Botón</h3>
+                        <p class="u-texto-secundario u-texto-pequeno">Figma: «Botón principal», «Botón secundario», «Botón principal con icono», «Botón secundario con icono» y «Botón crear tarea». Hover y foco: pasa el ratón o usa la tecla Tab.</p>
+                    </header>
+                    <p class="stack stack--xs">
+                        <span class="u-texto-secundario u-texto-pequeno">Principal: normal · con icono · deshabilitado</span>
+                        <span class="cluster"><button class="boton" type="button">Crear tarea</button><button class="boton" type="button"><i class="icon-plus" aria-hidden="true"></i>Nueva tarea</button><button class="boton" type="button" disabled>Deshabilitado</button></span>
+                    </p>
+                    <p class="stack stack--xs">
+                        <span class="u-texto-secundario u-texto-pequeno">Secundario: normal · con icono · deshabilitado</span>
+                        <span class="cluster"><button class="boton boton--secundario" type="button">Ver tarea</button><button class="boton boton--secundario" type="button"><i class="icon-undo-2" aria-hidden="true"></i>Atrás</button><button class="boton boton--secundario" type="button" disabled>Deshabilitado</button></span>
+                    </p>
+                    <p class="stack stack--xs">
+                        <span class="u-texto-secundario u-texto-pequeno">Peligro: normal · deshabilitado</span>
+                        <span class="cluster"><button class="boton boton--peligro" type="button">Eliminar tarea</button><button class="boton boton--peligro" type="button" disabled>Deshabilitado</button></span>
+                    </p>
+                </article>
+
+                <article class="tarjeta">
+                    <header class="stack stack--xs">
+                        <h3 class="tarjeta__titulo">Botón de utilidad</h3>
+                        <p class="u-texto-secundario u-texto-pequeno">Figma: «Botón de utilidad» (Tema, Notificaciones, Perfil). El de menú solo aparece en móvil.</p>
+                    </header>
+                    <p class="stack stack--xs">
+                        <span class="u-texto-secundario u-texto-pequeno">Tema · Notificaciones · Perfil · deshabilitado</span>
+                        <span class="cluster"><button class="boton-utilidad" type="button" aria-label="Cambiar a modo oscuro"><i class="icon-moon" aria-hidden="true"></i></button><button class="boton-utilidad" type="button" aria-label="Notificaciones"><i class="icon-bell" aria-hidden="true"></i></button><a class="boton-utilidad" href="perfil.html" aria-label="Perfil"><i class="icon-user" aria-hidden="true"></i></a><button class="boton-utilidad" type="button" aria-label="Notificaciones (deshabilitado)" disabled><i class="icon-bell" aria-hidden="true"></i></button></span>
+                    </p>
+                </article>
+
+                <article class="tarjeta">
+                    <header class="stack stack--xs">
+                        <h3 class="tarjeta__titulo">Casilla de tarea</h3>
+                        <p class="u-texto-secundario u-texto-pequeno">Figma: «Casilla de tarea» (Marcada, Vacía, Deshabilitado). El error se muestra con :user-invalid; aquí se fuerza con aria-invalid.</p>
+                    </header>
+                    <p class="stack stack--xs">
+                        <span class="u-texto-secundario u-texto-pequeno">Marcada · vacía · deshabilitada · error</span>
+                        <span class="cluster"><input class="casilla-tarea" type="checkbox" checked aria-label="Ejemplo marcada"><input class="casilla-tarea" type="checkbox" aria-label="Ejemplo vacía"><input class="casilla-tarea" type="checkbox" checked disabled aria-label="Ejemplo deshabilitada"><input class="casilla-tarea" type="checkbox" aria-invalid="true" aria-label="Ejemplo con error"></span>
+                    </p>
+                </article>
+
+                <article class="tarjeta">
+                    <header class="stack stack--xs">
+                        <h3 class="tarjeta__titulo">Etiqueta de estado</h3>
+                        <p class="u-texto-secundario u-texto-pequeno">Figma: «Etiqueta de estado» (Realizada, Pendiente). No es interactiva: no tiene hover, foco ni deshabilitado.</p>
+                    </header>
+                    <p class="stack stack--xs">
+                        <span class="u-texto-secundario u-texto-pequeno">Realizada · Pendiente</span>
+                        <span class="cluster"><span class="etiqueta-estado etiqueta-estado--realizada">Realizada</span><span class="etiqueta-estado etiqueta-estado--pendiente">Pendiente</span></span>
+                    </p>
+                </article>
+
+                <article class="tarjeta">
+                    <header class="stack stack--xs">
+                        <h3 class="tarjeta__titulo">Elemento de navegación y Cerrar sesión</h3>
+                        <p class="u-texto-secundario u-texto-pequeno">Figma: «Elemento de navegación» (Activo, Normal, Hover, Foco) y «Cerrar sesión». Hover y foco: pasa el ratón o usa la tecla Tab.</p>
+                    </header>
+                    <ul class="stack stack--sm">
+                        <li><a class="elemento-navegacion elemento-navegacion--activo" href="#"><i class="icon-house" aria-hidden="true"></i>Hoy (activo)</a></li>
+                        <li><a class="elemento-navegacion" href="#"><i class="icon-list" aria-hidden="true"></i>Mis tareas (normal)</a></li>
+                        <li><a class="cerrar-sesion" href="#"><i class="icon-log-out" aria-hidden="true"></i>Cerrar sesión</a></li>
+                    </ul>
+                </article>
+
+                <article class="tarjeta">
+                    <header class="stack stack--xs">
+                        <h3 class="tarjeta__titulo">Enlace social</h3>
+                        <p class="u-texto-secundario u-texto-pequeno">Figma: «Enlace social» (Twitter, GitHub, LinkedIn). Foco: usa la tecla Tab.</p>
+                    </header>
+                    <p class="stack stack--xs">
+                        <span class="u-texto-secundario u-texto-pequeno">Twitter · GitHub · LinkedIn</span>
+                        <span class="cluster"><a class="enlace-social" href="#" aria-label="X (Twitter)"><i class="icon-twitter" aria-hidden="true"></i></a><a class="enlace-social" href="#" aria-label="GitHub"><i class="icon-github" aria-hidden="true"></i></a><a class="enlace-social" href="#" aria-label="LinkedIn"><i class="icon-linkedin" aria-hidden="true"></i></a></span>
+                    </p>
+                </article>
+
+                <section class="grid grid--2">
+                    <article class="tarjeta">
+                        <header class="tarjeta__cabecera">
+                            <h3 class="tarjeta__titulo">Próxima tarea</h3>
+                            <span class="etiqueta-estado etiqueta-estado--pendiente">Pendiente</span>
+                        </header>
+                        <p class="tarjeta__detalle">
+                            <span class="tarjeta__icono"><i class="icon-clock" aria-hidden="true"></i></span>
+                            <strong class="tarjeta__nombre">Partido de padel</strong>
+                            <span class="tarjeta__hora">Hoy - 20:00</span>
+                        </p>
+                        <a class="boton boton--secundario tarjeta__accion" href="#">Ver tarea</a>
+                    </article>
+
+                    <article class="tarjeta">
+                        <header class="tarjeta__cabecera">
+                            <h3 class="tarjeta__titulo">Tareas de hoy</h3>
+                            <i class="icon-circle-check tarjeta__icono-estado" aria-hidden="true"></i>
+                        </header>
+                        <p class="tarjeta__resumen">
+                            <strong class="tarjeta__cifra">2/3</strong>
+                            <span class="tarjeta__etiqueta">Tareas completadas hoy</span>
+                            <strong class="tarjeta__porcentaje">66%</strong>
+                        </p>
+                        <progress class="tarjeta__barra" value="2" max="3" aria-label="Tareas completadas hoy">2 de 3</progress>
+                        <p class="tarjeta__nota">Un paso más para completar tu día.</p>
+                    </article>
+                </section>
+
+                <section class="tarjeta">
+                    <header class="tarjeta__cabecera">
+                        <h3 class="tarjeta__titulo">Panel de tareas del día y Fila de tarea</h3>
+                        <a class="boton tarjeta__boton" href="#"><i class="icon-plus" aria-hidden="true"></i>Nueva tarea</a>
+                    </header>
+                    <table class="panel-tareas">
+                        <thead>
+                            <tr>
+                                <th class="panel-tareas__titulo-columna" scope="col">Estado</th>
+                                <th class="panel-tareas__titulo-columna" scope="col">Hora</th>
+                                <th class="panel-tareas__titulo-columna" scope="col">Tarea</th>
+                                <th class="panel-tareas__titulo-columna" scope="col">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="fila-tarea">
+                                <td class="fila-tarea__celda"><input class="casilla-tarea" type="checkbox" checked aria-label="Marcar Sacar al perro como realizada"></td>
+                                <td class="fila-tarea__celda">10:00</td>
+                                <th class="fila-tarea__nombre" scope="row">Sacar al perro</th>
+                                <td class="fila-tarea__celda"><span class="etiqueta-estado etiqueta-estado--realizada">Realizada</span></td>
+                            </tr>
+                            <tr class="fila-tarea fila-tarea--pendiente">
+                                <td class="fila-tarea__celda"><input class="casilla-tarea" type="checkbox" aria-label="Marcar Partido de padel como realizada"></td>
+                                <td class="fila-tarea__celda">20:00</td>
+                                <th class="fila-tarea__nombre" scope="row">Partido de padel</th>
+                                <td class="fila-tarea__celda"><span class="etiqueta-estado etiqueta-estado--pendiente">Pendiente</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+            </section>
+        </section>
+    </main>
+</body>
+</html>

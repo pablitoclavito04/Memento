@@ -8,113 +8,122 @@
     <title>Nueva tarea - Memento</title>
 </head>
 <body>
-    <header class="header">
-        <h1 class="header__logo">MEMENTO</h1>
-        <nav class="header__nav" aria-label="Opciones de usuario">
-            <ul class="header__list">
+    <header class="cabecera">
+        <h1 class="cabecera__logo">MEMENTO</h1>
+        <nav aria-label="Opciones de usuario">
+            <ul class="cabecera__acciones">
                 <li>
-                    <button class="header__icon-button" type="button" aria-label="Cambiar a modo oscuro">
+                    <button class="boton-utilidad" type="button" aria-label="Cambiar a modo oscuro">
                         <i class="icon-moon" aria-hidden="true"></i>
                     </button>
                 </li>
                 <li>
-                    <button class="header__icon-button" type="button" aria-label="Notificaciones">
+                    <button class="boton-utilidad" type="button" aria-label="Notificaciones">
                         <i class="icon-bell" aria-hidden="true"></i>
                     </button>
                 </li>
                 <li>
-                    <a class="header__icon-button" href="perfil.html" aria-label="Perfil">
+                    <a class="boton-utilidad boton-utilidad--escritorio" href="perfil.html" aria-label="Perfil">
                         <i class="icon-user" aria-hidden="true"></i>
                     </a>
+                </li>
+                <li>
+                    <button class="boton-utilidad boton-utilidad--menu" type="button" popovertarget="menu-principal" aria-label="Abrir menú">
+                        <i class="icon-menu" aria-hidden="true"></i>
+                    </button>
                 </li>
             </ul>
         </nav>
     </header>
 
-    <main class="dashboard">
-        <nav class="sidebar" aria-label="Menú principal">
-            <ul class="sidebar__list">
+    <main class="with-sidebar">
+        <nav class="navegacion-lateral" id="menu-principal" popover aria-label="Menú principal">
+            <ul class="navegacion-lateral__lista">
                 <li>
-                    <a class="sidebar__link sidebar__link--active" href="pagina-princiapl.html">
+                    <a class="elemento-navegacion elemento-navegacion--activo" href="pagina-princiapl.html">
                         <i class="icon-house" aria-hidden="true"></i>
                         Hoy
                     </a>
                 </li>
                 <li>
-                    <a class="sidebar__link" href="mis-tareas.html">
+                    <a class="elemento-navegacion" href="mis-tareas.html">
                         <i class="icon-list" aria-hidden="true"></i>
                         Mis tareas
                     </a>
                 </li>
                 <li>
-                    <a class="sidebar__link" href="perfil.html">
+                    <a class="elemento-navegacion" href="perfil.html">
                         <i class="icon-user" aria-hidden="true"></i>
                         Perfil
                     </a>
                 </li>
             </ul>
 
-            <a class="sidebar__link sidebar__link--logout" href="index.html">
+            <a class="cerrar-sesion" href="index.html">
                 <i class="icon-log-out" aria-hidden="true"></i>
                 Cerrar sesión
             </a>
         </nav>
 
-        <section class="dashboard__content">
-            <header class="dashboard__intro">
-                <h2 class="dashboard__title">Nueva tarea</h2>
-                <p class="dashboard__subtitle">Rellena los datos de la tarea para añadirla a tu lista.</p>
-                <a class="dashboard__back" href="pagina-princiapl.html">
+        <section class="with-sidebar__principal stack stack--xl">
+            <header class="cluster cluster--between">
+                <hgroup class="stack stack--sm">
+                    <h2>Nueva tarea</h2>
+                    <p class="u-texto-secundario">Rellena los datos de la tarea para añadirla a tu lista.</p>
+                </hgroup>
+                <a class="boton boton--secundario" href="pagina-princiapl.html">
                     <i class="icon-undo-2" aria-hidden="true"></i>
                     Atrás
                 </a>
             </header>
 
-            <form class="card task-form" action="#" method="post">
-                <p class="task-form__field">
-                    <label class="task-form__label" for="nombre">Nombre de la tarea</label>
-                    <input class="task-form__input" type="text" id="nombre" name="nombre" placeholder="Escribe el nombre de la tarea" required>
-                </p>
+            <form class="tarjeta" action="#" method="post">
+                <fieldset class="grid grid--2">
+                    <p class="stack stack--sm">
+                        <label for="nombre">Nombre de la tarea</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Escribe el nombre de la tarea" required>
+                    </p>
 
-                <p class="task-form__field">
-                    <label class="task-form__label" for="fecha">Fecha</label>
-                    <input class="task-form__input" type="date" id="fecha" name="fecha" required>
-                </p>
+                    <p class="stack stack--sm">
+                        <label for="descripcion">Descripción (Opcional)</label>
+                        <textarea id="descripcion" name="descripcion" rows="4" placeholder="Agrega detalles o notas adicionales"></textarea>
+                    </p>
 
-                <p class="task-form__field">
-                    <label class="task-form__label" for="hora">Hora</label>
-                    <input class="task-form__input" type="time" id="hora" name="hora" required>
-                </p>
+                    <p class="stack stack--sm">
+                        <label for="fecha">Fecha</label>
+                        <input type="date" id="fecha" name="fecha" required>
+                    </p>
 
-                <p class="task-form__field">
-                    <label class="task-form__label" for="repeticion">Repetición</label>
-                    <select class="task-form__input" id="repeticion" name="repeticion">
-                        <option value="ninguna" selected>Sin repetición</option>
-                        <option value="diaria">Cada día</option>
-                        <option value="semanal">Cada semana</option>
-                        <option value="mensual">Cada mes</option>
-                    </select>
-                </p>
+                    <p class="stack stack--sm">
+                        <label for="hora">Hora</label>
+                        <input type="time" id="hora" name="hora" required>
+                    </p>
 
-                <p class="task-form__field task-form__field--description">
-                    <label class="task-form__label" for="descripcion">Descripción (Opcional)</label>
-                    <textarea class="task-form__input task-form__textarea" id="descripcion" name="descripcion" rows="5" placeholder="Agrega detalles o notas adicionales"></textarea>
-                </p>
+                    <p class="stack stack--sm">
+                        <label for="repeticion">Repetición</label>
+                        <select id="repeticion" name="repeticion">
+                            <option value="ninguna" selected>Sin repetición</option>
+                            <option value="diaria">Cada día</option>
+                            <option value="semanal">Cada semana</option>
+                            <option value="mensual">Cada mes</option>
+                        </select>
+                    </p>
 
-                <p class="task-form__field">
-                    <label class="task-form__label" for="recordatorio">Recordatorio</label>
-                    <select class="task-form__input" id="recordatorio" name="recordatorio">
-                        <option value="ninguno" selected>Sin recordatorio</option>
-                        <option value="0">A la hora de la tarea</option>
-                        <option value="15">15 minutos antes</option>
-                        <option value="60">1 hora antes</option>
-                        <option value="1440">1 día antes</option>
-                    </select>
-                </p>
+                    <p class="stack stack--sm">
+                        <label for="recordatorio">Recordatorio</label>
+                        <select id="recordatorio" name="recordatorio">
+                            <option value="ninguno" selected>Sin recordatorio</option>
+                            <option value="0">A la hora de la tarea</option>
+                            <option value="15">15 minutos antes</option>
+                            <option value="60">1 hora antes</option>
+                            <option value="1440">1 día antes</option>
+                        </select>
+                    </p>
+                </fieldset>
 
-                <p class="task-form__actions">
-                    <button class="button button--primary" type="submit">Crear tarea</button>
-                    <a class="button button--secondary" href="pagina-princiapl.html">Cancelar</a>
+                <p class="cluster cluster--end">
+                    <button class="boton" type="submit">Crear tarea</button>
+                    <a class="boton boton--secundario" href="pagina-princiapl.html">Cancelar</a>
                 </p>
             </form>
         </section>
@@ -149,9 +158,9 @@
 
         <nav class="footer__social" aria-label="Redes sociales">
             <ul class="footer__list footer__list--row">
-                <li><a class="footer__link" href="#">X</a></li>
-                <li><a class="footer__link" href="#">GitHub</a></li>
-                <li><a class="footer__link" href="#">LinkedIn</a></li>
+                <li><a class="enlace-social" href="#" aria-label="X (Twitter)"><i class="icon-twitter" aria-hidden="true"></i></a></li>
+                <li><a class="enlace-social" href="#" aria-label="GitHub"><i class="icon-github" aria-hidden="true"></i></a></li>
+                <li><a class="enlace-social" href="#" aria-label="LinkedIn"><i class="icon-linkedin" aria-hidden="true"></i></a></li>
             </ul>
         </nav>
     </footer>

@@ -3,16 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/lucide-static@0.460.0/font/lucide.css">
     <link rel="stylesheet" href="css/main.css">
     <title>Página de bienvenida de Memento</title>
 </head>
 <body>
-    <header class="header">
-        <h1 class="header__logo">MEMENTO</h1>
-        <nav class="header__nav" aria-label="Acceso">
-            <ul class="header__list">
-                <li><a class="button button--secondary" href="pages/login.html">Iniciar sesión</a></li>
-                <li><a class="button button--primary" href="pages/register.html">Crear cuenta</a></li>
+    <header class="cabecera cabecera--bienvenida">
+        <h1 class="cabecera__logo">MEMENTO</h1>
+        <nav aria-label="Acceso">
+            <ul class="cabecera__acciones">
+                <li><a class="boton boton--secundario" href="pages/login.html">Iniciar sesión</a></li>
+                <li><a class="boton" href="pages/register.html">Crear cuenta</a></li>
             </ul>
         </nav>
     </header>
@@ -107,9 +108,9 @@
 
         <nav class="footer__social" aria-label="Redes sociales">
             <ul class="footer__list footer__list--row">
-                <li><a class="footer__link" href="#">X</a></li>
-                <li><a class="footer__link" href="#">GitHub</a></li>
-                <li><a class="footer__link" href="#">LinkedIn</a></li>
+                <li><a class="enlace-social" href="#" aria-label="X (Twitter)"><i class="icon-twitter" aria-hidden="true"></i></a></li>
+                <li><a class="enlace-social" href="#" aria-label="GitHub"><i class="icon-github" aria-hidden="true"></i></a></li>
+                <li><a class="enlace-social" href="#" aria-label="LinkedIn"><i class="icon-linkedin" aria-hidden="true"></i></a></li>
             </ul>
         </nav>
     </footer>

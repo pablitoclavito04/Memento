@@ -8,106 +8,116 @@
     <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-    <header class="header">
-        <h1 class="header__logo">MEMENTO</h1>
-        <nav class="header__nav" aria-label="Opciones de usuario">
-            <ul class="header__list">
+    <header class="cabecera">
+        <h1 class="cabecera__logo">MEMENTO</h1>
+        <nav aria-label="Opciones de usuario">
+            <ul class="cabecera__acciones">
                 <li>
-                    <button class="header__icon-button" type="button" aria-label="Cambiar a modo oscuro">
+                    <button class="boton-utilidad" type="button" aria-label="Cambiar a modo oscuro">
                         <i class="icon-moon" aria-hidden="true"></i>
                     </button>
                 </li>
                 <li>
-                    <button class="header__icon-button" type="button" aria-label="Notificaciones">
+                    <button class="boton-utilidad" type="button" aria-label="Notificaciones">
                         <i class="icon-bell" aria-hidden="true"></i>
                     </button>
                 </li>
                 <li>
-                    <a class="header__icon-button" href="perfil.html" aria-label="Perfil">
+                    <a class="boton-utilidad boton-utilidad--escritorio" href="perfil.html" aria-label="Perfil">
                         <i class="icon-user" aria-hidden="true"></i>
                     </a>
+                </li>
+                <li>
+                    <button class="boton-utilidad boton-utilidad--menu" type="button" popovertarget="menu-principal" aria-label="Abrir menú">
+                        <i class="icon-menu" aria-hidden="true"></i>
+                    </button>
                 </li>
             </ul>
         </nav>
     </header>
 
-    <main class="dashboard">
-        <nav class="sidebar" aria-label="Menú principal">
-            <ul class="sidebar__list">
+    <main class="with-sidebar">
+        <nav class="navegacion-lateral" id="menu-principal" popover aria-label="Menú principal">
+            <ul class="navegacion-lateral__lista">
                 <li>
-                    <a class="sidebar__link" href="pagina-princiapl.html">
+                    <a class="elemento-navegacion" href="pagina-princiapl.html">
                         <i class="icon-house" aria-hidden="true"></i>
                         Hoy
                     </a>
                 </li>
                 <li>
-                    <a class="sidebar__link" href="mis-tareas.html">
+                    <a class="elemento-navegacion" href="mis-tareas.html">
                         <i class="icon-list" aria-hidden="true"></i>
                         Mis tareas
                     </a>
                 </li>
                 <li>
-                    <a class="sidebar__link sidebar__link--active" href="perfil.html" aria-current="page">
+                    <a class="elemento-navegacion elemento-navegacion--activo" href="perfil.html" aria-current="page">
                         <i class="icon-user" aria-hidden="true"></i>
                         Perfil
                     </a>
                 </li>
             </ul>
 
-            <a class="sidebar__link sidebar__link--logout" href="index.html">
+            <a class="cerrar-sesion" href="index.html">
                 <i class="icon-log-out" aria-hidden="true"></i>
                 Cerrar sesión
             </a>
         </nav>
 
-        <section class="dashboard__content">
-            <header class="dashboard__intro">
-                <h2 class="dashboard__title">Perfil</h2>
-                <p class="dashboard__subtitle">Aquí puedes ver y modificar tu información personal.</p>
-                <a class="button button--primary" href="ajustes.html">Ajustes</a>
+        <section class="with-sidebar__principal stack stack--xl">
+            <header class="cluster cluster--between">
+                <hgroup class="stack stack--sm">
+                    <h2>Perfil</h2>
+                    <p class="u-texto-secundario">Aquí puedes ver y modificar tu información personal.</p>
+                </hgroup>
+                <a class="boton" href="ajustes.html">Ajustes</a>
             </header>
 
-            <form class="card profile" action="#" method="post" enctype="multipart/form-data">
-                <figure class="profile__photo">
-                    <i class="icon-circle-user profile__avatar" aria-hidden="true"></i>
-                    <figcaption>
-                        <label class="button button--primary" for="foto">Cambiar foto</label>
-                        <input class="profile__file" type="file" id="foto" name="foto" accept="image/*">
-                    </figcaption>
-                </figure>
+            <form class="tarjeta" action="#" method="post" enctype="multipart/form-data">
+                <fieldset class="grid grid--lateral">
+                    <figure class="stack stack--sm">
+                        <i class="icon-circle-user tarjeta__icono" aria-hidden="true"></i>
+                        <figcaption class="stack stack--sm">
+                            <label class="boton" for="foto">Cambiar foto</label>
+                            <input type="file" id="foto" name="foto" accept="image/*">
+                        </figcaption>
+                    </figure>
 
-                <p class="task-form__field">
-                    <label class="task-form__label" for="usuario">Nombre de usuario</label>
-                    <input class="task-form__input" type="text" id="usuario" name="usuario" placeholder="Nombre de usuario" autocomplete="username">
-                </p>
-
-                <p class="task-form__field">
-                    <label class="task-form__label" for="correo">Correo electrónico</label>
-                    <input class="task-form__input" type="email" id="correo" name="correo" placeholder="Correo electrónico" autocomplete="email">
-                </p>
+                    <p class="stack">
+                        <span class="stack stack--sm">
+                            <label for="usuario">Nombre de usuario</label>
+                            <input type="text" id="usuario" name="usuario" placeholder="Nombre de usuario" autocomplete="username">
+                        </span>
+                        <span class="stack stack--sm">
+                            <label for="correo">Correo electrónico</label>
+                            <input type="email" id="correo" name="correo" placeholder="Correo electrónico" autocomplete="email">
+                        </span>
+                    </p>
+                </fieldset>
             </form>
 
-            <section class="card account-info">
-                <h3 class="card__title">Información de la cuenta</h3>
+            <section class="tarjeta">
+                <h3 class="tarjeta__titulo">Información de la cuenta</h3>
 
-                <dl class="account-info__list">
-                    <dt class="account-info__term">
-                        <i class="icon-calendar account-info__icon" aria-hidden="true"></i>
+                <dl class="grid grid--lateral grid--tight">
+                    <dt class="cluster cluster--sm u-texto-secundario">
+                        <i class="icon-calendar" aria-hidden="true"></i>
                         Fecha de registro
                     </dt>
-                    <dd class="account-info__value"><time datetime="2026-02-01">X de febrero del 20XX</time></dd>
+                    <dd><strong><time datetime="2026-02-01">X de febrero del 20XX</time></strong></dd>
 
-                    <dt class="account-info__term">
-                        <i class="icon-globe account-info__icon" aria-hidden="true"></i>
+                    <dt class="cluster cluster--sm u-texto-secundario">
+                        <i class="icon-globe" aria-hidden="true"></i>
                         Idioma
                     </dt>
-                    <dd class="account-info__value">Español</dd>
+                    <dd><strong>Español</strong></dd>
 
-                    <dt class="account-info__term">
-                        <i class="icon-clock account-info__icon" aria-hidden="true"></i>
+                    <dt class="cluster cluster--sm u-texto-secundario">
+                        <i class="icon-clock" aria-hidden="true"></i>
                         Zona horaria
                     </dt>
-                    <dd class="account-info__value">(UTC+01:00) Madrid</dd>
+                    <dd><strong>(UTC+01:00) Madrid</strong></dd>
                 </dl>
             </section>
         </section>
@@ -142,9 +152,9 @@
 
         <nav class="footer__social" aria-label="Redes sociales">
             <ul class="footer__list footer__list--row">
-                <li><a class="footer__link" href="#">X</a></li>
-                <li><a class="footer__link" href="#">GitHub</a></li>
-                <li><a class="footer__link" href="#">LinkedIn</a></li>
+                <li><a class="enlace-social" href="#" aria-label="X (Twitter)"><i class="icon-twitter" aria-hidden="true"></i></a></li>
+                <li><a class="enlace-social" href="#" aria-label="GitHub"><i class="icon-github" aria-hidden="true"></i></a></li>
+                <li><a class="enlace-social" href="#" aria-label="LinkedIn"><i class="icon-linkedin" aria-hidden="true"></i></a></li>
             </ul>
         </nav>
     </footer>
