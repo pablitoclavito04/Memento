@@ -1,0 +1,36 @@
+// ==========================================================================
+// COMPONENTE: ETIQUETA DE ESTADO
+// Figma: "Etiqueta de estado" (Estado = Realizada, Pendiente).
+// No es interactiva, así que no tiene hover, foco ni deshabilitado.
+// El texto dice el estado: no depende solo del color.
+//
+// <span class="etiqueta-estado etiqueta-estado--realizada">Realizada</span>
+// ==========================================================================
+
+.etiqueta-estado {
+    // Tokens de componente.
+    --etiqueta-fondo: var(--colores-surface-subtle);
+    --etiqueta-texto: var(--colores-text);
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaciado-numero-4); // 4px
+    padding: var(--espaciado-numero-4) var(--espaciado-numero-6); // 4px 12px
+    font-size: var(--tamano-de-fuente-14);
+    font-weight: var(--peso-de-la-fuente-600);
+    line-height: var(--altura-de-linea-20);
+    white-space: nowrap;
+    color: var(--etiqueta-texto);
+    background-color: var(--etiqueta-fondo);
+    border-radius: var(--radio-sm);
+
+    &--realizada {
+        --etiqueta-fondo: var(--colores-success-subtle);
+        --etiqueta-texto: var(--colores-success);
+    }
+
+    &--pendiente {
+        --etiqueta-fondo: var(--colores-accent-subtle);
+        --etiqueta-texto: var(--colores-on-accent);
+    }
+}

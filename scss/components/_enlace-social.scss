@@ -1,0 +1,29 @@
+@use "../tools/mixins" as *;
+
+.enlace-social {
+    // Tokens de componente.
+    --enlace-social-borde: var(--colores-border);
+    --enlace-social-fondo-hover: var(--colores-surface-subtle);
+    --enlace-social-icono: var(--colores-primary);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem; // 44px, objetivo táctil (en Figma 36px)
+    height: 2.75rem;
+    font-size: var(--tamano-de-fuente-18);
+    color: var(--enlace-social-icono);
+    border: 1px solid var(--enlace-social-borde);
+    border-radius: var(--radio-md);
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+        color: var(--enlace-social-icono);
+        background-color: var(--enlace-social-fondo-hover);
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+}

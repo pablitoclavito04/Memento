@@ -1,0 +1,45 @@
+@use "../tools/mixins" as *;
+
+.cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaciado-numero-7);
+    padding: var(--espaciado-numero-7); // 16px
+    background-color: var(--colores-surface);
+    border-bottom: 1px solid var(--colores-border);
+
+    @include from($bp-md) {
+        padding: var(--espaciado-numero-8) var(--espaciado-numero-11); // 20px 32px
+    }
+
+    @include from($bp-lg) {
+        padding-inline: var(--espaciado-numero-13); // 40px
+    }
+
+    &__logo {
+        font-family: var(--tipos-de-fuente-fuente-2);
+        font-size: var(--tamano-de-fuente-28);
+        line-height: var(--altura-de-linea-40);
+        font-weight: var(--peso-de-la-fuente-700);
+        color: var(--colores-text);
+
+        @include from($bp-md) {
+            font-size: var(--tamano-de-fuente-48);
+            line-height: var(--altura-de-linea-56);
+        }
+    }
+
+    &__acciones {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--espaciado-numero-5); // 8px
+    }
+
+    // Variante: Cabecera de bienvenida (sin borde inferior).
+    &--bienvenida {
+        border-bottom: none;
+    }
+}

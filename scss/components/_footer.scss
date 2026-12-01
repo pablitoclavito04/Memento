@@ -1,80 +1,89 @@
+@use "../tools/mixins" as *;
+
 .footer {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espaciado-numero-11); // 32px
+    padding: var(--espaciado-numero-11) var(--espaciado-numero-7); // 32px 16px
     background-color: var(--colores-surface);
-    padding: 40px;
-}
-
-.footer__logo {
-    font-family: var(--tipos-de-fuente-fuente-2);
-    font-size: 2rem; // 32px
-    margin-bottom: 12px;
-}
-
-.footer__text {
-    line-height: 1.6;
-    max-width: 280px;
-}
-
-.footer__heading {
-    font-size: var(--tamano-de-fuente-16);
-    font-weight: 600;
-    margin-bottom: 16px;
-}
-
-.footer__list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    list-style: none;
-}
-
-.footer__list--row {
-    flex-direction: row;
-    align-items: center;
-    gap: 50px;
-}
-
-.footer__link {
-    font-size: var(--tamano-de-fuente-14);
-    color: var(--colores-text-secondary);
-    transition: color 0.3s ease;
-
-    &:hover {
-        color: var(--colores-primary);
-    }
-}
-
-
-.footer__copy {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    font-size: var(--tamano-de-fuente-14);
     border-top: 1px solid var(--colores-border);
-    padding-top: 16px;
-}
 
-.footer__social {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-self: end;
-    padding-top: 16px;
+    @include from($bp-md) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding: var(--espaciado-numero-13) var(--espaciado-numero-11); // 40px 32px
+    }
 
-    .footer__link {
+    @include from($bp-lg) {
+        padding-inline: var(--espaciado-numero-13); // 40px
+    }
+
+    &__logo {
+        font-family: var(--tipos-de-fuente-fuente-2);
+        font-size: var(--tamano-de-fuente-32);
+        line-height: var(--altura-de-linea-40);
+        margin-bottom: var(--espaciado-numero-6);
+    }
+
+    &__text {
+        max-width: 18rem;
+        font-size: var(--tamano-de-fuente-14);
+        color: var(--colores-text-secondary);
+    }
+
+    &__heading {
+        font-size: var(--tamano-de-fuente-16);
+        font-weight: var(--peso-de-la-fuente-600);
+        margin-bottom: var(--espaciado-numero-7);
+    }
+
+    &__list {
         display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 36px;
-        height: 36px;
-        border: 1px solid var(--colores-border);
-        border-radius: 8px;
-        color: var(--colores-text);
-        text-decoration: none;
-        font-weight: 600;
+        flex-direction: column;
+        gap: var(--espaciado-numero-6); // 12px
+
+        &--row {
+            flex-direction: row;
+            gap: var(--espaciado-numero-5); // 8px
+        }
+    }
+
+    &__link {
+        font-size: var(--tamano-de-fuente-14);
+        color: var(--colores-text-secondary);
+        transition: color 0.2s ease;
 
         &:hover {
-            background-color: var(--colores-border);
+            color: var(--colores-primary);
+        }
+
+        &:focus-visible {
+            @include focus-ring;
+        }
+    }
+
+    // Copyright y redes en la última fila, separados por una línea.
+    &__copy {
+        grid-column: 1 / -1;
+        padding-top: var(--espaciado-numero-7);
+        font-size: var(--tamano-de-fuente-12);
+        color: var(--colores-text-secondary);
+        border-top: 1px solid var(--colores-border);
+
+        @include from($bp-md) {
+            grid-row: 2;
+        }
+    }
+
+    // A partir de la tableta, las redes se colocan en la misma fila que el
+    // copyright, a la derecha.
+    &__social {
+        grid-column: 1 / -1;
+
+        @include from($bp-md) {
+            grid-column: 3;
+            grid-row: 2;
+            justify-self: end;
+            padding-top: var(--espaciado-numero-7);
         }
     }
 }

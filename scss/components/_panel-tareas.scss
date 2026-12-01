@@ -1,0 +1,38 @@
+// ==========================================================================
+// COMPONENTE: PANEL DE TAREAS DEL DÍA
+// Figma: "Panel de tareas del día". Es la tabla de tareas; va dentro de una
+// tarjeta. Cada fila es una "Fila de tarea" (ver _fila-tarea.scss).
+//
+// <table class="panel-tareas">
+//     <thead>
+//         <tr><th class="panel-tareas__titulo-columna" scope="col">Hora</th></tr>
+//     </thead>
+//     <tbody> <tr class="fila-tarea"> ... </tr> </tbody>
+// </table>
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.panel-tareas {
+    width: 100%;
+    font-size: var(--tamano-de-fuente-14);
+    border: 1px solid var(--colores-border);
+    border-radius: var(--radio-lg);
+    // "separate" para que se vean las esquinas redondeadas.
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+
+    &__titulo-columna {
+        padding: var(--espaciado-numero-6) var(--espaciado-numero-5); // 12px 8px
+        font-size: var(--tamano-de-fuente-12);
+        font-weight: var(--peso-de-la-fuente-600);
+        text-align: left;
+        color: var(--colores-text-secondary);
+        background-color: var(--colores-background);
+
+        @include from($bp-md) {
+            padding-inline: var(--espaciado-numero-7); // 16px
+        }
+    }
+}

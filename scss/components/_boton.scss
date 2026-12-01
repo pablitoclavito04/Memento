@@ -1,0 +1,70 @@
+@use "../tools/mixins" as *;
+
+.boton {
+    // Tokens de componente: las variantes solo cambian estos valores.
+    --boton-fondo: var(--colores-primary);
+    --boton-fondo-hover: var(--colores-primary-hover);
+    --boton-texto: var(--colores-on-primary);
+    --boton-borde: var(--colores-primary);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espaciado-numero-5); // 8px
+    min-height: 2.75rem; // 44px, objetivo táctil
+    padding: var(--espaciado-numero-6) var(--espaciado-numero-8); // 12px 20px
+    font-family: var(--tipos-de-fuente-fuente-1);
+    font-size: var(--tamano-de-fuente-16);
+    font-weight: var(--peso-de-la-fuente-700);
+    line-height: var(--altura-de-linea-24);
+    text-align: center;
+    text-decoration: none;
+    color: var(--boton-texto);
+    background-color: var(--boton-fondo);
+    border: 1px solid var(--boton-borde);
+    border-radius: var(--radio-md);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    // Hover y Pulsado (en Figma, los dos usan el color de hover).
+    &:hover,
+    &:active {
+        color: var(--boton-texto);
+        background-color: var(--boton-fondo-hover);
+    }
+
+    // Foco del teclado.
+    &:focus-visible {
+        @include focus-ring;
+    }
+
+    // Deshabilitado (en Figma, opacidad del 40 %).
+    &:disabled,
+    &[aria-disabled="true"] {
+        opacity: 0.4;
+        cursor: not-allowed;
+        background-color: var(--boton-fondo);
+    }
+
+    // Variante: Botón secundario.
+    &--secundario {
+        --boton-fondo: var(--colores-surface);
+        --boton-fondo-hover: var(--colores-surface-subtle);
+        --boton-texto: var(--colores-text);
+        --boton-borde: var(--colores-border);
+    }
+
+    // Variante: acción destructiva ("Eliminar tarea", "Eliminar cuenta").
+    // Sale en las pantallas de Figma aunque no esté en la página de componentes.
+    &--peligro {
+        --boton-fondo: var(--colores-danger-subtle);
+        --boton-fondo-hover: color-mix(in oklch, var(--colores-danger-subtle), var(--colores-danger) 15%);
+        --boton-texto: var(--colores-danger);
+        --boton-borde: var(--colores-danger);
+    }
+
+    // Variante: ocupa todo el ancho disponible.
+    &--ancho {
+        width: 100%;
+    }
+}

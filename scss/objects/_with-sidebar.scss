@@ -1,0 +1,39 @@
+// ==========================================================================
+// OBJETO: CON LATERAL (with-sidebar)
+// Una columna lateral fija y el contenido ocupando el resto.
+// En móvil solo hay una columna: el lateral se abre como menú.
+// Sin color, bordes ni tipografía.
+//
+// <main class="with-sidebar">
+//     <nav class="with-sidebar__lateral"> ... </nav>
+//     <section class="with-sidebar__principal"> ... </section>
+// </main>
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.with-sidebar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    flex-grow: 1;
+
+    @include from($bp-md) {
+        grid-template-columns: 14rem minmax(0, 1fr);
+    }
+
+    @include from($bp-lg) {
+        grid-template-columns: 16rem minmax(0, 1fr);
+    }
+
+    &__principal {
+        padding: var(--espaciado-numero-9) var(--espaciado-numero-7); // 24px 16px
+
+        @include from($bp-md) {
+            padding: var(--espaciado-numero-13) var(--espaciado-numero-11); // 40px 32px
+        }
+
+        @include from($bp-lg) {
+            padding-inline: var(--espaciado-numero-13); // 40px
+        }
+    }
+}

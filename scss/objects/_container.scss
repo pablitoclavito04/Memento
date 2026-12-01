@@ -2,22 +2,28 @@
 // OBJETO: CONTENEDOR
 // Centra el contenido y limita su ancho. Sin color, bordes ni tipografía.
 //
-// <main class="container"> ... </main>
+// <section class="container"> ... </section>
 // ==========================================================================
+
+@use "../tools/mixins" as *;
 
 .container {
     width: 100%;
-    max-width: 1200px;
+    max-width: 75rem; // 1200px
     margin-inline: auto;
-    padding-inline: var(--espaciado-numero-9); // 24px
-}
+    padding-inline: var(--espaciado-numero-7); // 16px
 
-// Variante más estrecha, para formularios o textos largos.
-.container--narrow {
-    max-width: 720px;
-}
+    @include from($bp-md) {
+        padding-inline: var(--espaciado-numero-9); // 24px
+    }
 
-// Variante que ocupa todo el ancho de la pantalla.
-.container--full {
-    max-width: none;
+    // Variante más estrecha, para formularios o textos largos.
+    &--narrow {
+        max-width: 45rem; // 720px
+    }
+
+    // Variante que ocupa todo el ancho disponible.
+    &--full {
+        max-width: none;
+    }
 }

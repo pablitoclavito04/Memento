@@ -11,6 +11,9 @@ body {
     font-weight: var(--peso-de-la-fuente-400);
     color: var(--colores-text);
     background-color: var(--colores-background);
+    // Cabecera arriba, pie abajo y el contenido ocupando el resto.
+    display: flex;
+    flex-direction: column;
 }
 
 // Títulos
@@ -73,14 +76,58 @@ a {
 }
 
 // Formularios
+// Estilo por defecto de los campos, sin clases. No es un componente:
+// tu Figma no tiene componente de campo.
 label {
     font-weight: var(--peso-de-la-fuente-600);
 }
 
-input,
+input:not([type="checkbox"], [type="radio"], [type="file"]),
 select,
 textarea {
+    max-width: 100%;
+    min-height: 2.75rem; // 44px, objetivo táctil
+    padding: var(--espaciado-numero-6) var(--espaciado-numero-7); // 12px 16px
     font-size: var(--tamano-de-fuente-16);
+    color: var(--colores-text);
+    background-color: var(--colores-surface-subtle);
+    border: 1px solid var(--colores-border);
+    border-radius: var(--radio-md);
+
+    &::placeholder {
+        color: var(--colores-text-secondary);
+    }
+
+    &:hover {
+        border-color: var(--colores-text-secondary);
+    }
+
+    &:focus-visible {
+        border-color: var(--colores-primary);
+    }
+
+    &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+
+    // Error: solo después de que la persona haya tocado el campo.
+    &:user-invalid,
+    &[aria-invalid="true"] {
+        border-color: var(--colores-danger);
+    }
+}
+
+textarea {
+    resize: vertical;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--colores-primary);
+    width: 1.25rem;
+    height: 1.25rem;
+    cursor: pointer;
 }
 
 // Tablas

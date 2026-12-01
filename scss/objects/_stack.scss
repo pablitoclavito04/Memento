@@ -10,17 +10,21 @@
     display: flex;
     flex-direction: column;
     gap: var(--espaciado-numero-7); // 16px
-}
 
-// Variantes de espacio entre elementos.
-.stack--sm {
-    gap: var(--espaciado-numero-5); // 8px
-}
+    // Variantes de espacio entre elementos.
+    &--xs {
+        gap: var(--espaciado-numero-4); // 4px
+    }
 
-.stack--lg {
-    gap: var(--espaciado-numero-9); // 24px
-}
+    &--sm {
+        gap: var(--espaciado-numero-5); // 8px
+    }
 
-.stack--xl {
-    gap: var(--espaciado-numero-13); // 40px
+    &--lg {
+        gap: var(--espaciado-numero-9); // 24px
+    }
+
+    &--xl {
+        gap: var(--espaciado-numero-11); // 32px
+    }
 }

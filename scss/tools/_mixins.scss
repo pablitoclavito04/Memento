@@ -1,0 +1,23 @@
+// ==========================================================================
+// MIXINS
+// Se importan en cada parcial con: @use "../tools/mixins" as *;
+// Este archivo reenvía también los breakpoints, así que con ese @use
+// ya están disponibles $bp-md y $bp-lg.
+// ==========================================================================
+
+@forward "../settings/breakpoints";
+
+// Aplica los estilos a partir de un ancho (mobile first).
+// Uso: @include from($bp-md) { ... }
+@mixin from($width) {
+    @media (width >= $width) {
+        @content;
+    }
+}
+
+// Anillo de foco del teclado. En Figma, el estado "Foco" de todos los
+// componentes es un borde de 2 px del color principal.
+@mixin focus-ring($color: var(--colores-primary)) {
+    outline: 2px solid $color;
+    outline-offset: 2px;
+}

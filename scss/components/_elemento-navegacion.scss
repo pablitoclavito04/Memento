@@ -1,0 +1,39 @@
+@use "../tools/mixins" as *;
+
+.elemento-navegacion {
+    // Tokens de componente.
+    --navegacion-fondo: transparent;
+    --navegacion-fondo-hover: var(--colores-surface-subtle);
+    --navegacion-texto: var(--colores-text);
+    --navegacion-peso: var(--peso-de-la-fuente-500);
+
+    display: flex;
+    align-items: center;
+    gap: var(--espaciado-numero-6); // 12px
+    min-height: 2.75rem; // 44px, objetivo táctil
+    padding: var(--espaciado-numero-6) var(--espaciado-numero-7); // 12px 16px
+    font-size: var(--tamano-de-fuente-16);
+    font-weight: var(--navegacion-peso);
+    color: var(--navegacion-texto);
+    background-color: var(--navegacion-fondo);
+    border-radius: var(--radio-md);
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+        color: var(--navegacion-texto);
+        background-color: var(--navegacion-fondo-hover);
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+
+    // Variante: Activo (la página en la que estás).
+    &--activo {
+        --navegacion-fondo: var(--colores-primary);
+        --navegacion-fondo-hover: var(--colores-primary-hover);
+        --navegacion-texto: var(--colores-on-primary);
+        --navegacion-peso: var(--peso-de-la-fuente-600);
+    }
+}

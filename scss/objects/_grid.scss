@@ -1,36 +1,47 @@
 // ==========================================================================
 // OBJETO: CUADRÍCULA
 // Reparte los hijos en columnas. Sin color, bordes ni tipografía.
+// En móvil todas las variantes son de una sola columna (mobile first).
 //
 // <section class="grid grid--2"> ... </section>
 // ==========================================================================
 
+@use "../tools/mixins" as *;
+
 .grid {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--espaciado-numero-9); // 24px
-    // Por defecto: tantas columnas como quepan, de mínimo 280px cada una.
-    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-}
 
-// Variante de 2 columnas iguales (pasa a 1 columna en móvil).
-.grid--2 {
-    grid-template-columns: repeat(2, 1fr);
-
-    @media (max-width: 768px) {
-        grid-template-columns: 1fr;
+    // Tantas columnas como quepan, de mínimo 18rem cada una.
+    &--auto {
+        grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
     }
-}
 
-// Variante de 3 columnas iguales (pasa a 1 columna en móvil).
-.grid--3 {
-    grid-template-columns: repeat(3, 1fr);
-
-    @media (max-width: 768px) {
-        grid-template-columns: 1fr;
+    // 2 columnas iguales a partir de la tableta.
+    &--2 {
+        @include from($bp-md) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
     }
-}
 
-// Variante con menos espacio entre celdas.
-.grid--tight {
-    gap: var(--espaciado-numero-7); // 16px
+    // 3 columnas iguales a partir del ordenador.
+    &--3 {
+        @include from($bp-lg) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    // Primera columna al ancho de su contenido y la segunda ocupa el resto.
+    // Sirve para "imagen + datos" o "nombre + valor".
+    &--lateral {
+        @include from($bp-md) {
+            grid-template-columns: auto minmax(0, 1fr);
+        }
+    }
+
+    // Menos espacio entre celdas.
+    &--tight {
+        gap: var(--espaciado-numero-7); // 16px
+    }
 }

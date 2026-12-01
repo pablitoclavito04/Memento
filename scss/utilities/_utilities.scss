@@ -1,0 +1,32 @@
+// ==========================================================================
+// UTILIDADES
+// Clases de ayuda de un solo propósito.
+// ==========================================================================
+
+// Texto secundario (subtítulos y descripciones).
+.u-texto-secundario {
+    color: var(--colores-text-secondary);
+}
+
+// Texto pequeño.
+.u-texto-pequeno {
+    font-size: var(--tamano-de-fuente-14);
+}
+
+// Fuerzan un modo de color en un trozo de página, sin depender de la
+// configuración del sistema. Se usan en componentes.html para ver los dos
+// modos a la vez.
+.u-modo-claro,
+.u-modo-oscuro {
+    color: var(--colores-text);
+    background-color: var(--colores-background);
+    padding-block: var(--espaciado-numero-13); // 40px
+}
+
+.u-modo-claro {
+    color-scheme: light;
+}
+
+.u-modo-oscuro {
+    color-scheme: dark;
+}

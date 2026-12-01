@@ -1,0 +1,54 @@
+@use "../tools/mixins" as *;
+
+.boton-utilidad {
+    // Tokens de componente.
+    --boton-utilidad-fondo: var(--colores-background);
+    --boton-utilidad-fondo-hover: var(--colores-surface-subtle);
+    --boton-utilidad-icono: var(--colores-primary);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem; // 48px
+    height: 3rem;
+    font-size: var(--tamano-de-fuente-20);
+    color: var(--boton-utilidad-icono);
+    background-color: var(--boton-utilidad-fondo);
+    border: none;
+    border-radius: var(--radio-lg);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+        color: var(--boton-utilidad-icono);
+        background-color: var(--boton-utilidad-fondo-hover);
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+
+    &:disabled,
+    &[aria-disabled="true"] {
+        opacity: 0.4;
+        cursor: not-allowed;
+        background-color: var(--boton-utilidad-fondo);
+    }
+
+    // Variante: Menú (solo en móvil). En Figma móvil sustituye al de Perfil.
+    &--menu {
+        @include from($bp-md) {
+            display: none;
+        }
+    }
+
+    // Variante: solo a partir de la tableta (Perfil, en escritorio).
+    &--escritorio {
+        display: none;
+
+        @include from($bp-md) {
+            display: inline-flex;
+        }
+    }
+}

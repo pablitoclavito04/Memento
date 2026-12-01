@@ -1,0 +1,74 @@
+// ==========================================================================
+// COMPONENTE: CASILLA DE TAREA
+// Figma: "Casilla de tarea" (Marcada, Vacía, Deshabilitado).
+//
+// <input class="casilla-tarea" type="checkbox" checked
+//        aria-label="Marcar Sacar al perro como realizada">
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.casilla-tarea {
+    // Tokens de componente.
+    --casilla-fondo: var(--colores-surface);
+    --casilla-borde: var(--colores-border);
+    --casilla-marca: var(--colores-surface);
+
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    flex-shrink: 0;
+    width: 1.625rem; // 26px
+    height: 1.625rem;
+    margin: 0;
+    background-color: var(--casilla-fondo);
+    border: 1.5px solid var(--casilla-borde);
+    border-radius: var(--radio-sm);
+    cursor: pointer;
+
+    // La marca (✓) se dibuja con un borde girado.
+    &::after {
+        content: "";
+        width: 0.4rem;
+        height: 0.75rem;
+        margin-top: -0.15rem;
+        border: solid var(--casilla-marca);
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+        opacity: 0;
+    }
+
+    // Estado: Marcada.
+    &:checked {
+        --casilla-fondo: var(--colores-success);
+        --casilla-borde: var(--colores-success);
+
+        &::after {
+            opacity: 1;
+        }
+    }
+
+    &:hover {
+        --casilla-borde: var(--colores-primary);
+    }
+
+    &:checked:hover {
+        --casilla-borde: var(--colores-success);
+    }
+
+    &:focus-visible {
+        @include focus-ring;
+    }
+
+    // Estado: Deshabilitado.
+    &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+
+    // Estado: Error (por ejemplo, una casilla obligatoria sin marcar).
+    &:user-invalid,
+    &[aria-invalid="true"] {
+        --casilla-borde: var(--colores-danger);
+    }
+}

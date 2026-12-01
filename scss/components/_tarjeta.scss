@@ -1,0 +1,184 @@
+// ==========================================================================
+// COMPONENTE: TARJETA
+// Figma: "Tarjeta de próxima tarea", "Tarjeta de progreso diario" y la
+// superficie de "Panel de tareas del día".
+//
+// CONTAINER QUERY: la tarjeta aparece en sitios de distinto ancho (media
+// columna en la página principal, todo el ancho en Mis tareas, una columna
+// en móvil). Por eso se adapta al ancho de la propia tarjeta y no al de la
+// pantalla.
+//
+// <article class="tarjeta tarjeta--proxima-tarea"> ... </article>
+// ==========================================================================
+
+@use "../tools/mixins" as *;
+
+.tarjeta {
+    // Tokens de componente.
+    --tarjeta-fondo: var(--colores-surface);
+    --tarjeta-borde: var(--colores-border);
+    --tarjeta-relleno: var(--espaciado-numero-9); // 24px
+
+    container: tarjeta / inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-numero-9); // 24px
+    min-width: 0;
+    padding: var(--tarjeta-relleno);
+    background-color: var(--tarjeta-fondo);
+    border: 1px solid var(--tarjeta-borde);
+    border-radius: var(--radio-xl);
+
+    // Cabecera: título a un lado y etiqueta, icono o botón al otro.
+    &__cabecera {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--espaciado-numero-6);
+    }
+
+    &__titulo {
+        font-size: var(--tamano-de-fuente-20);
+        line-height: var(--altura-de-linea-28);
+        font-weight: var(--peso-de-la-fuente-600);
+    }
+
+    &__icono-estado {
+        font-size: var(--tamano-de-fuente-20);
+        color: var(--colores-success);
+    }
+
+    // Botón o enlace de la tarjeta, alineado al final.
+    &__accion {
+        align-self: flex-end;
+    }
+
+    &__nota {
+        font-size: var(--tamano-de-fuente-12);
+        line-height: var(--altura-de-linea-16);
+        color: var(--colores-text-secondary);
+    }
+
+    // Mensaje cuando no hay tareas.
+    &__vacio {
+        color: var(--colores-text-secondary);
+    }
+
+    // --- Tarjeta de próxima tarea --------------------------------------
+
+    &__detalle {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        column-gap: var(--espaciado-numero-7);
+        align-items: center;
+    }
+
+    &__icono {
+        grid-row: span 2;
+        display: inline-grid;
+        place-content: center;
+        width: 3.5rem; // 56px
+        height: 3.5rem;
+        font-size: var(--tamano-de-fuente-24);
+        color: var(--colores-primary);
+        background-color: var(--colores-background);
+        border-radius: var(--radio-lg);
+    }
+
+    &__nombre {
+        font-size: var(--tamano-de-fuente-20);
+        line-height: var(--altura-de-linea-28);
+        font-weight: var(--peso-de-la-fuente-600);
+    }
+
+    &__hora {
+        font-size: var(--tamano-de-fuente-14);
+        color: var(--colores-text-secondary);
+    }
+
+    // --- Tarjeta de progreso diario ------------------------------------
+
+    &__resumen {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+    }
+
+    &__cifra {
+        font-size: var(--tamano-de-fuente-40);
+        line-height: var(--altura-de-linea-48);
+        font-weight: var(--peso-de-la-fuente-700);
+    }
+
+    &__etiqueta {
+        grid-column: 1;
+        font-size: var(--tamano-de-fuente-14);
+        color: var(--colores-text-secondary);
+    }
+
+    &__porcentaje {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        align-self: end;
+        font-size: var(--tamano-de-fuente-28);
+        line-height: var(--altura-de-linea-32);
+        font-weight: var(--peso-de-la-fuente-700);
+        color: var(--colores-success);
+    }
+
+    &__barra {
+        appearance: none;
+        width: 100%;
+        height: 0.5rem; // 8px
+        border: none;
+        border-radius: var(--radio-entero);
+        background-color: var(--colores-border);
+        overflow: hidden;
+
+        &::-webkit-progress-bar {
+            background-color: var(--colores-border);
+        }
+
+        &::-webkit-progress-value {
+            background-color: var(--colores-success);
+            border-radius: var(--radio-entero);
+        }
+
+        &::-moz-progress-bar {
+            background-color: var(--colores-success);
+            border-radius: var(--radio-entero);
+        }
+    }
+}
+
+// Cuando la tarjeta tiene sitio (a partir de 30rem de ancho de la tarjeta,
+// no de la pantalla): los textos más grandes.
+@container tarjeta (width >= 30rem) {
+    .tarjeta__nombre {
+        font-size: var(--tamano-de-fuente-24);
+        line-height: var(--altura-de-linea-32);
+    }
+
+    .tarjeta__cifra {
+        font-size: var(--tamano-de-fuente-48);
+        line-height: var(--altura-de-linea-56);
+    }
+}
+
+// Cuando la tarjeta es estrecha: el botón de la cabecera baja a su propia
+// fila y ocupa todo el ancho (como "Nueva tarea" en el diseño móvil).
+@container tarjeta (width < 30rem) {
+    .tarjeta__boton {
+        width: 100%;
+    }
+}
+
+// Cuando la tabla no cabe en la tarjeta (por ejemplo, las 6 columnas de
+// Mis tareas en un móvil), se puede desplazar en horizontal en vez de cortarse.
+@container tarjeta (width < 40rem) {
+    .tarjeta__desplazable {
+        display: block;
+        overflow-x: auto;
+    }
+}
