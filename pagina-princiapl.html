@@ -6,8 +6,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap">
-    <link rel="stylesheet" href="https://unpkg.com/lucide-static@0.460.0/font/lucide.css">
     <link rel="stylesheet" href="css/main.css">
+    <script src="js/tema.js"></script>
     <title>Página principal de Memento</title>
 </head>
 <body>
@@ -16,7 +16,7 @@
         <nav aria-label="Opciones de usuario">
             <ul class="cabecera__acciones">
                 <li>
-                    <button class="boton-utilidad" type="button" aria-label="Cambiar a modo oscuro">
+                    <button class="boton-utilidad" type="button" aria-label="Cambiar a modo oscuro" data-cambiar-tema>
                         <i class="icon-moon" aria-hidden="true"></i>
                     </button>
                 </li>
@@ -24,11 +24,6 @@
                     <button class="boton-utilidad" type="button" aria-label="Notificaciones">
                         <i class="icon-bell" aria-hidden="true"></i>
                     </button>
-                </li>
-                <li>
-                    <a class="boton-utilidad boton-utilidad--escritorio" href="perfil.html" aria-label="Perfil">
-                        <i class="icon-user" aria-hidden="true"></i>
-                    </a>
                 </li>
                 <li>
                     <button class="boton-utilidad boton-utilidad--menu" type="button" popovertarget="menu-principal" aria-label="Abrir menú">
@@ -71,50 +66,25 @@
         <section class="with-sidebar__principal stack stack--xl">
             <header class="stack stack--sm">
                 <h2>Saludos ¿Qué tal tu día?</h2>
-                <p class="u-texto-secundario"><time datetime="2026-11-24">Martes, X de X del 20XX</time></p>
+                <p class="u-texto-secundario"><time datetime="2026-11-24">Martes, 24 de noviembre de 2026</time></p>
             </header>
 
-            <section class="grid grid--2">
-                <h3 class="u-visualmente-oculto">Resumen del día</h3>
+            <article class="tarjeta tarjeta--progreso-diario">
+                <header class="tarjeta__cabecera">
+                    <h3 class="tarjeta__titulo">Progreso del día</h3>
+                    <i class="icon-circle-check tarjeta__icono-estado" aria-hidden="true"></i>
+                </header>
 
-                <article class="tarjeta tarjeta--proxima-tarea">
-                    <header class="tarjeta__cabecera">
-                        <h4 class="tarjeta__titulo">Próxima tarea</h4>
-                        <span class="etiqueta-estado etiqueta-estado--pendiente">Pendiente</span>
-                    </header>
+                <p class="tarjeta__resumen">
+                    <strong class="tarjeta__cifra">2/3</strong>
+                    <span class="tarjeta__etiqueta">Tareas completadas hoy</span>
+                    <strong class="tarjeta__porcentaje">66%</strong>
+                </p>
 
-                    <p class="tarjeta__detalle">
-                        <span class="tarjeta__icono">
-                            <i class="icon-clock" aria-hidden="true"></i>
-                        </span>
-                        <strong class="tarjeta__nombre">Partido de padel</strong>
-                        <span class="tarjeta__hora">Hoy - <time datetime="20:00">20:00</time></span>
-                    </p>
+                <progress class="tarjeta__barra" value="2" max="3" aria-label="Tareas completadas hoy">2 de 3</progress>
 
-                    <a class="boton boton--secundario tarjeta__accion" href="editar-tarea.html">Ver tarea</a>
-
-                    <p class="tarjeta__vacio" hidden>No tienes tareas pendientes. Crea una para empezar.</p>
-                </article>
-
-                <article class="tarjeta tarjeta--progreso-diario">
-                    <header class="tarjeta__cabecera">
-                        <h4 class="tarjeta__titulo">Tareas de hoy</h4>
-                        <i class="icon-circle-check tarjeta__icono-estado" aria-hidden="true"></i>
-                    </header>
-
-                    <p class="tarjeta__resumen">
-                        <strong class="tarjeta__cifra">2/3</strong>
-                        <span class="tarjeta__etiqueta">Tareas completadas hoy</span>
-                        <strong class="tarjeta__porcentaje">66%</strong>
-                    </p>
-
-                    <progress class="tarjeta__barra" value="2" max="3" aria-label="Tareas completadas hoy">2 de 3</progress>
-
-                    <p class="tarjeta__nota">Un paso más para completar tu día.</p>
-
-                    <p class="tarjeta__vacio" hidden>Aún no tienes tareas para hoy.</p>
-                </article>
-            </section>
+                <p class="tarjeta__nota">Un paso más para completar tu día.</p>
+            </article>
 
             <section class="tarjeta">
                 <header class="tarjeta__cabecera">
@@ -156,7 +126,6 @@
                     </tbody>
                 </table>
 
-                <p class="tarjeta__vacio" hidden>No hay tareas para hoy. Pulsa «Nueva tarea» para añadir la primera.</p>
             </section>
         </section>
     </main>

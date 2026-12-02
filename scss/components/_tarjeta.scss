@@ -1,14 +1,13 @@
 // ==========================================================================
 // COMPONENTE: TARJETA
-// Figma: "Tarjeta de próxima tarea", "Tarjeta de progreso diario" y la
+// Figma: "Tarjeta de progreso diario", "Tarjeta de función" y la
 // superficie de "Panel de tareas del día".
 //
-// CONTAINER QUERY: la tarjeta aparece en sitios de distinto ancho (media
-// columna en la página principal, todo el ancho en Mis tareas, una columna
-// en móvil). Por eso se adapta al ancho de la propia tarjeta y no al de la
-// pantalla.
+// CONTAINER QUERY: la tarjeta aparece en sitios de distinto ancho (un tercio
+// en la bienvenida, todo el ancho en Mis tareas, una columna en móvil). Por
+// eso se adapta al ancho de la propia tarjeta y no al de la pantalla.
 //
-// <article class="tarjeta tarjeta--proxima-tarea"> ... </article>
+// <article class="tarjeta tarjeta--progreso-diario"> ... </article>
 // ==========================================================================
 
 @use "../tools/mixins" as *;
@@ -18,9 +17,6 @@
     --tarjeta-fondo: var(--colores-surface);
     --tarjeta-borde: var(--colores-border);
     --tarjeta-relleno: var(--espaciado-numero-9); // 24px
-    --tarjeta-icono-tamano: 3.5rem; // 56px
-    --tarjeta-icono-fondo: var(--colores-background);
-    --tarjeta-icono-color: var(--colores-primary);
 
     container: tarjeta / inline-size;
     display: flex;
@@ -31,6 +27,7 @@
     background-color: var(--tarjeta-fondo);
     border: 1px solid var(--tarjeta-borde);
     border-radius: var(--radio-xl);
+    box-shadow: var(--elevacion-1);
 
     // Cabecera: título a un lado y etiqueta, icono o botón al otro.
     &__cabecera {
@@ -52,84 +49,57 @@
         color: var(--colores-success);
     }
 
-    // Botón o enlace de la tarjeta, alineado al final.
-    &__accion {
-        align-self: flex-end;
-    }
-
     &__nota {
         font-size: var(--tamano-de-fuente-12);
         line-height: var(--interlineado-texto);
         color: var(--colores-text-secondary);
     }
 
-    // Mensaje cuando no hay tareas.
-    &__vacio {
-        color: var(--colores-text-secondary);
-    }
+    // --- Foto de perfil -------------------------------------------------
 
-    // --- Tarjeta de próxima tarea --------------------------------------
-    // Figma: "Tarjeta de próxima tarea".
-
-    &--proxima-tarea {
-        // El botón "Ver tarea" baja al final de la tarjeta, aunque la tarjeta
-        // de al lado sea más alta.
-        .tarjeta__accion {
-            margin-top: auto;
-        }
-    }
-
-    &__detalle {
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr);
-        column-gap: var(--espaciado-numero-7);
+    // Columna con la foto y el botón "Cambiar foto", centrados entre sí.
+    &__foto {
         align-items: center;
     }
 
-    &__icono {
-        grid-row: span 2;
+    &__avatar {
         display: inline-grid;
         place-content: center;
-        width: var(--tarjeta-icono-tamano);
-        height: var(--tarjeta-icono-tamano);
-        font-size: var(--tamano-de-fuente-24);
-        color: var(--tarjeta-icono-color);
-        background-color: var(--tarjeta-icono-fondo);
+        width: 7.5rem; // 120px
+        height: 7.5rem;
+        font-size: var(--tamano-de-fuente-64);
+        color: var(--colores-text);
+        background-color: var(--colores-surface-subtle);
+        border: 1px solid var(--colores-border);
         border-radius: var(--radio-lg);
     }
 
     // --- Tarjeta de función (página de bienvenida) ----------------------
+    // Figma: "Tarjeta de función".
 
     &--funcion {
         --tarjeta-fondo: var(--colores-surface-subtle);
-        --tarjeta-icono-tamano: 3rem; // 48px
-        --tarjeta-icono-fondo: var(--colores-primary);
-        --tarjeta-icono-color: var(--colores-on-primary);
 
         // Icono y título en la misma fila; el texto ocupa todo el ancho debajo.
         display: grid;
         grid-template-columns: auto minmax(0, 1fr);
         align-items: center;
-        gap: var(--espaciado-numero-7) var(--espaciado-numero-7); // 16px
+        gap: var(--espaciado-numero-7); // 16px
 
         > :not(.tarjeta__icono, h3) {
             grid-column: 1 / -1;
         }
-
-        .tarjeta__icono {
-            grid-row: auto;
-        }
     }
 
-    &__nombre {
-        font-size: var(--tamano-de-fuente-20);
-        line-height: var(--interlineado-titulo);
-        font-weight: var(--peso-de-la-fuente-600);
-    }
-
-    &__hora {
-        font-size: var(--tamano-de-fuente-14);
-        color: var(--colores-text-secondary);
+    &__icono {
+        display: inline-grid;
+        place-content: center;
+        width: 3rem; // 48px
+        height: 3rem;
+        font-size: var(--tamano-de-fuente-24);
+        color: var(--colores-on-primary);
+        background-color: var(--colores-primary);
+        border-radius: var(--radio-lg);
     }
 
     // --- Tarjeta de progreso diario ------------------------------------
@@ -196,11 +166,6 @@
 // Cuando la tarjeta tiene sitio (a partir de 30rem de ancho de la tarjeta,
 // no de la pantalla): los textos más grandes.
 @container tarjeta (width >= 30rem) {
-    .tarjeta__nombre {
-        font-size: var(--tamano-de-fuente-24);
-        line-height: var(--interlineado-titulo);
-    }
-
     .tarjeta__cifra {
         font-size: var(--tamano-de-fuente-48);
         line-height: var(--interlineado-ajustado);

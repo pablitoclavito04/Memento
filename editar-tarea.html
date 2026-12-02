@@ -7,8 +7,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap">
-    <link rel="stylesheet" href="https://unpkg.com/lucide-static@0.460.0/font/lucide.css">
     <link rel="stylesheet" href="css/main.css">
+    <script src="js/tema.js"></script>
 </head>
 <body>
     <header class="cabecera">
@@ -16,7 +16,7 @@
         <nav aria-label="Opciones de usuario">
             <ul class="cabecera__acciones">
                 <li>
-                    <button class="boton-utilidad" type="button" aria-label="Cambiar a modo oscuro">
+                    <button class="boton-utilidad" type="button" aria-label="Cambiar a modo oscuro" data-cambiar-tema>
                         <i class="icon-moon" aria-hidden="true"></i>
                     </button>
                 </li>
@@ -24,11 +24,6 @@
                     <button class="boton-utilidad" type="button" aria-label="Notificaciones">
                         <i class="icon-bell" aria-hidden="true"></i>
                     </button>
-                </li>
-                <li>
-                    <a class="boton-utilidad boton-utilidad--escritorio" href="perfil.html" aria-label="Perfil">
-                        <i class="icon-user" aria-hidden="true"></i>
-                    </a>
                 </li>
                 <li>
                     <button class="boton-utilidad boton-utilidad--menu" type="button" popovertarget="menu-principal" aria-label="Abrir menú">

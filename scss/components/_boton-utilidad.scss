@@ -36,19 +36,10 @@
         background-color: var(--boton-utilidad-fondo);
     }
 
-    // Variante: Menú (solo en móvil). En Figma móvil sustituye al de Perfil.
+    // Variante: Menú (solo en móvil). Abre el menú lateral.
     &--menu {
         @include from($bp-md) {
             display: none;
-        }
-    }
-
-    // Variante: solo a partir de la tableta (Perfil, en escritorio).
-    &--escritorio {
-        display: none;
-
-        @include from($bp-md) {
-            display: inline-flex;
         }
     }
 }

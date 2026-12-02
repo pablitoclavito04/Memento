@@ -1,4 +1,5 @@
-@layer settings, generic, elements, objects, components, utilities;
+@import url("https://unpkg.com/lucide-static@0.460.0/font/lucide.css") layer(iconos);
+@layer iconos, settings, generic, elements, objects, components, utilities;
 @layer settings {
   :root {
     color-scheme: light dark;
@@ -169,6 +170,19 @@
     :root {
       --duracion-corta: 0s;
     }
+  }
+  :root {
+    --sombra-color: var(--cerulean-900);
+    --elevacion-1: 0 1px 3px color-mix(in oklch, var(--sombra-color) 8%, transparent);
+    --elevacion-2: 0 4px 12px color-mix(in oklch, var(--sombra-color) 12%, transparent);
+    --elevacion-3: 0 16px 40px color-mix(in oklch, var(--sombra-color) 24%, transparent);
+    --velo: color-mix(in oklch, var(--sombra-color) 50%, transparent);
+  }
+  :root[data-tema=claro] {
+    color-scheme: light;
+  }
+  :root[data-tema=oscuro] {
+    color-scheme: dark;
   }
 }
 @layer generic {
@@ -504,7 +518,7 @@
     color: var(--boton-texto);
     background-color: var(--boton-fondo-hover);
   }
-  .boton:focus-visible {
+  .boton:focus-visible, .boton:has(:focus-visible) {
     outline: 2px solid var(--colores-primary);
     outline-offset: 2px;
   }
@@ -524,6 +538,10 @@
     --boton-fondo-hover: color-mix(in oklch, var(--colores-danger-subtle), var(--colores-danger) 15%);
     --boton-texto: var(--colores-danger);
     --boton-borde: var(--colores-danger);
+  }
+  .boton--pequeno {
+    min-height: 2.5rem;
+    padding: var(--espaciado-numero-5) var(--espaciado-numero-7);
   }
   .boton--ancho {
     width: 100%;
@@ -562,14 +580,6 @@
   @media (width >= 48rem) {
     .boton-utilidad--menu {
       display: none;
-    }
-  }
-  .boton-utilidad--escritorio {
-    display: none;
-  }
-  @media (width >= 48rem) {
-    .boton-utilidad--escritorio {
-      display: inline-flex;
     }
   }
   .casilla-tarea {
@@ -728,9 +738,6 @@
     --tarjeta-fondo: var(--colores-surface);
     --tarjeta-borde: var(--colores-border);
     --tarjeta-relleno: var(--espaciado-numero-9);
-    --tarjeta-icono-tamano: 3.5rem;
-    --tarjeta-icono-fondo: var(--colores-background);
-    --tarjeta-icono-color: var(--colores-primary);
     container: tarjeta/inline-size;
     display: flex;
     flex-direction: column;
@@ -740,6 +747,7 @@
     background-color: var(--tarjeta-fondo);
     border: 1px solid var(--tarjeta-borde);
     border-radius: var(--radio-xl);
+    box-shadow: var(--elevacion-1);
   }
   .tarjeta__cabecera {
     display: flex;
@@ -757,61 +765,44 @@
     font-size: var(--tamano-de-fuente-20);
     color: var(--colores-success);
   }
-  .tarjeta__accion {
-    align-self: flex-end;
-  }
   .tarjeta__nota {
     font-size: var(--tamano-de-fuente-12);
     line-height: var(--interlineado-texto);
     color: var(--colores-text-secondary);
   }
-  .tarjeta__vacio {
-    color: var(--colores-text-secondary);
-  }
-  .tarjeta--proxima-tarea .tarjeta__accion {
-    margin-top: auto;
-  }
-  .tarjeta__detalle {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: var(--espaciado-numero-7);
+  .tarjeta__foto {
     align-items: center;
   }
-  .tarjeta__icono {
-    grid-row: span 2;
+  .tarjeta__avatar {
     display: inline-grid;
     place-content: center;
-    width: var(--tarjeta-icono-tamano);
-    height: var(--tarjeta-icono-tamano);
-    font-size: var(--tamano-de-fuente-24);
-    color: var(--tarjeta-icono-color);
-    background-color: var(--tarjeta-icono-fondo);
+    width: 7.5rem;
+    height: 7.5rem;
+    font-size: var(--tamano-de-fuente-64);
+    color: var(--colores-text);
+    background-color: var(--colores-surface-subtle);
+    border: 1px solid var(--colores-border);
     border-radius: var(--radio-lg);
   }
   .tarjeta--funcion {
     --tarjeta-fondo: var(--colores-surface-subtle);
-    --tarjeta-icono-tamano: 3rem;
-    --tarjeta-icono-fondo: var(--colores-primary);
-    --tarjeta-icono-color: var(--colores-on-primary);
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
-    gap: var(--espaciado-numero-7) var(--espaciado-numero-7);
+    gap: var(--espaciado-numero-7);
   }
   .tarjeta--funcion > :not(.tarjeta__icono, h3) {
     grid-column: 1/-1;
   }
-  .tarjeta--funcion .tarjeta__icono {
-    grid-row: auto;
-  }
-  .tarjeta__nombre {
-    font-size: var(--tamano-de-fuente-20);
-    line-height: var(--interlineado-titulo);
-    font-weight: var(--peso-de-la-fuente-600);
-  }
-  .tarjeta__hora {
-    font-size: var(--tamano-de-fuente-14);
-    color: var(--colores-text-secondary);
+  .tarjeta__icono {
+    display: inline-grid;
+    place-content: center;
+    width: 3rem;
+    height: 3rem;
+    font-size: var(--tamano-de-fuente-24);
+    color: var(--colores-on-primary);
+    background-color: var(--colores-primary);
+    border-radius: var(--radio-lg);
   }
   .tarjeta--progreso-diario {
     --tarjeta-progreso: var(--colores-success);
@@ -862,10 +853,6 @@
     border-radius: var(--radio-entero);
   }
   @container tarjeta (width >= 30rem) {
-    .tarjeta__nombre {
-      font-size: var(--tamano-de-fuente-24);
-      line-height: var(--interlineado-titulo);
-    }
     .tarjeta__cifra {
       font-size: var(--tamano-de-fuente-48);
       line-height: var(--interlineado-ajustado);
@@ -984,9 +971,10 @@
     width: min(18rem, 85vw);
     height: 100dvh;
     margin: 0;
+    box-shadow: var(--elevacion-3);
   }
   .navegacion-lateral::backdrop {
-    background-color: rgba(0, 0, 0, 0.4);
+    background-color: var(--velo);
   }
   @media (width >= 48rem) {
     .navegacion-lateral {

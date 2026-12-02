@@ -7,8 +7,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap">
-    <link rel="stylesheet" href="https://unpkg.com/lucide-static@0.460.0/font/lucide.css">
     <link rel="stylesheet" href="css/main.css">
+    <script src="js/tema.js"></script>
 </head>
 <body>
     <header class="cabecera">
@@ -16,7 +16,7 @@
         <nav aria-label="Opciones de usuario">
             <ul class="cabecera__acciones">
                 <li>
-                    <button class="boton-utilidad" type="button" aria-label="Cambiar a modo oscuro">
+                    <button class="boton-utilidad" type="button" aria-label="Cambiar a modo oscuro" data-cambiar-tema>
                         <i class="icon-moon" aria-hidden="true"></i>
                     </button>
                 </li>
@@ -24,11 +24,6 @@
                     <button class="boton-utilidad" type="button" aria-label="Notificaciones">
                         <i class="icon-bell" aria-hidden="true"></i>
                     </button>
-                </li>
-                <li>
-                    <a class="boton-utilidad boton-utilidad--escritorio" href="perfil.html" aria-label="Perfil">
-                        <i class="icon-user" aria-hidden="true"></i>
-                    </a>
                 </li>
                 <li>
                     <button class="boton-utilidad boton-utilidad--menu" type="button" popovertarget="menu-principal" aria-label="Abrir menú">
@@ -79,11 +74,13 @@
 
             <form class="tarjeta" action="#" method="post" enctype="multipart/form-data">
                 <fieldset class="grid grid--lateral">
-                    <figure class="stack stack--sm">
-                        <i class="icon-circle-user tarjeta__icono" aria-hidden="true"></i>
+                    <figure class="tarjeta__foto stack stack--sm">
+                        <span class="tarjeta__avatar"><i class="icon-circle-user" aria-hidden="true"></i></span>
                         <figcaption class="stack stack--sm">
-                            <label class="boton" for="foto">Cambiar foto</label>
-                            <input type="file" id="foto" name="foto" accept="image/*">
+                            <label class="boton boton--pequeno">
+                                Cambiar foto
+                                <input class="u-visualmente-oculto" type="file" id="foto" name="foto" accept="image/*">
+                            </label>
                         </figcaption>
                     </figure>
 
@@ -108,7 +105,7 @@
                         <i class="icon-calendar" aria-hidden="true"></i>
                         Fecha de registro
                     </dt>
-                    <dd><strong><time datetime="2026-02-01">X de febrero del 20XX</time></strong></dd>
+                    <dd><strong><time datetime="2026-02-01">1 de febrero de 2026</time></strong></dd>
 
                     <dt class="cluster cluster--sm u-texto-secundario">
                         <i class="icon-globe" aria-hidden="true"></i>

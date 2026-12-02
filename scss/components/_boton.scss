@@ -34,7 +34,10 @@
     }
 
     // Foco del teclado.
-    &:focus-visible {
+    &:focus-visible,
+    // Botón que envuelve un campo oculto (como "Cambiar foto"): el foco está en
+    // el campo, pero el anillo se dibuja en el botón.
+    &:has(:focus-visible) {
         @include focus-ring;
     }
 
@@ -61,6 +64,12 @@
         --boton-fondo-hover: color-mix(in oklch, var(--colores-danger-subtle), var(--colores-danger) 15%);
         --boton-texto: var(--colores-danger);
         --boton-borde: var(--colores-danger);
+    }
+
+    // Variante: más compacto (como "Cambiar foto" en el perfil).
+    &--pequeno {
+        min-height: 2.5rem; // 40px
+        padding: var(--espaciado-numero-5) var(--espaciado-numero-7); // 8px 16px
     }
 
     // Variante: ocupa todo el ancho disponible.

@@ -1,0 +1,9 @@
+// Modo elegido con el botón de la luna (js/tema.js pone data-tema en <html>).
+// Sin elegir nada, manda la configuración del sistema (color-scheme: light dark).
+:root[data-tema="claro"] {
+    color-scheme: light;
+}
+
+:root[data-tema="oscuro"] {
+    color-scheme: dark;
+}

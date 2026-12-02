@@ -3,13 +3,20 @@
 // Orden de las capas de ITCSS. Una capa posterior siempre gana a una anterior,
 // sea cual sea la especificidad de sus selectores: una utilidad gana a un
 // componente y un componente gana a los estilos de las etiquetas.
-@layer settings, generic, elements, objects, components, utilities;
+@layer iconos, settings, generic, elements, objects, components, utilities;
+
+// Fuente de iconos Lucide en la primera capa: así nuestros componentes pueden
+// cambiar el tamaño o el color de un icono (si se cargara con un <link> normal,
+// quedaría fuera de las capas y ganaría siempre).
+@import url("https://unpkg.com/lucide-static@0.460.0/font/lucide.css") layer(iconos);
 
 // 1. Settings: variables y tokens
 @layer settings {
     @include meta.load-css('settings/tokens');
     @include meta.load-css('settings/interlineado');
     @include meta.load-css('settings/movimiento');
+    @include meta.load-css('settings/elevacion');
+    @include meta.load-css('settings/tema');
 }
 
 // 2. Tools: mixins y funciones (no generan CSS, por eso no tienen capa).

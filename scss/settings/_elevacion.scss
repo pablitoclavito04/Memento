@@ -1,0 +1,12 @@
+// Tokens de elevación: sombras de tres alturas y el velo que oscurece la página
+// detrás del menú móvil. Salen del azul más oscuro de la paleta (cerulean-900)
+// con transparencia, así que no hay ningún color escrito a mano.
+:root {
+    --sombra-color: var(--cerulean-900);
+
+    --elevacion-1: 0 1px 3px color-mix(in oklch, var(--sombra-color) 8%, transparent); // Tarjetas
+    --elevacion-2: 0 4px 12px color-mix(in oklch, var(--sombra-color) 12%, transparent); // Paneles que destacan
+    --elevacion-3: 0 16px 40px color-mix(in oklch, var(--sombra-color) 24%, transparent); // Menú móvil abierto
+
+    --velo: color-mix(in oklch, var(--sombra-color) 50%, transparent); // Fondo detrás del menú móvil
+}
