@@ -42,6 +42,11 @@
     color: var(--colores-text);
     background-color: var(--colores-background);
     padding-block: var(--espaciado-numero-13); // 40px
+    // El fondo llega a los dos bordes de la ventana aunque el elemento sea un
+    // .container estrecho: una sombra del mismo color hacia los lados,
+    // recortada arriba y abajo.
+    box-shadow: 0 0 0 100vmax var(--colores-background);
+    clip-path: inset(0 -100vmax);
 }
 
 .u-modo-claro {

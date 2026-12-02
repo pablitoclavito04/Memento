@@ -1135,6 +1135,8 @@
     color: var(--colores-text);
     background-color: var(--colores-background);
     padding-block: var(--espaciado-numero-13);
+    box-shadow: 0 0 0 100vmax var(--colores-background);
+    clip-path: inset(0 -100vmax);
   }
   .u-modo-claro {
     color-scheme: light;

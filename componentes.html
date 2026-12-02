@@ -16,8 +16,7 @@
     </header>
 
     <main class="stack stack--xl">
-        <section class="u-modo-claro">
-            <section class="container stack stack--lg">
+        <section class="u-modo-claro container stack stack--lg">
                 <h2>Modo claro</h2>
                 <p>Todos los componentes de Memento con sus variantes y estados, en modo claro y en modo oscuro. Los nombres son los mismos que en la página «Componentes» de Figma.</p>
                 <p class="u-texto-secundario u-texto-pequeno">Los estados hover y foco se ven al pasar el ratón o al navegar con la tecla Tab. Para ver la container query de la tarjeta, estrecha la ventana: el botón «Nueva tarea» pasa a ocupar todo el ancho cuando la tarjeta mide menos de 30rem.</p>
@@ -38,6 +37,11 @@
                         <span class="u-texto-secundario u-texto-pequeno">Peligro: normal · deshabilitado</span>
                         <span class="cluster"><button class="boton boton--peligro" type="button">Eliminar tarea</button><button class="boton boton--peligro" type="button" disabled>Deshabilitado</button></span>
                     </p>
+                    <p class="stack stack--xs">
+                        <span class="u-texto-secundario u-texto-pequeno">Pequeño (como «Cambiar foto») · ancho completo (como en el inicio de sesión)</span>
+                        <span class="cluster"><button class="boton boton--pequeno" type="button">Cambiar foto</button></span>
+                        <button class="boton boton--ancho" type="button">Iniciar sesión</button>
+                    </p>
                 </article>
 
                 <article class="tarjeta">
@@ -47,7 +51,7 @@
                     </header>
                     <p class="stack stack--xs">
                         <span class="u-texto-secundario u-texto-pequeno">Tema · Notificaciones · Perfil · deshabilitado</span>
-                        <span class="cluster"><button class="boton-utilidad" type="button" aria-label="Cambiar a modo oscuro"><i class="icon-moon" aria-hidden="true"></i></button><button class="boton-utilidad" type="button" aria-label="Notificaciones"><i class="icon-bell" aria-hidden="true"></i></button><a class="boton-utilidad" href="perfil.html" aria-label="Perfil"><i class="icon-user" aria-hidden="true"></i></a><button class="boton-utilidad" type="button" aria-label="Notificaciones (deshabilitado)" disabled><i class="icon-bell" aria-hidden="true"></i></button></span>
+                        <span class="cluster"><button class="boton-utilidad" type="button"><i class="icon-moon" aria-hidden="true"></i><span class="u-visualmente-oculto">Cambiar a modo oscuro</span></button><button class="boton-utilidad" type="button"><i class="icon-bell" aria-hidden="true"></i><span class="u-visualmente-oculto">Notificaciones</span></button><a class="boton-utilidad" href="perfil.html"><i class="icon-user" aria-hidden="true"></i><span class="u-visualmente-oculto">Perfil</span></a><button class="boton-utilidad" type="button" disabled><i class="icon-bell" aria-hidden="true"></i><span class="u-visualmente-oculto">Notificaciones (deshabilitado)</span></button></span>
                     </p>
                 </article>
 
@@ -75,14 +79,17 @@
 
                 <article class="tarjeta">
                     <header class="stack stack--xs">
-                        <h3 class="tarjeta__titulo">Elemento de navegación y Cerrar sesión</h3>
-                        <p class="u-texto-secundario u-texto-pequeno">Figma: «Elemento de navegación» (Activo, Normal, Hover, Foco) y «Cerrar sesión». Hover y foco: pasa el ratón o usa la tecla Tab.</p>
+                        <h3 class="tarjeta__titulo">Navegación lateral, Elemento de navegación y Cerrar sesión</h3>
+                        <p class="u-texto-secundario u-texto-pequeno">Figma: «Elemento de navegación» (Activo, Normal, Hover, Foco) y «Cerrar sesión», dentro de la «Navegación lateral». En móvil se abre como menú con el botón de menú. Hover y foco: pasa el ratón o usa la tecla Tab.</p>
                     </header>
-                    <ul class="stack stack--sm">
-                        <li><a class="elemento-navegacion" href="#" aria-current="page"><i class="icon-house" aria-hidden="true"></i>Hoy (activo)</a></li>
-                        <li><a class="elemento-navegacion" href="#"><i class="icon-list" aria-hidden="true"></i>Mis tareas (normal)</a></li>
-                        <li><a class="cerrar-sesion" href="#"><i class="icon-log-out" aria-hidden="true"></i>Cerrar sesión</a></li>
-                    </ul>
+                    <nav class="navegacion-lateral" aria-label="Ejemplo de navegación lateral">
+                        <ul class="navegacion-lateral__lista">
+                            <li><a class="elemento-navegacion" href="#" aria-current="page"><i class="icon-house" aria-hidden="true"></i>Hoy (activo)</a></li>
+                            <li><a class="elemento-navegacion" href="#"><i class="icon-list" aria-hidden="true"></i>Mis tareas (normal)</a></li>
+                            <li><a class="elemento-navegacion" href="#"><i class="icon-user" aria-hidden="true"></i>Perfil (normal)</a></li>
+                        </ul>
+                        <a class="cerrar-sesion" href="#"><i class="icon-log-out" aria-hidden="true"></i>Cerrar sesión</a>
+                    </nav>
                 </article>
 
                 <article class="tarjeta">
@@ -92,7 +99,7 @@
                     </header>
                     <p class="stack stack--xs">
                         <span class="u-texto-secundario u-texto-pequeno">Twitter · GitHub · LinkedIn</span>
-                        <span class="cluster"><a class="enlace-social" href="#" aria-label="X (Twitter)"><i class="icon-twitter" aria-hidden="true"></i></a><a class="enlace-social" href="#" aria-label="GitHub"><i class="icon-github" aria-hidden="true"></i></a><a class="enlace-social" href="#" aria-label="LinkedIn"><i class="icon-linkedin" aria-hidden="true"></i></a></span>
+                        <span class="cluster"><a class="enlace-social" href="#"><i class="icon-twitter" aria-hidden="true"></i><span class="u-visualmente-oculto">X (Twitter)</span></a><a class="enlace-social" href="#"><i class="icon-github" aria-hidden="true"></i><span class="u-visualmente-oculto">GitHub</span></a><a class="enlace-social" href="#"><i class="icon-linkedin" aria-hidden="true"></i><span class="u-visualmente-oculto">LinkedIn</span></a></span>
                     </p>
                 </article>
 
@@ -141,11 +148,119 @@
                     </table>
                 </section>
 
-            </section>
+                <article class="tarjeta">
+                    <header class="stack stack--xs">
+                        <h3 class="tarjeta__titulo">Tarjeta de función</h3>
+                        <p class="u-texto-secundario u-texto-pequeno">Figma: «Tarjeta de función» (página de bienvenida). Variante de la tarjeta: tarjeta--funcion.</p>
+                    </header>
+                    <ul class="grid grid--auto">
+                        <li class="tarjeta tarjeta--funcion">
+                            <span class="tarjeta__icono"><i class="icon-plus" aria-hidden="true"></i></span>
+                            <h4>Crea tus tareas</h4>
+                            <p class="u-texto-secundario">Indica qué tienes que hacer y cuándo.</p>
+                        </li>
+                        <li class="tarjeta tarjeta--funcion">
+                            <span class="tarjeta__icono"><i class="icon-bell" aria-hidden="true"></i></span>
+                            <h4>Recibe recordatorios</h4>
+                            <p class="u-texto-secundario">Memento te avisa antes de cada tarea.</p>
+                        </li>
+                    </ul>
+                </article>
+
+                <article class="tarjeta">
+                    <header class="stack stack--xs">
+                        <h3 class="tarjeta__titulo">Foto de perfil</h3>
+                        <p class="u-texto-secundario u-texto-pequeno">Figma: foto y botón «Cambiar foto» de la pantalla de Perfil. El campo de archivo está oculto dentro del botón; el foco se ve en el botón.</p>
+                    </header>
+                    <figure class="tarjeta__foto stack stack--sm">
+                        <span class="tarjeta__avatar"><i class="icon-circle-user" aria-hidden="true"></i></span>
+                        <figcaption>
+                            <label class="boton boton--pequeno">
+                                Cambiar foto
+                                <input class="u-visualmente-oculto" type="file" name="foto-ejemplo" accept="image/*">
+                            </label>
+                        </figcaption>
+                    </figure>
+                </article>
+
+                <article class="tarjeta">
+                    <header class="stack stack--xs">
+                        <h3 class="tarjeta__titulo">Campos de formulario</h3>
+                        <p class="u-texto-secundario u-texto-pequeno">No son un componente: son los estilos de las etiquetas input, select y textarea en la capa Elements. Normal · deshabilitado · error (con :user-invalid; aquí se fuerza con aria-invalid).</p>
+                    </header>
+                    <p class="grid grid--auto">
+                        <input type="text" placeholder="Normal" aria-label="Ejemplo de campo normal">
+                        <input type="text" placeholder="Deshabilitado" aria-label="Ejemplo de campo deshabilitado" disabled>
+                        <input type="text" value="Con error" aria-label="Ejemplo de campo con error" aria-invalid="true">
+                        <select aria-label="Ejemplo de desplegable"><option>Desplegable</option></select>
+                    </p>
+                </article>
+
+                <article class="tarjeta">
+                    <header class="stack stack--xs">
+                        <h3 class="tarjeta__titulo">Cabecera</h3>
+                        <p class="u-texto-secundario u-texto-pequeno">Figma: «Cabecera de aplicación» y «Cabecera de bienvenida» (cabecera--bienvenida, sin borde inferior).</p>
+                    </header>
+                    <header class="cabecera">
+                        <p class="cabecera__logo">MEMENTO</p>
+                        <span class="cabecera__acciones"><button class="boton-utilidad" type="button"><i class="icon-moon" aria-hidden="true"></i><span class="u-visualmente-oculto">Cambiar a modo oscuro</span></button><button class="boton-utilidad" type="button"><i class="icon-bell" aria-hidden="true"></i><span class="u-visualmente-oculto">Notificaciones</span></button></span>
+                    </header>
+                    <header class="cabecera cabecera--bienvenida">
+                        <p class="cabecera__logo">MEMENTO</p>
+                        <span class="cabecera__acciones"><a class="boton boton--secundario" href="#">Crear cuenta</a><a class="boton" href="#">Iniciar sesión</a></span>
+                    </header>
+                </article>
+
+                <article class="tarjeta">
+                    <header class="stack stack--xs">
+                        <h3 class="tarjeta__titulo">Sección de bienvenida</h3>
+                        <p class="u-texto-secundario u-texto-pequeno">Figma: «Hero de bienvenida», «Cómo funciona», «Vista previa de tareas» y «Llamada a la acción». Normal (fondo de superficie) · destacada (fondo de color, para el hero y la llamada a la acción).</p>
+                    </header>
+                    <section class="seccion stack stack--lg">
+                        <header class="seccion__encabezado stack stack--sm">
+                            <h4 class="seccion__titulo">¿Cómo funciona?</h4>
+                            <p class="u-texto-secundario">Sección normal.</p>
+                        </header>
+                    </section>
+                    <section class="seccion seccion--destacada stack stack--lg">
+                        <header class="seccion__encabezado stack stack--sm">
+                            <h4 class="seccion__titulo">Empieza a organizar tus tareas</h4>
+                            <p class="u-texto-secundario">Sección destacada.</p>
+                        </header>
+                        <p class="cluster cluster--center"><a class="boton" href="#">Iniciar sesión</a><a class="boton boton--secundario" href="#">Crear cuenta</a></p>
+                    </section>
+                </article>
+
+                <article class="tarjeta">
+                    <header class="stack stack--xs">
+                        <h3 class="tarjeta__titulo">Pie</h3>
+                        <p class="u-texto-secundario u-texto-pequeno">Figma: «Footer de aplicación». Tres columnas desde la tableta; el copyright y las redes, abajo.</p>
+                    </header>
+                    <footer class="footer">
+                        <p class="footer__logo">MEMENTO</p>
+                        <nav aria-label="Ejemplo de secciones">
+                            <h4 class="footer__heading">Secciones</h4>
+                            <ul class="footer__list">
+                                <li><a class="footer__link" href="#">Nueva tarea</a></li>
+                                <li><a class="footer__link" href="#">Mis tareas</a></li>
+                            </ul>
+                        </nav>
+                        <nav aria-label="Ejemplo de enlaces legales">
+                            <h4 class="footer__heading">Legal</h4>
+                            <ul class="footer__list">
+                                <li><a class="footer__link" href="#">Política de privacidad</a></li>
+                            </ul>
+                        </nav>
+                        <p class="footer__copy">© 2026. Todos los derechos reservados</p>
+                        <ul class="footer__social footer__list footer__list--row">
+                            <li><a class="enlace-social" href="#"><i class="icon-github" aria-hidden="true"></i><span class="u-visualmente-oculto">GitHub</span></a></li>
+                        </ul>
+                    </footer>
+                </article>
+
         </section>
 
-        <section class="u-modo-oscuro">
-            <section class="container stack stack--lg">
+        <section class="u-modo-oscuro container stack stack--lg">
                 <h2>Modo oscuro</h2>
                 <article class="tarjeta">
                     <header class="stack stack--xs">
@@ -164,6 +279,11 @@
                         <span class="u-texto-secundario u-texto-pequeno">Peligro: normal · deshabilitado</span>
                         <span class="cluster"><button class="boton boton--peligro" type="button">Eliminar tarea</button><button class="boton boton--peligro" type="button" disabled>Deshabilitado</button></span>
                     </p>
+                    <p class="stack stack--xs">
+                        <span class="u-texto-secundario u-texto-pequeno">Pequeño (como «Cambiar foto») · ancho completo (como en el inicio de sesión)</span>
+                        <span class="cluster"><button class="boton boton--pequeno" type="button">Cambiar foto</button></span>
+                        <button class="boton boton--ancho" type="button">Iniciar sesión</button>
+                    </p>
                 </article>
 
                 <article class="tarjeta">
@@ -173,7 +293,7 @@
                     </header>
                     <p class="stack stack--xs">
                         <span class="u-texto-secundario u-texto-pequeno">Tema · Notificaciones · Perfil · deshabilitado</span>
-                        <span class="cluster"><button class="boton-utilidad" type="button" aria-label="Cambiar a modo oscuro"><i class="icon-moon" aria-hidden="true"></i></button><button class="boton-utilidad" type="button" aria-label="Notificaciones"><i class="icon-bell" aria-hidden="true"></i></button><a class="boton-utilidad" href="perfil.html" aria-label="Perfil"><i class="icon-user" aria-hidden="true"></i></a><button class="boton-utilidad" type="button" aria-label="Notificaciones (deshabilitado)" disabled><i class="icon-bell" aria-hidden="true"></i></button></span>
+                        <span class="cluster"><button class="boton-utilidad" type="button"><i class="icon-moon" aria-hidden="true"></i><span class="u-visualmente-oculto">Cambiar a modo oscuro</span></button><button class="boton-utilidad" type="button"><i class="icon-bell" aria-hidden="true"></i><span class="u-visualmente-oculto">Notificaciones</span></button><a class="boton-utilidad" href="perfil.html"><i class="icon-user" aria-hidden="true"></i><span class="u-visualmente-oculto">Perfil</span></a><button class="boton-utilidad" type="button" disabled><i class="icon-bell" aria-hidden="true"></i><span class="u-visualmente-oculto">Notificaciones (deshabilitado)</span></button></span>
                     </p>
                 </article>
 
@@ -201,14 +321,17 @@
 
                 <article class="tarjeta">
                     <header class="stack stack--xs">
-                        <h3 class="tarjeta__titulo">Elemento de navegación y Cerrar sesión</h3>
-                        <p class="u-texto-secundario u-texto-pequeno">Figma: «Elemento de navegación» (Activo, Normal, Hover, Foco) y «Cerrar sesión». Hover y foco: pasa el ratón o usa la tecla Tab.</p>
+                        <h3 class="tarjeta__titulo">Navegación lateral, Elemento de navegación y Cerrar sesión</h3>
+                        <p class="u-texto-secundario u-texto-pequeno">Figma: «Elemento de navegación» (Activo, Normal, Hover, Foco) y «Cerrar sesión», dentro de la «Navegación lateral». En móvil se abre como menú con el botón de menú. Hover y foco: pasa el ratón o usa la tecla Tab.</p>
                     </header>
-                    <ul class="stack stack--sm">
-                        <li><a class="elemento-navegacion" href="#" aria-current="page"><i class="icon-house" aria-hidden="true"></i>Hoy (activo)</a></li>
-                        <li><a class="elemento-navegacion" href="#"><i class="icon-list" aria-hidden="true"></i>Mis tareas (normal)</a></li>
-                        <li><a class="cerrar-sesion" href="#"><i class="icon-log-out" aria-hidden="true"></i>Cerrar sesión</a></li>
-                    </ul>
+                    <nav class="navegacion-lateral" aria-label="Ejemplo de navegación lateral">
+                        <ul class="navegacion-lateral__lista">
+                            <li><a class="elemento-navegacion" href="#" aria-current="page"><i class="icon-house" aria-hidden="true"></i>Hoy (activo)</a></li>
+                            <li><a class="elemento-navegacion" href="#"><i class="icon-list" aria-hidden="true"></i>Mis tareas (normal)</a></li>
+                            <li><a class="elemento-navegacion" href="#"><i class="icon-user" aria-hidden="true"></i>Perfil (normal)</a></li>
+                        </ul>
+                        <a class="cerrar-sesion" href="#"><i class="icon-log-out" aria-hidden="true"></i>Cerrar sesión</a>
+                    </nav>
                 </article>
 
                 <article class="tarjeta">
@@ -218,7 +341,7 @@
                     </header>
                     <p class="stack stack--xs">
                         <span class="u-texto-secundario u-texto-pequeno">Twitter · GitHub · LinkedIn</span>
-                        <span class="cluster"><a class="enlace-social" href="#" aria-label="X (Twitter)"><i class="icon-twitter" aria-hidden="true"></i></a><a class="enlace-social" href="#" aria-label="GitHub"><i class="icon-github" aria-hidden="true"></i></a><a class="enlace-social" href="#" aria-label="LinkedIn"><i class="icon-linkedin" aria-hidden="true"></i></a></span>
+                        <span class="cluster"><a class="enlace-social" href="#"><i class="icon-twitter" aria-hidden="true"></i><span class="u-visualmente-oculto">X (Twitter)</span></a><a class="enlace-social" href="#"><i class="icon-github" aria-hidden="true"></i><span class="u-visualmente-oculto">GitHub</span></a><a class="enlace-social" href="#"><i class="icon-linkedin" aria-hidden="true"></i><span class="u-visualmente-oculto">LinkedIn</span></a></span>
                     </p>
                 </article>
 
@@ -267,7 +390,116 @@
                     </table>
                 </section>
 
-            </section>
+                <article class="tarjeta">
+                    <header class="stack stack--xs">
+                        <h3 class="tarjeta__titulo">Tarjeta de función</h3>
+                        <p class="u-texto-secundario u-texto-pequeno">Figma: «Tarjeta de función» (página de bienvenida). Variante de la tarjeta: tarjeta--funcion.</p>
+                    </header>
+                    <ul class="grid grid--auto">
+                        <li class="tarjeta tarjeta--funcion">
+                            <span class="tarjeta__icono"><i class="icon-plus" aria-hidden="true"></i></span>
+                            <h4>Crea tus tareas</h4>
+                            <p class="u-texto-secundario">Indica qué tienes que hacer y cuándo.</p>
+                        </li>
+                        <li class="tarjeta tarjeta--funcion">
+                            <span class="tarjeta__icono"><i class="icon-bell" aria-hidden="true"></i></span>
+                            <h4>Recibe recordatorios</h4>
+                            <p class="u-texto-secundario">Memento te avisa antes de cada tarea.</p>
+                        </li>
+                    </ul>
+                </article>
+
+                <article class="tarjeta">
+                    <header class="stack stack--xs">
+                        <h3 class="tarjeta__titulo">Foto de perfil</h3>
+                        <p class="u-texto-secundario u-texto-pequeno">Figma: foto y botón «Cambiar foto» de la pantalla de Perfil. El campo de archivo está oculto dentro del botón; el foco se ve en el botón.</p>
+                    </header>
+                    <figure class="tarjeta__foto stack stack--sm">
+                        <span class="tarjeta__avatar"><i class="icon-circle-user" aria-hidden="true"></i></span>
+                        <figcaption>
+                            <label class="boton boton--pequeno">
+                                Cambiar foto
+                                <input class="u-visualmente-oculto" type="file" name="foto-ejemplo" accept="image/*">
+                            </label>
+                        </figcaption>
+                    </figure>
+                </article>
+
+                <article class="tarjeta">
+                    <header class="stack stack--xs">
+                        <h3 class="tarjeta__titulo">Campos de formulario</h3>
+                        <p class="u-texto-secundario u-texto-pequeno">No son un componente: son los estilos de las etiquetas input, select y textarea en la capa Elements. Normal · deshabilitado · error (con :user-invalid; aquí se fuerza con aria-invalid).</p>
+                    </header>
+                    <p class="grid grid--auto">
+                        <input type="text" placeholder="Normal" aria-label="Ejemplo de campo normal">
+                        <input type="text" placeholder="Deshabilitado" aria-label="Ejemplo de campo deshabilitado" disabled>
+                        <input type="text" value="Con error" aria-label="Ejemplo de campo con error" aria-invalid="true">
+                        <select aria-label="Ejemplo de desplegable"><option>Desplegable</option></select>
+                    </p>
+                </article>
+
+                <article class="tarjeta">
+                    <header class="stack stack--xs">
+                        <h3 class="tarjeta__titulo">Cabecera</h3>
+                        <p class="u-texto-secundario u-texto-pequeno">Figma: «Cabecera de aplicación» y «Cabecera de bienvenida» (cabecera--bienvenida, sin borde inferior).</p>
+                    </header>
+                    <header class="cabecera">
+                        <p class="cabecera__logo">MEMENTO</p>
+                        <span class="cabecera__acciones"><button class="boton-utilidad" type="button"><i class="icon-moon" aria-hidden="true"></i><span class="u-visualmente-oculto">Cambiar a modo oscuro</span></button><button class="boton-utilidad" type="button"><i class="icon-bell" aria-hidden="true"></i><span class="u-visualmente-oculto">Notificaciones</span></button></span>
+                    </header>
+                    <header class="cabecera cabecera--bienvenida">
+                        <p class="cabecera__logo">MEMENTO</p>
+                        <span class="cabecera__acciones"><a class="boton boton--secundario" href="#">Crear cuenta</a><a class="boton" href="#">Iniciar sesión</a></span>
+                    </header>
+                </article>
+
+                <article class="tarjeta">
+                    <header class="stack stack--xs">
+                        <h3 class="tarjeta__titulo">Sección de bienvenida</h3>
+                        <p class="u-texto-secundario u-texto-pequeno">Figma: «Hero de bienvenida», «Cómo funciona», «Vista previa de tareas» y «Llamada a la acción». Normal (fondo de superficie) · destacada (fondo de color, para el hero y la llamada a la acción).</p>
+                    </header>
+                    <section class="seccion stack stack--lg">
+                        <header class="seccion__encabezado stack stack--sm">
+                            <h4 class="seccion__titulo">¿Cómo funciona?</h4>
+                            <p class="u-texto-secundario">Sección normal.</p>
+                        </header>
+                    </section>
+                    <section class="seccion seccion--destacada stack stack--lg">
+                        <header class="seccion__encabezado stack stack--sm">
+                            <h4 class="seccion__titulo">Empieza a organizar tus tareas</h4>
+                            <p class="u-texto-secundario">Sección destacada.</p>
+                        </header>
+                        <p class="cluster cluster--center"><a class="boton" href="#">Iniciar sesión</a><a class="boton boton--secundario" href="#">Crear cuenta</a></p>
+                    </section>
+                </article>
+
+                <article class="tarjeta">
+                    <header class="stack stack--xs">
+                        <h3 class="tarjeta__titulo">Pie</h3>
+                        <p class="u-texto-secundario u-texto-pequeno">Figma: «Footer de aplicación». Tres columnas desde la tableta; el copyright y las redes, abajo.</p>
+                    </header>
+                    <footer class="footer">
+                        <p class="footer__logo">MEMENTO</p>
+                        <nav aria-label="Ejemplo de secciones">
+                            <h4 class="footer__heading">Secciones</h4>
+                            <ul class="footer__list">
+                                <li><a class="footer__link" href="#">Nueva tarea</a></li>
+                                <li><a class="footer__link" href="#">Mis tareas</a></li>
+                            </ul>
+                        </nav>
+                        <nav aria-label="Ejemplo de enlaces legales">
+                            <h4 class="footer__heading">Legal</h4>
+                            <ul class="footer__list">
+                                <li><a class="footer__link" href="#">Política de privacidad</a></li>
+                            </ul>
+                        </nav>
+                        <p class="footer__copy">© 2026. Todos los derechos reservados</p>
+                        <ul class="footer__social footer__list footer__list--row">
+                            <li><a class="enlace-social" href="#"><i class="icon-github" aria-hidden="true"></i><span class="u-visualmente-oculto">GitHub</span></a></li>
+                        </ul>
+                    </footer>
+                </article>
+
         </section>
     </main>
 </body>

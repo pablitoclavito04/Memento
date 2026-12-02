@@ -23,10 +23,11 @@
         return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
     }
 
-    // El icono y el texto del botón dicen a qué modo vas a cambiar.
+    // El icono y el texto del botón dicen a qué modo vas a cambiar. El texto
+    // está oculto a la vista, pero lo leen los lectores de pantalla y se ve sin CSS.
     function actualizarBoton(boton) {
         const oscuro = temaActual() === 'oscuro';
-        boton.setAttribute('aria-label', oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+        boton.querySelector('.u-visualmente-oculto').textContent = oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
         boton.querySelector('i').className = oscuro ? 'icon-sun' : 'icon-moon';
     }
 
