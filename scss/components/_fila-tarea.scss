@@ -3,7 +3,7 @@
 // Figma: "Fila de tarea" (Estado = Realizada, Pendiente).
 // La fila pendiente lleva un fondo suave para destacarla.
 //
-// <tr class="fila-tarea fila-tarea--pendiente">
+// <tr class="fila-tarea">
 //     <td class="fila-tarea__celda"> ... </td>
 //     <th class="fila-tarea__nombre" scope="row">Partido de padel</th>
 // </tr>
@@ -33,8 +33,9 @@
         text-align: left;
     }
 
-    // Variante: Pendiente.
-    &--pendiente {
+    // Estado: Pendiente. No es una clase: la fila se marca sola cuando su
+    // casilla está sin marcar, y cambia al marcarla.
+    &:has(.casilla-tarea:not(:checked)) {
         --fila-fondo: var(--colores-surface-subtle);
     }
 }

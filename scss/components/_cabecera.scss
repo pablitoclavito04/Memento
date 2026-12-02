@@ -21,13 +21,13 @@
     &__logo {
         font-family: var(--tipos-de-fuente-fuente-2);
         font-size: var(--tamano-de-fuente-28);
-        line-height: var(--altura-de-linea-40);
+        line-height: var(--interlineado-titulo);
         font-weight: var(--peso-de-la-fuente-700);
         color: var(--colores-text);
 
         @include from($bp-md) {
             font-size: var(--tamano-de-fuente-48);
-            line-height: var(--altura-de-linea-56);
+            line-height: var(--interlineado-ajustado);
         }
     }
 

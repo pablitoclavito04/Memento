@@ -1,40 +1,59 @@
-// 1. Settings: variables y tokens
-@use 'settings/tokens';
-@use 'settings/breakpoints';
-@use 'settings/movimiento';
+@use 'sass:meta';
 
-// 2. Tools: mixins y funciones
-@use 'tools/mixins';
+// Orden de las capas de ITCSS. Una capa posterior siempre gana a una anterior,
+// sea cual sea la especificidad de sus selectores: una utilidad gana a un
+// componente y un componente gana a los estilos de las etiquetas.
+@layer settings, generic, elements, objects, components, utilities;
+
+// 1. Settings: variables y tokens
+@layer settings {
+    @include meta.load-css('settings/tokens');
+    @include meta.load-css('settings/interlineado');
+    @include meta.load-css('settings/movimiento');
+}
+
+// 2. Tools: mixins y funciones (no generan CSS, por eso no tienen capa).
+// Los breakpoints son variables de Sass y se cargan desde tools/mixins.
 
 // 3. Generic: reset
-@use 'generic/reset';
+@layer generic {
+    @include meta.load-css('generic/reset');
+}
 
 // 4. Elements: estilos de etiquetas
-@use 'elements/base';
+@layer elements {
+    @include meta.load-css('elements/base');
+}
 
 // 5. Objects: estructura (sin color ni tipografía)
-@use 'objects/container';
-@use 'objects/stack';
-@use 'objects/grid';
-@use 'objects/cluster';
-@use 'objects/with-sidebar';
-@use 'objects/center';
+@layer objects {
+    @include meta.load-css('objects/container');
+    @include meta.load-css('objects/stack');
+    @include meta.load-css('objects/grid');
+    @include meta.load-css('objects/cluster');
+    @include meta.load-css('objects/with-sidebar');
+    @include meta.load-css('objects/center');
+}
 
 // 6. Components: piezas de la interfaz (mismos nombres que en Figma)
-@use 'components/boton';
-@use 'components/boton-utilidad';
-@use 'components/casilla-tarea';
-@use 'components/etiqueta-estado';
-@use 'components/elemento-navegacion';
-@use 'components/cerrar-sesion';
-@use 'components/enlace-social';
-@use 'components/tarjeta';
-@use 'components/panel-tareas';
-@use 'components/fila-tarea';
-@use 'components/cabecera';
-@use 'components/navegacion-lateral';
-@use 'components/footer';
-@use 'components/seccion';
+@layer components {
+    @include meta.load-css('components/boton');
+    @include meta.load-css('components/boton-utilidad');
+    @include meta.load-css('components/casilla-tarea');
+    @include meta.load-css('components/etiqueta-estado');
+    @include meta.load-css('components/elemento-navegacion');
+    @include meta.load-css('components/cerrar-sesion');
+    @include meta.load-css('components/enlace-social');
+    @include meta.load-css('components/tarjeta');
+    @include meta.load-css('components/panel-tareas');
+    @include meta.load-css('components/fila-tarea');
+    @include meta.load-css('components/cabecera');
+    @include meta.load-css('components/navegacion-lateral');
+    @include meta.load-css('components/footer');
+    @include meta.load-css('components/seccion');
+}
 
 // 7. Utilities: clases de ayuda
-@use 'utilities/utilities';
+@layer utilities {
+    @include meta.load-css('utilities/utilities');
+}

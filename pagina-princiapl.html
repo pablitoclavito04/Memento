@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap">
     <link rel="stylesheet" href="https://unpkg.com/lucide-static@0.460.0/font/lucide.css">
     <link rel="stylesheet" href="css/main.css">
     <title>Página principal de Memento</title>
@@ -40,7 +43,7 @@
         <nav class="navegacion-lateral" id="menu-principal" popover aria-label="Menú principal">
             <ul class="navegacion-lateral__lista">
                 <li>
-                    <a class="elemento-navegacion elemento-navegacion--activo" href="pagina-princiapl.html" aria-current="page">
+                    <a class="elemento-navegacion" href="pagina-princiapl.html" aria-current="page">
                         <i class="icon-house" aria-hidden="true"></i>
                         Hoy
                     </a>
@@ -72,9 +75,11 @@
             </header>
 
             <section class="grid grid--2">
-                <article class="tarjeta">
+                <h3 class="u-visualmente-oculto">Resumen del día</h3>
+
+                <article class="tarjeta tarjeta--proxima-tarea">
                     <header class="tarjeta__cabecera">
-                        <h3 class="tarjeta__titulo">Próxima tarea</h3>
+                        <h4 class="tarjeta__titulo">Próxima tarea</h4>
                         <span class="etiqueta-estado etiqueta-estado--pendiente">Pendiente</span>
                     </header>
 
@@ -91,9 +96,9 @@
                     <p class="tarjeta__vacio" hidden>No tienes tareas pendientes. Crea una para empezar.</p>
                 </article>
 
-                <article class="tarjeta">
+                <article class="tarjeta tarjeta--progreso-diario">
                     <header class="tarjeta__cabecera">
-                        <h3 class="tarjeta__titulo">Tareas de hoy</h3>
+                        <h4 class="tarjeta__titulo">Tareas de hoy</h4>
                         <i class="icon-circle-check tarjeta__icono-estado" aria-hidden="true"></i>
                     </header>
 
@@ -142,7 +147,7 @@
                             <th class="fila-tarea__nombre" scope="row">Comprar el pan</th>
                             <td class="fila-tarea__celda"><span class="etiqueta-estado etiqueta-estado--realizada">Realizada</span></td>
                         </tr>
-                        <tr class="fila-tarea fila-tarea--pendiente">
+                        <tr class="fila-tarea">
                             <td class="fila-tarea__celda"><input class="casilla-tarea" type="checkbox" aria-label="Marcar Partido de padel como realizada"></td>
                             <td class="fila-tarea__celda"><time datetime="20:00">20:00</time></td>
                             <th class="fila-tarea__nombre" scope="row">Partido de padel</th>

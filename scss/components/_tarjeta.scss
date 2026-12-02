@@ -43,7 +43,7 @@
 
     &__titulo {
         font-size: var(--tamano-de-fuente-20);
-        line-height: var(--altura-de-linea-28);
+        line-height: var(--interlineado-titulo);
         font-weight: var(--peso-de-la-fuente-600);
     }
 
@@ -59,7 +59,7 @@
 
     &__nota {
         font-size: var(--tamano-de-fuente-12);
-        line-height: var(--altura-de-linea-16);
+        line-height: var(--interlineado-texto);
         color: var(--colores-text-secondary);
     }
 
@@ -69,6 +69,15 @@
     }
 
     // --- Tarjeta de próxima tarea --------------------------------------
+    // Figma: "Tarjeta de próxima tarea".
+
+    &--proxima-tarea {
+        // El botón "Ver tarea" baja al final de la tarjeta, aunque la tarjeta
+        // de al lado sea más alta.
+        .tarjeta__accion {
+            margin-top: auto;
+        }
+    }
 
     &__detalle {
         display: grid;
@@ -114,7 +123,7 @@
 
     &__nombre {
         font-size: var(--tamano-de-fuente-20);
-        line-height: var(--altura-de-linea-28);
+        line-height: var(--interlineado-titulo);
         font-weight: var(--peso-de-la-fuente-600);
     }
 
@@ -124,6 +133,12 @@
     }
 
     // --- Tarjeta de progreso diario ------------------------------------
+    // Figma: "Tarjeta de progreso diario".
+
+    &--progreso-diario {
+        --tarjeta-progreso: var(--colores-success);
+        --tarjeta-progreso-pista: var(--colores-border);
+    }
 
     &__resumen {
         display: grid;
@@ -133,7 +148,7 @@
 
     &__cifra {
         font-size: var(--tamano-de-fuente-40);
-        line-height: var(--altura-de-linea-48);
+        line-height: var(--interlineado-ajustado);
         font-weight: var(--peso-de-la-fuente-700);
     }
 
@@ -148,9 +163,9 @@
         grid-row: 1 / span 2;
         align-self: end;
         font-size: var(--tamano-de-fuente-28);
-        line-height: var(--altura-de-linea-32);
+        line-height: var(--interlineado-ajustado);
         font-weight: var(--peso-de-la-fuente-700);
-        color: var(--colores-success);
+        color: var(--tarjeta-progreso);
     }
 
     &__barra {
@@ -159,20 +174,20 @@
         height: 0.5rem; // 8px
         border: none;
         border-radius: var(--radio-entero);
-        background-color: var(--colores-border);
+        background-color: var(--tarjeta-progreso-pista);
         overflow: hidden;
 
         &::-webkit-progress-bar {
-            background-color: var(--colores-border);
+            background-color: var(--tarjeta-progreso-pista);
         }
 
         &::-webkit-progress-value {
-            background-color: var(--colores-success);
+            background-color: var(--tarjeta-progreso);
             border-radius: var(--radio-entero);
         }
 
         &::-moz-progress-bar {
-            background-color: var(--colores-success);
+            background-color: var(--tarjeta-progreso);
             border-radius: var(--radio-entero);
         }
     }
@@ -183,12 +198,12 @@
 @container tarjeta (width >= 30rem) {
     .tarjeta__nombre {
         font-size: var(--tamano-de-fuente-24);
-        line-height: var(--altura-de-linea-32);
+        line-height: var(--interlineado-titulo);
     }
 
     .tarjeta__cifra {
         font-size: var(--tamano-de-fuente-48);
-        line-height: var(--altura-de-linea-56);
+        line-height: var(--interlineado-ajustado);
     }
 }
 

@@ -1,0 +1,8 @@
+// Alturas de línea sin unidad: se multiplican por el tamaño de letra de cada
+// elemento, así que siguen siendo proporcionales si la persona agranda el texto.
+// Salen de las alturas de Figma (en px) divididas entre su tamaño de letra.
+:root {
+    --interlineado-ajustado: 1.2; // Títulos grandes y cifras (40/48, 48/56)
+    --interlineado-titulo: 1.3;   // Títulos (20/28, 32/40)
+    --interlineado-texto: 1.5;    // Texto normal (16/24)
+}

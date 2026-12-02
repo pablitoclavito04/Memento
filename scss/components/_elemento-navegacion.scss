@@ -29,8 +29,11 @@
         @include focus-ring;
     }
 
-    // Variante: Activo (la página en la que estás).
-    &--activo {
+    // Estado: Activo. No es una clase: lo marca aria-current, el mismo atributo
+    // que avisa al lector de pantalla. "page" en la página de la sección y
+    // "true" en sus subpáginas (por ejemplo, Ajustes dentro de Perfil).
+    &[aria-current="page"],
+    &[aria-current="true"] {
         --navegacion-fondo: var(--colores-primary);
         --navegacion-fondo-hover: var(--colores-primary-hover);
         --navegacion-texto: var(--colores-on-primary);
