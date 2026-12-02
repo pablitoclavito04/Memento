@@ -1,0 +1,13 @@
+// Tokens de movimiento: todas las transiciones usan estas variables.
+:root {
+    --duracion-corta: 0.2s;
+    --curva-suave: ease;
+}
+
+// Si la persona pide menos movimiento en su sistema, la duración pasa a 0
+// y los cambios de estado son instantáneos (sin !important).
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --duracion-corta: 0s;
+    }
+}

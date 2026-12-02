@@ -15,7 +15,7 @@
     color: var(--cerrar-sesion-texto);
     border-radius: var(--radio-md);
     text-decoration: none;
-    transition: background-color 0.2s ease;
+    transition: background-color var(--duracion-corta) var(--curva-suave);
 
     &:hover {
         color: var(--cerrar-sesion-texto);

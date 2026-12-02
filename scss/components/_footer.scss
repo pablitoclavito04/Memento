@@ -50,7 +50,7 @@
     &__link {
         font-size: var(--tamano-de-fuente-14);
         color: var(--colores-text-secondary);
-        transition: color 0.2s ease;
+        transition: color var(--duracion-corta) var(--curva-suave);
 
         &:hover {
             color: var(--colores-primary);
@@ -71,6 +71,9 @@
 
         @include from($bp-md) {
             grid-row: 2;
+            // Texto centrado en vertical con los botones de las redes.
+            display: flex;
+            align-items: center;
         }
     }
 

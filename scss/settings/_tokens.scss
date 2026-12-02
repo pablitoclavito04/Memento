@@ -184,7 +184,7 @@
     --colores-on-primary: light-dark(var(--coral-0), var(--cerulean-900));             // Texto e iconos sobre el color principal.
     --colores-accent: light-dark(var(--coral-400), var(--coral-400));                  // Color de acento para destacar elementos.
     --colores-accent-subtle: light-dark(var(--coral-50), var(--coral-900));            // Fondo suave del color de acento.
-    --colores-on-accent: light-dark(var(--coral-900), var(--coral-100));               // Texto e iconos sobre el color de acento.
+    --colores-on-accent: light-dark(var(--coral-900), var(--coral-900));               // Texto e iconos sobre el color de acento. En oscuro era coral-100 (2,01:1); con coral-900 sube a 6,7:1.
     --colores-background: light-dark(var(--cerulean-50), var(--cerulean-800));         // Fondo general de la aplicación.
     --colores-surface: light-dark(var(--coral-0), var(--frosted-blue-800));            // Fondo de tarjetas, paneles y contenedores.
     --colores-surface-subtle: light-dark(var(--frosted-blue-50), var(--cerulean-750)); // Fondo secundario de superficies.

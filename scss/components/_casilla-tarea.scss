@@ -11,7 +11,7 @@
 .casilla-tarea {
     // Tokens de componente.
     --casilla-fondo: var(--colores-surface);
-    --casilla-borde: var(--colores-border);
+    --casilla-borde: var(--colores-text-secondary); // border no llega a 3:1
     --casilla-marca: var(--colores-surface);
 
     appearance: none;

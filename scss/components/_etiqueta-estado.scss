@@ -31,6 +31,8 @@
 
     &--pendiente {
         --etiqueta-fondo: var(--colores-accent-subtle);
-        --etiqueta-texto: var(--colores-on-accent);
+        // Va sobre el fondo suave, no sobre el acento: on-accent no vale aquí
+        // (en oscuro serían coral-900 sobre coral-900).
+        --etiqueta-texto: var(--colores-text);
     }
 }

@@ -24,7 +24,7 @@
     border: 1px solid var(--boton-borde);
     border-radius: var(--radio-md);
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition: background-color var(--duracion-corta) var(--curva-suave);
 
     // Hover y Pulsado (en Figma, los dos usan el color de hover).
     &:hover,
