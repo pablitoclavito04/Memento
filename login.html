@@ -1,40 +1,41 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="u-solo-claro">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pantalla de inicio de sesión</title>
+    <link rel="stylesheet" href="https://unpkg.com/lucide-static@0.460.0/font/lucide.css">
+    <link rel="stylesheet" href="css/main.css">
+    <title>Inicia sesión · Memento</title>
 </head>
 <body>
-    <main>
-        <section class="bloque-login">
-            
-            <header>
+    <main class="center container container--narrow">
+        <section class="tarjeta">
+            <header class="tarjeta__cabecera">
                 <h1>MEMENTO</h1>
-                <button type="button" aria-label="Cerrar ventana">X</button>
+                <a class="boton-utilidad" href="index.html" aria-label="Cerrar y volver a la página de bienvenida"><i class="icon-x" aria-hidden="true"></i></a>
             </header>
 
-            <h2>Inicia sesión en tu cuenta</h2>
+            <h2 class="tarjeta__titulo">Inicia sesión en tu cuenta</h2>
 
-            <form action="" method="post">
-                <fieldset>
-                    <legend>Datos de acceso</legend>
+            <form class="stack stack--lg" action="" method="post">
+                <fieldset class="stack">
+                    <legend class="u-visualmente-oculto">Datos de acceso</legend>
 
-                    <p class="campo-nombre">
+                    <p class="stack stack--sm">
                         <label for="usuario">Nombre de usuario</label>
-                        <input type="text" id="usuario" name="usuario" placeholder="Nombre de usuario" required>
+                        <input type="text" id="usuario" name="usuario" placeholder="Nombre de usuario" autocomplete="username" required>
                     </p>
 
-                    <p class="campo-contrasena">
+                    <p class="stack stack--sm">
                         <label for="contrasena">Contraseña</label>
-                        <input type="password" id="contrasena" name="contrasena" placeholder="Contraseña" required>
-                    </p>
-
-                     <p>
-                        <button type="submit">Iniciar sesión</button>
+                        <input type="password" id="contrasena" name="contrasena" placeholder="Contraseña" autocomplete="current-password" required>
                     </p>
                 </fieldset>
+
+                <button class="boton boton--ancho" type="submit">Iniciar sesión</button>
             </form>
+
+            <p class="u-texto-secundario u-texto-centrado">¿No tienes cuenta? <a href="registro.html">Crear cuenta</a></p>
         </section>
     </main>
 </body>

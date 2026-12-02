@@ -18,6 +18,9 @@
     --tarjeta-fondo: var(--colores-surface);
     --tarjeta-borde: var(--colores-border);
     --tarjeta-relleno: var(--espaciado-numero-9); // 24px
+    --tarjeta-icono-tamano: 3.5rem; // 56px
+    --tarjeta-icono-fondo: var(--colores-background);
+    --tarjeta-icono-color: var(--colores-primary);
 
     container: tarjeta / inline-size;
     display: flex;
@@ -78,12 +81,35 @@
         grid-row: span 2;
         display: inline-grid;
         place-content: center;
-        width: 3.5rem; // 56px
-        height: 3.5rem;
+        width: var(--tarjeta-icono-tamano);
+        height: var(--tarjeta-icono-tamano);
         font-size: var(--tamano-de-fuente-24);
-        color: var(--colores-primary);
-        background-color: var(--colores-background);
+        color: var(--tarjeta-icono-color);
+        background-color: var(--tarjeta-icono-fondo);
         border-radius: var(--radio-lg);
+    }
+
+    // --- Tarjeta de función (página de bienvenida) ----------------------
+
+    &--funcion {
+        --tarjeta-fondo: var(--colores-surface-subtle);
+        --tarjeta-icono-tamano: 3rem; // 48px
+        --tarjeta-icono-fondo: var(--colores-primary);
+        --tarjeta-icono-color: var(--colores-on-primary);
+
+        // Icono y título en la misma fila; el texto ocupa todo el ancho debajo.
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        gap: var(--espaciado-numero-7) var(--espaciado-numero-7); // 16px
+
+        > :not(.tarjeta__icono, h3) {
+            grid-column: 1 / -1;
+        }
+
+        .tarjeta__icono {
+            grid-row: auto;
+        }
     }
 
     &__nombre {

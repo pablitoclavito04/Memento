@@ -1,0 +1,52 @@
+@use "../tools/mixins" as *;
+
+// Figma: "Hero de bienvenida", "Cómo funciona", "Vista previa de tareas"
+// y "Llamada a la acción". Cada una es una banda que ocupa todo el ancho.
+.seccion {
+    // Tokens de componente.
+    --seccion-fondo: var(--colores-surface);
+    --seccion-margen: var(--espaciado-numero-7); // 16px
+
+    padding-block: var(--espaciado-numero-15); // 48px
+    // El contenido nunca pasa de 100rem, sin necesitar un div contenedor.
+    padding-inline: max(var(--seccion-margen), (100% - 100rem) / 2);
+    background-color: var(--seccion-fondo);
+
+    @include from($bp-md) {
+        --seccion-margen: var(--espaciado-numero-11); // 32px
+
+        padding-block: var(--espaciado-numero-19); // 64px
+    }
+
+    // Variante: fondo de color (Hero y Llamada a la acción).
+    &--destacada {
+        --seccion-fondo: var(--colores-background);
+    }
+
+    // Variante: Hero de bienvenida (texto e imagen centrados en vertical).
+    &--hero {
+        align-items: center;
+    }
+
+    // Título y subtítulo centrados.
+    &__encabezado {
+        text-align: center;
+    }
+
+    &__titulo {
+        font-family: var(--tipos-de-fuente-fuente-2);
+        font-size: clamp(var(--tamano-de-fuente-28), 1.25rem + 2vw, var(--tamano-de-fuente-40));
+        line-height: 1.2;
+
+        // Título del hero, más grande.
+        &--grande {
+            font-size: clamp(var(--tamano-de-fuente-32), 1.5rem + 3.5vw, var(--tamano-de-fuente-56));
+        }
+    }
+
+    &__imagen {
+        width: 100%;
+        height: auto;
+        border-radius: var(--radio-xl);
+    }
+}

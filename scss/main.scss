@@ -17,6 +17,7 @@
 @use 'objects/grid';
 @use 'objects/cluster';
 @use 'objects/with-sidebar';
+@use 'objects/center';
 
 // 6. Components: piezas de la interfaz (mismos nombres que en Figma)
 @use 'components/boton';
@@ -32,6 +33,7 @@
 @use 'components/cabecera';
 @use 'components/navegacion-lateral';
 @use 'components/footer';
+@use 'components/seccion';
 
 // 7. Utilities: clases de ayuda
 @use 'utilities/utilities';

@@ -13,6 +13,27 @@
     font-size: var(--tamano-de-fuente-14);
 }
 
+// Texto centrado.
+.u-texto-centrado {
+    text-align: center;
+}
+
+// Oculta un texto a la vista, pero los lectores de pantalla lo siguen leyendo.
+.u-visualmente-oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+// La página entera siempre en modo claro, aunque el sistema esté en oscuro.
+// Se pone en <html> (la usa la página de bienvenida).
+.u-solo-claro {
+    color-scheme: light;
+}
+
 // Fuerzan un modo de color en un trozo de página, sin depender de la
 // configuración del sistema. Se usan en componentes.html para ver los dos
 // modos a la vez.

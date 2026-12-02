@@ -69,6 +69,14 @@ a {
     }
 }
 
+// Enlaces dentro de un texto: subrayados para que se distingan sin depender del color.
+p a:not([class]) {
+    font-weight: var(--peso-de-la-fuente-600);
+    color: var(--colores-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
 // Foco visible al navegar con el teclado
 :focus-visible {
     outline: 2px solid var(--colores-primary);

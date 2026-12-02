@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="u-solo-claro">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,69 +12,73 @@
         <h1 class="cabecera__logo">MEMENTO</h1>
         <nav aria-label="Acceso">
             <ul class="cabecera__acciones">
-                <li><a class="boton boton--secundario" href="pages/login.html">Iniciar sesión</a></li>
-                <li><a class="boton" href="pages/register.html">Crear cuenta</a></li>
+                <li><a class="boton boton--secundario" href="registro.html">Crear cuenta</a></li>
+                <li><a class="boton" href="login.html">Iniciar sesión</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
-        <section class="hero">
-            <h2>Organiza tus tareas. No vuelvas a olvidarlas.</h2>
-            <p>Gestiona tus tareas, recibe recordatorios y lleva un seguimiento de lo que tienes que hacer. Memento te ayuda a recordar lo importante.</p>
-
-            <p class="hero_buttons">
-                <a class="login" href="pages/login.html">Iniciar sesión</a>
-                <a class="register" href="pages/register.html">Crear cuenta</a>
-            </p>
+        <section class="seccion seccion--destacada seccion--hero grid grid--2">
+            <header class="stack stack--lg">
+                <h2 class="seccion__titulo seccion__titulo--grande">Organiza tus tareas. No vuelvas a olvidarlas.</h2>
+                <p class="u-texto-secundario">Gestiona tus tareas, recibe recordatorios y lleva un seguimiento de lo que tienes que hacer. Memento te ayuda a recordar lo importante.</p>
+                <p class="cluster">
+                    <a class="boton" href="login.html">Iniciar sesión</a>
+                    <a class="boton boton--secundario" href="registro.html">Crear cuenta</a>
+                </p>
+            </header>
 
             <figure>
-                <img class="hero_image" src="img/hero-tareas.png" alt="Ejemplo de la lista de tareas de hoy en Memento: dos tareas realizadas y una pendiente">
+                <img class="seccion__imagen" src="img/hero-tareas.png" width="958" height="502" alt="Ejemplo de la lista de tareas de hoy en Memento: dos tareas realizadas y una pendiente">
             </figure>
         </section>
 
-        
-        <section class="pasos">
-            <h2>¿Cómo funciona?</h2>
-            <p>Tres pasos para no olvidar nada importante.</p>
+        <section class="seccion stack stack--xl">
+            <header class="seccion__encabezado stack stack--sm">
+                <h2 class="seccion__titulo">¿Cómo funciona?</h2>
+                <p class="u-texto-secundario">Tres pasos para no olvidar nada importante.</p>
+            </header>
 
-            <ol>
-                <li>
-                    <img src="img/icono-crear.svg" alt="">
+            <ol class="grid grid--3">
+                <li class="tarjeta tarjeta--funcion">
+                    <span class="tarjeta__icono"><i class="icon-plus" aria-hidden="true"></i></span>
                     <h3>Crea tus tareas</h3>
-                    <p>Indica qué tienes que hacer y cuándo. Añade la tarea y Memento la guarda.</p>
+                    <p class="u-texto-secundario">Indica qué tienes que hacer y cuándo. Añade la tarea y Memento la guarda.</p>
                 </li>
-                <li>
-                    <img src="img/icono-recordatorio.svg" alt="">
+                <li class="tarjeta tarjeta--funcion">
+                    <span class="tarjeta__icono"><i class="icon-bell" aria-hidden="true"></i></span>
                     <h3>Recibe recordatorios</h3>
-                    <p>Memento te avisa cuando se acerca el momento de realizar cada tarea.</p>
+                    <p class="u-texto-secundario">Memento te avisa cuando se acerca el momento de realizar cada tarea.</p>
                 </li>
-                <li>
-                    <img src="img/icono-seguimiento.svg" alt="">
+                <li class="tarjeta tarjeta--funcion">
+                    <span class="tarjeta__icono"><i class="icon-check" aria-hidden="true"></i></span>
                     <h3>Haz seguimiento</h3>
-                    <p>Marca las tareas como realizadas y consulta su estado en cualquier momento.</p>
+                    <p class="u-texto-secundario">Marca las tareas como realizadas y consulta su estado en cualquier momento.</p>
                 </li>
             </ol>
         </section>
 
-        
-        <section class="vista-previa">
-            <h2>Así se ven tus tareas en Memento</h2>
-            <p>Una vista clara de lo que tienes que hacer y de lo que ya has hecho.</p>
+        <section class="seccion stack stack--xl">
+            <header class="seccion__encabezado stack stack--sm">
+                <h2 class="seccion__titulo">Así se ven tus tareas en Memento</h2>
+                <p class="u-texto-secundario">Una vista clara de lo que tienes que hacer y de lo que ya has hecho.</p>
+            </header>
 
             <figure>
-                <img src="img/vista-tareas.png" alt="Tabla de tareas de hoy con estado, hora, nombre de la tarea y acción">
+                <img class="seccion__imagen" src="img/vista-tareas.png" width="1246" height="286" alt="Tabla de tareas de hoy con estado, hora, nombre de la tarea y acción" loading="lazy">
             </figure>
         </section>
 
-        
-        <section class="cta">
-            <h2>Empieza a organizar tus tareas</h2>
-            <p>Crea tu cuenta y deja de depender de la memoria. Memento se encarga de recordarte lo importante.</p>
+        <section class="seccion seccion--destacada stack stack--lg">
+            <header class="seccion__encabezado stack stack--sm">
+                <h2 class="seccion__titulo">Empieza a organizar tus tareas</h2>
+                <p class="u-texto-secundario">Crea tu cuenta y deja de depender de la memoria. Memento se encarga de recordarte lo importante.</p>
+            </header>
 
-            <p class="cta_buttons">
-                <a class="login" href="pages/login.html">Iniciar sesión</a>
-                <a class="register" href="pages/register.html">Crear cuenta</a>
+            <p class="cluster cluster--center">
+                <a class="boton" href="login.html">Iniciar sesión</a>
+                <a class="boton boton--secundario" href="registro.html">Crear cuenta</a>
             </p>
         </section>
     </main>

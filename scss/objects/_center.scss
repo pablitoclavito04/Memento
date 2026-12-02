@@ -1,0 +1,8 @@
+// Centra su contenido en vertical y ocupa todo el alto libre de la página.
+// Sin color, bordes ni tipografía.
+.center {
+    flex: 1;
+    display: grid;
+    align-content: center;
+    padding-block: var(--espaciado-numero-13); // 40px
+}
