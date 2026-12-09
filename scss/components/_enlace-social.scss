@@ -2,18 +2,17 @@
 
 .enlace-social {
     // Tokens de componente.
-    --enlace-social-borde: var(--colores-border);
-    --enlace-social-fondo-hover: var(--colores-surface-subtle);
+    --enlace-social-fondo-hover: var(--colores-surface-hover);
     --enlace-social-icono: var(--colores-primary);
 
+    // Solo el icono, sin borde: el fondo aparece al pasar el cursor.
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 2.75rem; // 44px, objetivo táctil (en Figma 36px)
     height: 2.75rem;
-    font-size: var(--tamano-de-fuente-18);
+    font-size: var(--tamano-de-fuente-24);
     color: var(--enlace-social-icono);
-    border: 1px solid var(--enlace-social-borde);
     border-radius: var(--radio-md);
     text-decoration: none;
     transition: background-color var(--duracion-corta) var(--curva-suave);

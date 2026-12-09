@@ -8,11 +8,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap">
     <link rel="stylesheet" href="css/main.css">
+    <script src="js/dialogos.js" defer></script>
     <script src="js/tema.js"></script>
 </head>
 <body>
     <header class="cabecera">
-        <h1 class="cabecera__logo">MEMENTO</h1>
+        <h1 class="cabecera__logo"><a class="cabecera__enlace-logo" href="index.html">MEMENTO</a></h1>
         <nav aria-label="Opciones de usuario">
             <ul class="cabecera__acciones">
                 <li>
@@ -142,9 +143,9 @@
         <nav aria-label="Información legal">
             <h3 class="footer__heading">Legal</h3>
             <ul class="footer__list">
-                <li><a class="footer__link" href="#">Política de privacidad</a></li>
-                <li><a class="footer__link" href="#">Términos de servicio</a></li>
-                <li><a class="footer__link" href="#">Configuración de cookies</a></li>
+                <li><button class="footer__link" type="button" data-dialogo="privacidad" aria-haspopup="dialog">Política de privacidad</button></li>
+                <li><button class="footer__link" type="button" data-dialogo="terminos" aria-haspopup="dialog">Términos de servicio</button></li>
+                <li><button class="footer__link" type="button" data-dialogo="cookies" aria-haspopup="dialog">Configuración de cookies</button></li>
             </ul>
         </nav>
 
@@ -152,9 +153,9 @@
 
         <nav class="footer__social" aria-label="Redes sociales">
             <ul class="footer__list footer__list--row">
-                <li><a class="enlace-social" href="#"><i class="icon-twitter" aria-hidden="true"></i><span class="u-visualmente-oculto">X (Twitter)</span></a></li>
-                <li><a class="enlace-social" href="#"><i class="icon-github" aria-hidden="true"></i><span class="u-visualmente-oculto">GitHub</span></a></li>
-                <li><a class="enlace-social" href="#"><i class="icon-linkedin" aria-hidden="true"></i><span class="u-visualmente-oculto">LinkedIn</span></a></li>
+                <li><a class="enlace-social" href="https://x.com/PabloSanzA27140" target="_blank" rel="noopener noreferrer"><i class="icon-twitter" aria-hidden="true"></i><span class="u-visualmente-oculto">X (Twitter) (se abre en una pestaña nueva)</span></a></li>
+                <li><a class="enlace-social" href="https://github.com/pablitoclavito04" target="_blank" rel="noopener noreferrer"><i class="icon-github" aria-hidden="true"></i><span class="u-visualmente-oculto">GitHub (se abre en una pestaña nueva)</span></a></li>
+                <li><a class="enlace-social" href="https://www.linkedin.com/in/pablo-sanz-aznar-56a2bb399/" target="_blank" rel="noopener noreferrer"><i class="icon-linkedin" aria-hidden="true"></i><span class="u-visualmente-oculto">LinkedIn (se abre en una pestaña nueva)</span></a></li>
             </ul>
         </nav>
     </footer>

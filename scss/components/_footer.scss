@@ -6,7 +6,7 @@
     gap: var(--espaciado-numero-11); // 32px
     padding: var(--espaciado-numero-11) var(--espaciado-numero-7); // 32px 16px
     background-color: var(--colores-surface);
-    border-top: 1px solid var(--colores-border);
+    border-top: var(--borde-ancho) solid var(--colores-separador);
 
     @include from($bp-md) {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -47,7 +47,11 @@
         }
     }
 
+    // Enlace del pie. También se usa en <button> (los que abren una ventana de
+    // información), por eso se quita el relleno y se alinea a la izquierda.
     &__link {
+        padding: 0;
+        text-align: start;
         font-size: var(--tamano-de-fuente-14);
         color: var(--colores-text-secondary);
         transition: color var(--duracion-corta) var(--curva-suave);

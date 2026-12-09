@@ -26,6 +26,14 @@
     cursor: pointer;
     transition: background-color var(--duracion-corta) var(--curva-suave);
 
+    // Icono dentro del botón: un poco más grande que el texto y con su grosor
+    // normal (si hereda el 700 del botón, el navegador lo engorda).
+    i {
+        font-size: 1.25em;
+        font-weight: normal;
+        font-synthesis: none;
+    }
+
     // Hover y Pulsado (en Figma, los dos usan el color de hover).
     &:hover,
     &:active {
@@ -52,9 +60,15 @@
     // Variante: Botón secundario.
     &--secundario {
         --boton-fondo: var(--colores-surface);
-        --boton-fondo-hover: var(--colores-surface-subtle);
+        --boton-fondo-hover: var(--colores-surface-hover);
         --boton-texto: var(--colores-text);
         --boton-borde: var(--colores-border);
+
+        // Al pasar el cursor, el borde también se marca con el color principal.
+        // (Si está deshabilitado, no cambia.)
+        &:is(:hover, :active):not(:disabled, [aria-disabled="true"]) {
+            border-color: var(--colores-primary);
+        }
     }
 
     // Variante: acción destructiva ("Eliminar tarea", "Eliminar cuenta").

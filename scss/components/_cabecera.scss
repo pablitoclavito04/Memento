@@ -8,7 +8,7 @@
     gap: var(--espaciado-numero-7);
     padding: var(--espaciado-numero-7); // 16px
     background-color: var(--colores-surface);
-    border-bottom: 1px solid var(--colores-border);
+    border-bottom: var(--borde-ancho) solid var(--colores-separador);
 
     @include from($bp-md) {
         padding: var(--espaciado-numero-8) var(--espaciado-numero-11); // 20px 32px
@@ -28,6 +28,23 @@
         @include from($bp-md) {
             font-size: var(--tamano-de-fuente-48);
             line-height: var(--interlineado-ajustado);
+        }
+    }
+
+    // El logotipo es un enlace a la página de bienvenida: se ve igual que el
+    // texto, y al pasar el cursor toma el color principal.
+    &__enlace-logo {
+        color: inherit;
+        text-decoration: none;
+        border-radius: var(--radio-sm);
+        transition: color var(--duracion-corta) var(--curva-suave);
+
+        &:hover {
+            color: var(--colores-primary);
+        }
+
+        &:focus-visible {
+            @include focus-ring;
         }
     }
 

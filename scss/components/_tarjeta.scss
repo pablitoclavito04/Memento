@@ -72,6 +72,14 @@
         background-color: var(--colores-surface-subtle);
         border: 1px solid var(--colores-border);
         border-radius: var(--radio-lg);
+        overflow: hidden; // Recorta la foto elegida a las esquinas redondeadas.
+
+        // Foto elegida con "Cambiar foto" (la pone js/perfil.js).
+        img {
+            width: 7.5rem;
+            height: 7.5rem;
+            object-fit: cover;
+        }
     }
 
     // --- Tarjeta de función (página de bienvenida) ----------------------

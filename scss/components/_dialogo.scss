@@ -1,0 +1,83 @@
+@use "../tools/mixins" as *;
+
+// Ventana modal con información ("Sobre nosotros", "Política de privacidad"...).
+// La crea js/dialogos.js con un <dialog> que se abre con showModal().
+.dialogo {
+    width: min(100% - 2 * var(--espaciado-numero-7), 36rem); // 16px de margen en móvil
+    max-height: min(100dvh - 2 * var(--espaciado-numero-7), 48rem);
+    margin: auto;
+    padding: 0; // Sin relleno: así un clic en el propio <dialog> es un clic en el fondo.
+    color: var(--colores-text);
+    background-color: var(--colores-surface);
+    border: none;
+    border-radius: var(--radio-xl);
+    box-shadow: var(--elevacion-3);
+
+    // Fondo oscuro detrás de la ventana: más opaco que el del menú móvil, para
+    // que la página no distraiga mientras lees.
+    &::backdrop {
+        background-color: var(--velo-fuerte);
+    }
+
+    // Entrada suave (sin movimiento si el sistema pide reducirlo: la duración
+    // pasa a 0 en settings/_movimiento.scss).
+    &[open] {
+        display: flex;
+        flex-direction: column;
+        animation: dialogo-entrada var(--duracion-corta) var(--curva-suave);
+    }
+
+    // Cabecera y pie fijos; solo el cuerpo se desliza si el texto no cabe.
+    &__contenido {
+        display: flex;
+        flex-direction: column;
+        min-height: 0; // Deja que el cuerpo se encoja y se deslice por dentro.
+    }
+
+    &__cabecera {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--espaciado-numero-7);
+        padding: var(--espaciado-numero-8) var(--espaciado-numero-9);
+        border-bottom: 1px solid var(--colores-border);
+    }
+
+    // La X sin fondo hasta pasar el cursor, como en el resto de la ventana.
+    &__cerrar {
+        --boton-utilidad-fondo: transparent;
+        --boton-utilidad-icono: var(--colores-text-secondary);
+        flex-shrink: 0;
+    }
+
+    &__cuerpo {
+        overflow-y: auto;
+        overscroll-behavior: contain; // Al llegar al final no se desliza la página.
+        padding: var(--espaciado-numero-8) var(--espaciado-numero-9);
+    }
+
+    // Cada apartado separado del siguiente por una línea.
+    &__apartado + &__apartado {
+        margin-top: var(--espaciado-numero-8);
+        padding-top: var(--espaciado-numero-8);
+        border-top: 1px solid var(--colores-border);
+    }
+
+    &__pie {
+        display: flex;
+        justify-content: center;
+        padding: 0 var(--espaciado-numero-9) var(--espaciado-numero-8);
+    }
+}
+
+// Con una ventana abierta, la página de detrás no se desliza.
+html:has(.dialogo[open]) {
+    overflow: hidden;
+}
+
+@keyframes dialogo-entrada {
+    from {
+        opacity: 0;
+        transform: translateY(var(--espaciado-numero-7));
+    }
+}

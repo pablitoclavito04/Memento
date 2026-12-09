@@ -3,7 +3,7 @@
 .boton-utilidad {
     // Tokens de componente.
     --boton-utilidad-fondo: var(--colores-background);
-    --boton-utilidad-fondo-hover: var(--colores-surface-subtle);
+    --boton-utilidad-fondo-hover: var(--colores-surface-hover);
     --boton-utilidad-icono: var(--colores-primary);
 
     display: inline-flex;

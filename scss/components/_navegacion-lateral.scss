@@ -8,7 +8,7 @@
     color: var(--colores-text);
     background-color: var(--colores-surface);
     border: none;
-    border-right: 1px solid var(--colores-border);
+    border-right: var(--borde-ancho) solid var(--colores-separador);
 
     // En móvil (menú abierto): panel a la izquierda que ocupa todo el alto.
     &:popover-open {

@@ -58,6 +58,7 @@
     @include meta.load-css('components/navegacion-lateral');
     @include meta.load-css('components/footer');
     @include meta.load-css('components/seccion');
+    @include meta.load-css('components/dialogo');
 }
 
 // 7. Utilities: clases de ayuda

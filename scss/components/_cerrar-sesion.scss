@@ -3,7 +3,7 @@
 .cerrar-sesion {
     // Tokens de componente.
     --cerrar-sesion-texto: var(--colores-text-secondary);
-    --cerrar-sesion-fondo-hover: var(--colores-surface-subtle);
+    --cerrar-sesion-fondo-hover: var(--colores-surface-hover);
 
     display: flex;
     align-items: center;
