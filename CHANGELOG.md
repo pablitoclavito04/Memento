@@ -56,3 +56,39 @@ Registro del uso de herramientas de inteligencia artificial durante el desarroll
 - **Qué conservé:** la identidad visual de Memento, los componentes existentes y el contenido de las tareas.
 
 - **Qué cambié y por qué:** pedí mantener intactos los diseños de escritorio. También solicité distinguir los datos comprobados de los aspectos para no presentar propuestas como resultados ya validados.
+
+
+### 6. Ayuda en la maquetación en HTML de las pantallas de la aplicación:
+
+- **Qué pedí:** ayuda para escribir el HTML de las pantallas a partir de los mockups de Figma, sin usar `div` en el contenido principal, y explicaciones sobre las etiquetas y los atributos de ARIA que se usaban.
+
+- **Qué devolvió la IA:** el HTML semántico de cada pantalla, con `section`, `article`, `table`, `dl`, `fieldset`, `time` y `progress`, y la explicación de cada etiqueta y atributo.
+
+- **Qué conservé:** la estructura semántica, la cabecera y el pie comunes a todas las pantallas, y los enlaces entre páginas.
+
+- **Qué cambié y por qué:** pedí quitar los iconos SVG dibujados con coordenadas por una fuente de iconos (Lucide), que quedaba más limpia.
+
+
+### 7. Paso de los tokens de Figma a SCSS y organización de los estilos:
+
+- **Qué pedí:** ayuda para pasar las variables de Figma a propiedades personalizadas y organizar los estilos en capas de ITCSS, con componentes en BEM, breakpoints en rem y una container query.
+
+- **Qué devolvió la IA:** los tokens primitivos y semánticos con `light-dark()`, el reset, los estilos de las etiquetas, los objetos y un parcial por cada componente con sus estados.
+
+- **Qué conservé:** los mismos nombres que en Figma para los tokens y los componentes, la estructura de capas y los tokens de componente para las variantes.
+
+- **Qué cambié y por qué:** rellené la sintaxis de código de las variables en Figma para que coincidieran con el código.
+
+
+
+### 8. Modo oscuro, contraste y movimiento:
+
+- **Qué pedí:** ayuda para corregir el contraste del color de acento en modo oscuro (2,01:1), que revisé, revisar el contraste del resto de pantallas y hacer las transiciones respetando `prefers-reduced-motion`.
+
+- **Qué devolvió la IA:** el cálculo del contraste de todas las parejas de colores en los dos modos, el cambio de `on-accent` a `coral-900`, el borde de los campos con más contraste y unos tokens de duración que pasan a 0 cuando se pide menos movimiento.
+
+- **Qué conservé:** los cambios de color y la regla de movimiento sin `!important`.
+
+- **Qué cambié y por qué:** pedí que me explicara la parte del movimiento antes de darla por buena, porque no la había entendido.
+
+
