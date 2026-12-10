@@ -11,6 +11,8 @@
     const IDIOMAS = { es: 'Español', en: 'English' };
 
     const P = window.MementoPreferencias;
+    // Traducción (js/idioma.js): si no está cargado, el texto se queda en español.
+    const I = window.MementoIdioma || { idioma: 'es', locale: 'es-ES', t: function (texto) { return texto; }, formato: function (p, v) { return p.replace(/\{(\d)\}/g, function (h, i) { return v[Number(i)]; }); } };
     const campo = document.getElementById('foto');
     const avatar = document.querySelector('.tarjeta__avatar');
     const quitar = document.querySelector('[data-quitar-foto]');
@@ -134,7 +136,7 @@
         const tiempo = document.createElement('time');
         tiempo.dateTime = fecha;
         tiempo.textContent = new Date(partes[0], partes[1] - 1, partes[2])
-            .toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+            .toLocaleDateString(I.locale, { day: 'numeric', month: 'long', year: 'numeric' });
         elemento.replaceChildren(tiempo);
     }
 
@@ -165,7 +167,7 @@
         pintarFecha('nacimiento', usuario.nacimiento);
         // País guardado como código (ES) → nombre en español (España).
         if (usuario.pais && window.Intl && Intl.DisplayNames) {
-            escribir('[data-dato-cuenta="pais"]', new Intl.DisplayNames(['es'], { type: 'region' }).of(usuario.pais), 'Sin datos');
+            escribir('[data-dato-cuenta="pais"]', new Intl.DisplayNames([I.locale], { type: 'region' }).of(usuario.pais), 'Sin datos');
         }
         escribir('[data-dato-cuenta="idioma"]', IDIOMAS[P.leerAjustes().idioma], 'Español');
         escribir('[data-dato-cuenta="zona"]', zonaHoraria(), 'Sin datos');

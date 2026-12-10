@@ -10,6 +10,8 @@
 // tareas completadas", y programa los recordatorios. Al iniciar sesión
 // comprueba la contraseña y lleva a la "Vista por defecto". Ajustes usa window.MementoPreferencias.
 (function () {
+    // Traducción (js/idioma.js): si no está cargado, el texto se queda en español.
+    const I = window.MementoIdioma || { idioma: 'es', locale: 'es-ES', t: function (texto) { return texto; }, formato: function (p, v) { return p.replace(/\{(\d)\}/g, function (h, i) { return v[Number(i)]; }); } };
     const CLAVE_AJUSTES = 'memento-ajustes';
     const CLAVE_USUARIO = 'memento-usuario';
     const CLAVE_CONTRASENA = 'memento-contrasena';
@@ -107,9 +109,10 @@
             if (!pendientes.length) {
                 return '';
             }
-            return 'A la contraseña le falta: ' + pendientes.map(function (requisito) {
-                return requisito.texto.charAt(0).toLowerCase() + requisito.texto.slice(1);
-            }).join(', ') + '.';
+            return I.formato('A la contraseña le falta: {0}.', [pendientes.map(function (requisito) {
+                const texto = I.t(requisito.texto);
+                return texto.charAt(0).toLowerCase() + texto.slice(1);
+            }).join(', ')]);
         },
         // Borra todo lo que Memento guarda en este navegador (ajustes, usuario,
         // foto de perfil, tema...): todas las claves que empiezan por "memento-".
@@ -183,7 +186,7 @@
             const da = datosFila(a);
             const db = datosFila(b);
             if (orden === 'nombre') {
-                return da.nombre.localeCompare(db.nombre, 'es');
+                return da.nombre.localeCompare(db.nombre, I.locale);
             }
             if (orden === 'estado' && da.realizada !== db.realizada) {
                 return da.realizada ? 1 : -1; // Pendientes primero.
@@ -236,7 +239,7 @@
                 // silent: sin el sonido del sistema. Suena el de Memento, y
                 // solo si la campana de la cabecera está activada (js/sonido.js).
                 new Notification('Memento', {
-                    body: datos.nombre + ' a las ' + datos.hora + '.',
+                    body: I.formato('{0} a las {1}.', [datos.nombre, datos.hora]),
                     tag: 'memento-' + datos.nombre + '-' + datos.hora,
                     silent: true
                 });

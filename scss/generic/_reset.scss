@@ -96,3 +96,9 @@ fieldset {
 [hidden] {
     display: none !important;
 }
+
+// 14. Mientras js/idioma.js traduce la página al inglés, no se ve, para que
+// no aparezca un momento en español (tarda menos de lo que se nota).
+[data-traduciendo] body {
+    visibility: hidden;
+}

@@ -254,6 +254,9 @@
   [hidden] {
     display: none !important;
   }
+  [data-traduciendo] body {
+    visibility: hidden;
+  }
 }
 @layer elements {
   body {

@@ -10,6 +10,8 @@
 // se entra en la vista por defecto.
 (function () {
     const P = window.MementoPreferencias;
+    // Traducción (js/idioma.js): si no está cargado, el texto se queda en español.
+    const I = window.MementoIdioma || { idioma: 'es', locale: 'es-ES', t: function (texto) { return texto; }, formato: function (p, v) { return p.replace(/\{(\d)\}/g, function (h, i) { return v[Number(i)]; }); } };
     const formulario = document.querySelector('form[data-registro]');
     if (!formulario || !P) {
         return;
@@ -93,7 +95,7 @@
     // El correo tiene que estar completo: algo antes de la @, un nombre después
     // y una terminación (nombre@gmail.com). Lo exige el pattern del HTML; aquí
     // se pone un mensaje más claro que el del navegador.
-    const CORREO_INCOMPLETO = 'Escribe un correo completo, como nombre@gmail.com.';
+    const CORREO_INCOMPLETO = I.t('Escribe un correo completo, como nombre@gmail.com.');
 
     function comprobarCorreo() {
         correo.setCustomValidity('');
@@ -103,7 +105,7 @@
         if (correoConfirmacion.validity.patternMismatch || correoConfirmacion.validity.typeMismatch) {
             mensaje = CORREO_INCOMPLETO;
         } else if (correoConfirmacion.value && correoConfirmacion.value.trim().toLowerCase() !== correo.value.trim().toLowerCase()) {
-            mensaje = 'Los correos electrónicos no coinciden.';
+            mensaje = I.t('Los correos electrónicos no coinciden.');
         }
         correoConfirmacion.setCustomValidity(mensaje);
     }
@@ -117,7 +119,7 @@
     const mes = document.getElementById('mes');
     const anio = document.getElementById('anio');
 
-    // Lista de países en español, con los nombres del propio navegador.
+    // Lista de países en el idioma de la página, con los nombres del propio navegador.
     // Se prueban todos los códigos de dos letras y se quedan los que son un
     // país o región: se quitan los grupos (como "Unión Europea") y los códigos
     // antiguos que repetirían un país (DD y DE son los dos Alemania).
@@ -125,7 +127,7 @@
         if (!window.Intl || !Intl.DisplayNames) {
             return; // Navegador antiguo: se queda la opción de España del HTML.
         }
-        const nombres = new Intl.DisplayNames(['es'], { type: 'region', fallback: 'none' });
+        const nombres = new Intl.DisplayNames([I.locale], { type: 'region', fallback: 'none' });
         const NO_PAISES = ['AC', 'CP', 'DG', 'EA', 'EU', 'EZ', 'IC', 'QO', 'TA', 'UN', 'XA', 'XB', 'ZZ'];
         const letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
         const paises = [];
@@ -140,7 +142,7 @@
             }
         }
         paises.sort(function (x, y) {
-            return x.nombre.localeCompare(y.nombre, 'es');
+            return x.nombre.localeCompare(y.nombre, I.locale);
         });
 
         // Se marca de entrada el país del navegador (es-ES → España), si lo dice.
@@ -173,9 +175,11 @@
         if (dia.value && mes.value && anio.value) {
             const fecha = new Date(Number(anio.value), Number(mes.value) - 1, Number(dia.value));
             if (fecha.getMonth() !== Number(mes.value) - 1) {
-                mensaje = 'Esa fecha no existe: ' + mes.options[mes.selectedIndex].text.toLowerCase() + ' no tiene ' + dia.value + ' días.';
+                // El nombre del mes ya está traducido en la página; en español, en minúscula.
+                const nombreMes = mes.options[mes.selectedIndex].text;
+                mensaje = I.formato('Esa fecha no existe: {0} no tiene {1} días.', [I.idioma === 'es' ? nombreMes.toLowerCase() : nombreMes, dia.value]);
             } else if (fecha > new Date()) {
-                mensaje = 'La fecha de nacimiento no puede ser futura.';
+                mensaje = I.t('La fecha de nacimiento no puede ser futura.');
             }
         }
         dia.setCustomValidity(mensaje);
@@ -194,7 +198,7 @@
     usuario.addEventListener('input', function () {
         contador.textContent = usuario.value.length + '/' + usuario.maxLength;
         usuario.setCustomValidity(
-            usuario.validity.patternMismatch ? 'Solo se pueden usar letras, números, guiones bajos (_) y puntos (.).' : ''
+            usuario.validity.patternMismatch ? I.t('Solo se pueden usar letras, números, guiones bajos (_) y puntos (.).') : ''
         );
     });
 

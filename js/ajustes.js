@@ -4,11 +4,12 @@
 // ventanas con el mismo aspecto que las del pie (components/_dialogo.scss).
 (function () {
     const P = window.MementoPreferencias;
+    // Traducción (js/idioma.js): si no está cargado, el texto se queda en español.
+    const I = window.MementoIdioma || { idioma: 'es', locale: 'es-ES', t: function (texto) { return texto; }, formato: function (p, v) { return p.replace(/\{(\d)\}/g, function (h, i) { return v[Number(i)]; }); } };
 
     // Avisos para lo que se guarda pero aún no puede tener efecto sin servidor.
     const AVISOS = {
-        email: 'Guardado. Los correos se enviarán cuando Memento tenga servidor; por ahora no se envía ninguno.',
-        idioma: 'Guardado. La traducción al inglés todavía no está disponible: Memento se sigue viendo en español.'
+        email: 'Guardado. Los correos se enviarán cuando Memento tenga servidor; por ahora no se envía ninguno.'
     };
 
     let estado;
@@ -55,7 +56,12 @@
             desplegable.value = ajustes[nombre];
             desplegable.addEventListener('change', function () {
                 P.guardarAjuste(nombre, desplegable.value);
-                avisar(nombre === 'idioma' && desplegable.value !== 'es' ? AVISOS.idioma : 'Guardado.');
+                // El idioma cambia toda la página: se recarga ya traducida (js/idioma.js).
+                if (nombre === 'idioma') {
+                    window.location.reload();
+                    return;
+                }
+                avisar('Guardado.');
             });
         });
     }
@@ -268,7 +274,7 @@
             const comprobar = function () {
                 nueva.setCustomValidity(P.errorContrasena(nueva.value)); // Mismos requisitos que en el registro.
                 repetida.setCustomValidity(
-                    repetida.value && repetida.value !== nueva.value ? 'Las contraseñas no coinciden.' : ''
+                    repetida.value && repetida.value !== nueva.value ? I.t('Las contraseñas no coinciden.') : ''
                 );
             };
             nueva.addEventListener('input', comprobar);
