@@ -59,6 +59,7 @@
     @include meta.load-css('components/footer');
     @include meta.load-css('components/seccion');
     @include meta.load-css('components/dialogo');
+    @include meta.load-css('components/pagina-acceso');
 }
 
 // 7. Utilities: clases de ayuda

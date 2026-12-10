@@ -1,0 +1,19 @@
+// Fondo de las pantallas de inicio de sesión y registro: un degradado suave
+// en imagen, distinto en cada una. Va en el <body> para que cubra toda la
+// pantalla, no solo la tarjeta. Es claro, así que la tarjeta blanca y su
+// texto se leen sin necesidad de velo.
+.pagina-acceso {
+    // Tokens de componente.
+    --pagina-acceso-fondo: url("../img/login-fondo.webp");
+
+    min-height: 100dvh;
+    background-image: var(--pagina-acceso-fondo);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; // El fondo no se mueve si la página se desliza.
+
+    // Variante: pantalla de registro.
+    &--registro {
+        --pagina-acceso-fondo: url("../img/registro-fondo.webp");
+    }
+}

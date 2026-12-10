@@ -25,7 +25,50 @@
 
     // Variante: Hero de bienvenida (texto e imagen centrados en vertical).
     &--hero {
+        --seccion-ilustracion: url("../img/hero-fondo.webp");
+
         align-items: center;
+    }
+
+    // Variante: Llamada a la acción ("Empieza a organizar tus tareas").
+    &--llamada {
+        --seccion-ilustracion: url("../img/llamada-fondo.webp");
+    }
+
+    // Variante: con una ilustración de fondo (la pone --seccion-ilustracion,
+    // que da cada sección: Hero y Llamada a la acción). Se oscurece con un
+    // velo y encima va el texto en claro. Para eso la franja usa los colores
+    // del modo oscuro (color-scheme: dark): como todos los colores usan
+    // light-dark(), el texto y el velo cambian solos, también si la página
+    // está en claro.
+    // Sube o baja el % de --seccion-velo para oscurecer más o menos la ilustración.
+    &--ilustrada {
+        --seccion-velo: color-mix(in oklch, var(--colores-background) 65%, transparent);
+
+        color-scheme: dark;
+        color: var(--colores-text); // El color heredado del <body> es el del modo claro.
+        background-image:
+            linear-gradient(var(--seccion-velo), var(--seccion-velo)),
+            var(--seccion-ilustracion);
+        background-size: cover;
+        background-position: center;
+
+        // Los botones mantienen sus colores de siempre (los del modo claro,
+        // como el resto de la página de bienvenida): solo el texto pasa a claro.
+        .boton {
+            color-scheme: light;
+        }
+
+        // El azul del botón principal es casi el mismo que el del velo: un
+        // borde claro y una sombra lo separan del fondo sin cambiarle el color.
+        // Trazo de 2px: el borde de 1px más una sombra interior de 1px, para
+        // que el botón no cambie de tamaño (igual que el secundario al pasar el cursor).
+        .boton:not(.boton--secundario) {
+            --boton-borde: color-mix(in oklch, var(--colores-on-primary) 70%, transparent);
+            box-shadow:
+                inset 0 0 0 1px var(--boton-borde),
+                var(--elevacion-3);
+        }
     }
 
     // Título y subtítulo centrados.

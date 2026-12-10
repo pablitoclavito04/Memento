@@ -22,6 +22,14 @@
         background-color: var(--enlace-social-fondo-hover);
     }
 
+    // Logos de marca (X, GitHub y LinkedIn) en SVG, porque Lucide no los
+    // tiene rellenos. Algo más pequeños que el hueco: al ir rellenos pesan más.
+    &__logo {
+        width: 0.85em;
+        height: 0.85em;
+        fill: currentColor;
+    }
+
     &:focus-visible {
         @include focus-ring;
     }

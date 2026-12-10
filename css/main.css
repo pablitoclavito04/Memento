@@ -540,10 +540,11 @@
     --boton-fondo: var(--colores-surface);
     --boton-fondo-hover: var(--colores-surface-hover);
     --boton-texto: var(--colores-text);
-    --boton-borde: var(--colores-border);
+    --boton-borde: transparent;
   }
   .boton--secundario:is(:hover, :active):not(:disabled, [aria-disabled=true]) {
     border-color: var(--colores-primary);
+    box-shadow: inset 0 0 0 1px var(--colores-primary);
   }
   .boton--peligro {
     --boton-fondo: var(--colores-danger-subtle);
@@ -739,6 +740,11 @@
   .enlace-social:hover {
     color: var(--enlace-social-icono);
     background-color: var(--enlace-social-fondo-hover);
+  }
+  .enlace-social__logo {
+    width: 0.85em;
+    height: 0.85em;
+    fill: currentColor;
   }
   .enlace-social:focus-visible {
     outline: 2px solid var(--colores-primary);
@@ -1121,7 +1127,26 @@
     --seccion-fondo: var(--colores-background);
   }
   .seccion--hero {
+    --seccion-ilustracion: url("../img/hero-fondo.webp");
     align-items: center;
+  }
+  .seccion--llamada {
+    --seccion-ilustracion: url("../img/llamada-fondo.webp");
+  }
+  .seccion--ilustrada {
+    --seccion-velo: color-mix(in oklch, var(--colores-background) 65%, transparent);
+    color-scheme: dark;
+    color: var(--colores-text);
+    background-image: linear-gradient(var(--seccion-velo), var(--seccion-velo)), var(--seccion-ilustracion);
+    background-size: cover;
+    background-position: center;
+  }
+  .seccion--ilustrada .boton {
+    color-scheme: light;
+  }
+  .seccion--ilustrada .boton:not(.boton--secundario) {
+    --boton-borde: color-mix(in oklch, var(--colores-on-primary) 70%, transparent);
+    box-shadow: inset 0 0 0 1px var(--boton-borde), var(--elevacion-3);
   }
   .seccion__encabezado {
     text-align: center;
@@ -1199,6 +1224,17 @@
       opacity: 0;
       transform: translateY(var(--espaciado-numero-7));
     }
+  }
+  .pagina-acceso {
+    --pagina-acceso-fondo: url("../img/login-fondo.webp");
+    min-height: 100dvh;
+    background-image: var(--pagina-acceso-fondo);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+  .pagina-acceso--registro {
+    --pagina-acceso-fondo: url("../img/registro-fondo.webp");
   }
 }
 @layer utilities {

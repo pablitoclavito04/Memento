@@ -62,12 +62,15 @@
         --boton-fondo: var(--colores-surface);
         --boton-fondo-hover: var(--colores-surface-hover);
         --boton-texto: var(--colores-text);
-        --boton-borde: var(--colores-border);
+        --boton-borde: transparent; // Sin trazo en reposo.
 
-        // Al pasar el cursor, el borde también se marca con el color principal.
+        // Al pasar el cursor aparece un trazo de 2px con el color principal:
+        // el borde de 1px más una sombra interior de 1px, para que el botón no
+        // cambie de tamaño ni mueva lo que tiene alrededor.
         // (Si está deshabilitado, no cambia.)
         &:is(:hover, :active):not(:disabled, [aria-disabled="true"]) {
             border-color: var(--colores-primary);
+            box-shadow: inset 0 0 0 1px var(--colores-primary);
         }
     }
 
