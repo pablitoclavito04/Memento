@@ -121,6 +121,16 @@ textarea {
         cursor: not-allowed;
     }
 
+    // Solo de lectura (nombre y correo en Perfil): se ve igual que un campo,
+    // pero no reacciona al cursor y el cursor es el normal, no el de escribir.
+    &[readonly] {
+        cursor: default;
+
+        &:hover {
+            border-color: var(--colores-text-secondary);
+        }
+    }
+
     // Error: solo después de que la persona haya tocado el campo.
     &:user-invalid,
     &[aria-invalid="true"] {

@@ -19,6 +19,17 @@
 }
 
 // Oculta un texto a la vista, pero los lectores de pantalla lo siguen leyendo.
+// Mensaje de error (contraseña incorrecta, por ejemplo). Vacío no ocupa sitio.
+.u-texto-error {
+    font-size: var(--tamano-de-fuente-14);
+    font-weight: var(--peso-de-la-fuente-500);
+    color: var(--colores-danger);
+
+    &:empty {
+        display: none;
+    }
+}
+
 .u-visualmente-oculto {
     position: absolute;
     width: 1px;

@@ -1,21 +1,57 @@
-// Botón "Cambiar foto": al elegir una imagen, la muestra en el cuadro de la foto
-// en lugar del icono y la guarda en el navegador (localStorage) para que siga
-// ahí al recargar. Sin servidor, la foto solo existe en este navegador.
+// Página de Perfil. Todo sale de lo guardado en este navegador:
+// - Foto: "Cambiar foto" la recorta, la reduce y la guarda (localStorage);
+//   "Quitar foto" la borra. Sin foto, el cuadro muestra la inicial del nombre
+//   (o el icono, si no hay nombre).
+// - Datos personales: nombre y correo, solo para ver (se cambian en Ajustes).
+// - Información de la cuenta: fecha de registro, idioma elegido en Ajustes y
+//   la zona horaria del equipo.
 (function () {
     const CLAVE = 'memento-foto-perfil';
     const LADO = 240; // px: el doble del cuadro (120px), para pantallas de alta densidad.
+    const IDIOMAS = { es: 'Español', en: 'English' };
 
+    const P = window.MementoPreferencias;
     const campo = document.getElementById('foto');
     const avatar = document.querySelector('.tarjeta__avatar');
-    if (!campo || !avatar) {
+    const quitar = document.querySelector('[data-quitar-foto]');
+    if (!campo || !avatar || !P) {
         return;
     }
 
-    function mostrar(url) {
-        const imagen = document.createElement('img');
-        imagen.src = url;
-        imagen.alt = 'Tu foto de perfil';
-        avatar.replaceChildren(imagen);
+    // --- Foto -------------------------------------------------------------
+
+    function leerFoto() {
+        try {
+            return localStorage.getItem(CLAVE);
+        } catch (error) {
+            return null; // Sin acceso a localStorage: no hay foto.
+        }
+    }
+
+    // Pinta el cuadro: la foto si la hay; si no, la inicial del nombre; y si
+    // tampoco hay nombre, el icono de siempre.
+    function pintarAvatar() {
+        const foto = leerFoto();
+        const nombre = P.leerUsuario().nombre;
+
+        if (foto) {
+            const imagen = document.createElement('img');
+            imagen.src = foto;
+            imagen.alt = 'Tu foto de perfil';
+            avatar.replaceChildren(imagen);
+        } else if (nombre) {
+            const inicial = document.createElement('span');
+            inicial.className = 'tarjeta__inicial';
+            inicial.setAttribute('aria-hidden', 'true');
+            inicial.textContent = nombre.charAt(0).toUpperCase();
+            avatar.replaceChildren(inicial);
+        } else {
+            avatar.innerHTML = '<i class="icon-circle-user" aria-hidden="true"></i>';
+        }
+
+        if (quitar) {
+            quitar.hidden = !foto;
+        }
     }
 
     // Recorta la imagen a un cuadrado centrado y la reduce, para que quepa de
@@ -31,16 +67,6 @@
         return lienzo.toDataURL('image/jpeg', 0.85);
     }
 
-    // Al cargar la página, si hay una foto guardada, se muestra.
-    try {
-        const guardada = localStorage.getItem(CLAVE);
-        if (guardada) {
-            mostrar(guardada);
-        }
-    } catch (error) {
-        // Sin acceso a localStorage: se queda el icono.
-    }
-
     campo.addEventListener('change', function () {
         const archivo = campo.files[0];
         if (!archivo || !archivo.type.startsWith('image/')) {
@@ -52,36 +78,91 @@
         imagen.onload = function () {
             const foto = reducir(imagen);
             URL.revokeObjectURL(urlTemporal);
-            mostrar(foto);
             try {
                 localStorage.setItem(CLAVE, foto);
+                pintarAvatar();
             } catch (error) {
                 // Si no se puede guardar, la foto se ve solo hasta recargar.
+                const vista = document.createElement('img');
+                vista.src = foto;
+                vista.alt = 'Tu foto de perfil';
+                avatar.replaceChildren(vista);
             }
+            campo.value = ''; // Para poder volver a elegir la misma imagen.
         };
         imagen.src = urlTemporal;
     });
 
-    // Nombre de usuario y correo: se rellenan con lo guardado (en Ajustes, en
-    // el registro o aquí mismo) y se guardan al escribir.
-    const P = window.MementoPreferencias;
-    if (P) {
-        document.addEventListener('DOMContentLoaded', function () {
-            const usuario = P.leerUsuario();
-            [['usuario', 'nombre'], ['correo', 'correo']].forEach(function (par) {
-                const entrada = document.getElementById(par[0]);
-                if (!entrada) {
-                    return;
-                }
-                entrada.value = usuario[par[1]];
-                entrada.addEventListener('change', function () {
-                    if (entrada.checkValidity()) {
-                        const cambio = {};
-                        cambio[par[1]] = entrada.value.trim();
-                        P.guardarUsuario(cambio);
-                    }
-                });
-            });
+    if (quitar) {
+        quitar.addEventListener('click', function () {
+            try {
+                localStorage.removeItem(CLAVE);
+            } catch (error) {
+                // Nada que borrar.
+            }
+            pintarAvatar();
+            campo.focus(); // El botón desaparece: el foco pasa a "Cambiar foto".
         });
     }
+
+    // --- Datos personales e información de la cuenta ------------------------
+
+    // Escribe un dato de la cuenta; si no lo hay, pone el texto de "vacio".
+    function escribir(selector, texto, vacio) {
+        const elemento = document.querySelector(selector);
+        if (elemento) {
+            elemento.textContent = texto || vacio;
+        }
+    }
+
+    // Nombre y correo: los campos son solo de lectura (se cambian en Ajustes)
+    // y se rellenan con lo guardado.
+    function rellenarCampos() {
+        const usuario = P.leerUsuario();
+        document.getElementById('usuario').value = usuario.nombre;
+        document.getElementById('correo').value = usuario.correo;
+    }
+
+    // Fecha guardada como 2026-12-10 → <time datetime="2026-12-10">10 de diciembre de 2026</time>.
+    function pintarRegistro(fecha) {
+        const elemento = document.querySelector('[data-dato-cuenta="registro"]');
+        if (!elemento || !fecha) {
+            return;
+        }
+        const partes = fecha.split('-').map(Number);
+        const tiempo = document.createElement('time');
+        tiempo.dateTime = fecha;
+        tiempo.textContent = new Date(partes[0], partes[1] - 1, partes[2])
+            .toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+        elemento.replaceChildren(tiempo);
+    }
+
+    // Zona horaria del equipo, con el mismo formato de antes: "(UTC+01:00) Madrid".
+    function zonaHoraria() {
+        try {
+            const zona = Intl.DateTimeFormat().resolvedOptions().timeZone; // "Europe/Madrid"
+            const parte = new Intl.DateTimeFormat('en-US', { timeZone: zona, timeZoneName: 'longOffset' })
+                .formatToParts(new Date())
+                .find(function (trozo) {
+                    return trozo.type === 'timeZoneName';
+                });
+            let desfase = parte ? parte.value.replace('GMT', 'UTC') : 'UTC';
+            if (desfase === 'UTC') {
+                desfase = 'UTC+00:00';
+            }
+            const ciudad = zona.split('/').pop().replace(/_/g, ' ');
+            return '(' + desfase + ') ' + ciudad;
+        } catch (error) {
+            return '';
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const usuario = P.leerUsuario();
+        rellenarCampos();
+        pintarRegistro(usuario.registro);
+        escribir('[data-dato-cuenta="idioma"]', IDIOMAS[P.leerAjustes().idioma], 'Español');
+        escribir('[data-dato-cuenta="zona"]', zonaHoraria(), 'Sin datos');
+        pintarAvatar();
+    });
 })();

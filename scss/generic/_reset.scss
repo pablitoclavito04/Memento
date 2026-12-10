@@ -88,3 +88,11 @@ fieldset {
     border: none;
     min-width: 0;
 }
+
+// 13. Lo que lleva el atributo hidden no se ve nunca, aunque un componente le
+// dé display (por ejemplo, un botón .boton o una fila de tabla en el móvil).
+// Es el único !important del proyecto: en la capa más baja, un !important gana
+// a todas las capas superiores, que es justo lo que hace falta aquí.
+[hidden] {
+    display: none !important;
+}

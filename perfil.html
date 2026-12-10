@@ -70,7 +70,7 @@
             <header class="cluster cluster--between">
                 <hgroup class="stack stack--sm">
                     <h2>Perfil</h2>
-                    <p class="u-texto-secundario">Aquí puedes ver y modificar tu información personal.</p>
+                    <p class="u-texto-secundario">Aquí puedes ver tu información personal y cambiar tu foto.</p>
                 </hgroup>
                 <a class="boton" href="ajustes.html">
                     <i class="icon-settings" aria-hidden="true"></i>
@@ -79,6 +79,8 @@
             </header>
 
             <form class="tarjeta" action="#" method="post" enctype="multipart/form-data">
+                <h3 class="tarjeta__titulo">Datos personales</h3>
+
                 <fieldset class="grid grid--lateral">
                     <figure class="tarjeta__foto stack stack--sm">
                         <span class="tarjeta__avatar"><i class="icon-circle-user" aria-hidden="true"></i></span>
@@ -87,17 +89,18 @@
                                 Cambiar foto
                                 <input class="u-visualmente-oculto" type="file" id="foto" name="foto" accept="image/*">
                             </label>
+                            <button class="boton boton--secundario boton--pequeno" type="button" data-quitar-foto hidden>Quitar foto</button>
                         </figcaption>
                     </figure>
 
                     <p class="stack">
                         <span class="stack stack--sm">
                             <label for="usuario">Nombre de usuario</label>
-                            <input type="text" id="usuario" name="usuario" placeholder="Nombre de usuario" autocomplete="username">
+                            <input type="text" id="usuario" name="usuario" placeholder="Sin indicar" autocomplete="off" readonly tabindex="-1">
                         </span>
                         <span class="stack stack--sm">
                             <label for="correo">Correo electrónico</label>
-                            <input type="email" id="correo" name="correo" placeholder="Correo electrónico" autocomplete="email">
+                            <input type="email" id="correo" name="correo" placeholder="Sin indicar" autocomplete="off" readonly tabindex="-1">
                         </span>
                     </p>
                 </fieldset>
@@ -111,19 +114,19 @@
                         <i class="icon-calendar" aria-hidden="true"></i>
                         Fecha de registro
                     </dt>
-                    <dd><strong><time datetime="2026-02-01">1 de febrero de 2026</time></strong></dd>
+                    <dd><strong data-dato-cuenta="registro">Sin datos</strong></dd>
 
                     <dt class="cluster cluster--sm u-texto-secundario">
                         <i class="icon-globe" aria-hidden="true"></i>
                         Idioma
                     </dt>
-                    <dd><strong>Español</strong></dd>
+                    <dd><strong data-dato-cuenta="idioma">Español</strong></dd>
 
                     <dt class="cluster cluster--sm u-texto-secundario">
                         <i class="icon-clock" aria-hidden="true"></i>
                         Zona horaria
                     </dt>
-                    <dd><strong>(UTC+01:00) Madrid</strong></dd>
+                    <dd><strong data-dato-cuenta="zona">Sin datos</strong></dd>
                 </dl>
             </section>
         </section>

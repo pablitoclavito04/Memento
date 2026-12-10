@@ -74,6 +74,14 @@
         border-radius: var(--radio-lg);
         overflow: hidden; // Recorta la foto elegida a las esquinas redondeadas.
 
+        // Sin foto pero con nombre: la inicial del nombre (la pone js/perfil.js).
+        .tarjeta__inicial {
+            font-family: var(--tipos-de-fuente-fuente-2);
+            font-weight: var(--peso-de-la-fuente-700);
+            line-height: 1;
+            color: var(--colores-primary);
+        }
+
         // Foto elegida con "Cambiar foto" (la pone js/perfil.js).
         img {
             width: 7.5rem;

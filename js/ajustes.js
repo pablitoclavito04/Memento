@@ -68,7 +68,9 @@
 
     // Crea una ventana con un formulario. "campos" es el HTML del cuerpo; al
     // pulsar el botón principal (y si el formulario es válido) se llama a
-    // alEnviar(formulario), que devuelve el mensaje que se muestra en la página.
+    // alEnviar(formulario, dialogo). Devuelve (o promete) el mensaje que se
+    // muestra en la página y la ventana se cierra; si devuelve false, la
+    // ventana se queda abierta (por ejemplo, para mostrar un error).
     function crearVentana(opciones) {
         const id = 'ventana-' + opciones.clave;
         const dialogo = document.createElement('dialog');
@@ -91,12 +93,25 @@
 
         const formulario = dialogo.querySelector('form');
         formulario.addEventListener('submit', function (evento) {
-            if (evento.submitter && evento.submitter.value === 'aceptar') {
-                const mensaje = opciones.alEnviar(formulario);
+            // "Cancelar" y la X cierran la ventana solos (method="dialog").
+            if (!evento.submitter || evento.submitter.value !== 'aceptar') {
+                return;
+            }
+            evento.preventDefault();
+            Promise.resolve(opciones.alEnviar(formulario, dialogo)).then(function (mensaje) {
+                if (mensaje === false) {
+                    return;
+                }
+                dialogo.close();
                 if (mensaje) {
                     avisar(mensaje);
                 }
-            }
+            });
+        });
+
+        // Al escribir de nuevo, desaparece el mensaje de error.
+        formulario.addEventListener('input', function () {
+            limpiarErrores(formulario);
         });
 
         // Pulsar fuera de la ventana la cierra sin guardar.
@@ -109,10 +124,38 @@
         // Al cerrarla, el formulario vuelve a empezar para la próxima vez.
         dialogo.addEventListener('close', function () {
             formulario.reset();
+            limpiarErrores(formulario);
+            formulario.querySelectorAll('input').forEach(function (entrada) {
+                entrada.setCustomValidity('');
+            });
         });
 
         document.body.append(dialogo);
         return dialogo;
+    }
+
+    // Mensaje de error en rojo debajo de un campo. Con role="alert", el lector
+    // de pantalla lo lee en cuanto aparece; aria-invalid pone el borde en rojo.
+    function error(id) {
+        return '<p class="u-texto-error" id="' + id + '-error" role="alert"></p>';
+    }
+
+    function mostrarError(formulario, id, texto) {
+        const entrada = formulario.elements[id];
+        entrada.setAttribute('aria-invalid', 'true');
+        entrada.setAttribute('aria-describedby', id + '-error');
+        formulario.querySelector('#' + id + '-error').textContent = texto;
+        entrada.value = '';
+        entrada.focus();
+    }
+
+    function limpiarErrores(formulario) {
+        formulario.querySelectorAll('.u-texto-error').forEach(function (mensaje) {
+            mensaje.textContent = '';
+        });
+        formulario.querySelectorAll('[aria-invalid]').forEach(function (entrada) {
+            entrada.removeAttribute('aria-invalid');
+        });
     }
 
     function campo(id, etiqueta, atributos) {
@@ -147,20 +190,47 @@
                 }
             });
         },
+        // Cambiar contraseña, en dos pasos: primero se pide la contraseña
+        // actual y, solo si es correcta, se abre la ventana para la nueva.
         contrasena: function () {
-            const dialogo = crearVentana({
+            return crearVentana({
                 clave: 'contrasena',
                 titulo: 'Cambiar contraseña',
-                boton: 'Cambiar contraseña',
+                boton: 'Continuar',
                 campos:
+                    '<p class="u-texto-secundario">Para continuar, introduce tu contraseña actual.</p>' +
                     campo('contrasena-actual', 'Contraseña actual', 'type="password" autocomplete="current-password"') +
-                    campo('contrasena-nueva', 'Nueva contraseña', 'type="password" autocomplete="new-password" minlength="8"') +
-                    campo('contrasena-repetida', 'Repite la nueva contraseña', 'type="password" autocomplete="new-password" minlength="8"') +
-                    '<p class="u-texto-secundario u-texto-pequeno">Mínimo 8 caracteres.</p>',
-                alEnviar: function () {
-                    // Una contraseña no se debe guardar en el navegador: sin
-                    // servidor, el cambio solo se comprueba y no se guarda.
-                    return 'La contraseña es válida, pero no se ha guardado: Memento todavía no tiene servidor donde guardarla de forma segura.';
+                    error('contrasena-actual'),
+                alEnviar: function (formulario, dialogo) {
+                    return P.comprobarContrasena(formulario.elements['contrasena-actual'].value).then(function (correcta) {
+                        if (correcta === null) {
+                            mostrarError(formulario, 'contrasena-actual', 'No hay ninguna contraseña guardada en este navegador. Crea una cuenta para poder cambiarla.');
+                            return false;
+                        }
+                        if (!correcta) {
+                            mostrarError(formulario, 'contrasena-actual', 'La contraseña es incorrecta.');
+                            return false;
+                        }
+                        dialogo.close();
+                        abrirVentana('contrasena-nueva');
+                        return false;
+                    });
+                }
+            });
+        },
+        'contrasena-nueva': function () {
+            const dialogo = crearVentana({
+                clave: 'contrasena-nueva',
+                titulo: 'Nueva contraseña',
+                boton: 'Guardar contraseña',
+                campos:
+                    campo('contrasena-nueva', 'Nueva contraseña', 'type="password" autocomplete="new-password" minlength="8" aria-describedby="contrasena-nueva-ayuda"') +
+                    '<p class="u-texto-secundario u-texto-pequeno" id="contrasena-nueva-ayuda">Mínimo 8 caracteres.</p>' +
+                    campo('contrasena-repetida', 'Confirma la nueva contraseña', 'type="password" autocomplete="new-password" minlength="8"'),
+                alEnviar: function (formulario) {
+                    return P.guardarContrasena(formulario.elements['contrasena-nueva'].value).then(function () {
+                        return 'Contraseña actualizada.';
+                    });
                 }
             });
             const nueva = dialogo.querySelector('#contrasena-nueva');
@@ -181,7 +251,7 @@
                 boton: 'Eliminar cuenta',
                 peligro: true,
                 campos:
-                    '<p>Se borrarán tus datos guardados en este navegador: nombre, correo, foto de perfil y ajustes. Esta acción no se puede deshacer.</p>',
+                    '<p>Se borrarán tus datos guardados en este navegador: nombre, correo, contraseña, foto de perfil y ajustes. Esta acción no se puede deshacer.</p>',
                 alEnviar: function () {
                     P.borrarTodo();
                     window.location.href = 'index.html';
@@ -194,20 +264,24 @@
         }
     };
 
+    const creadas = {};
+
+    function abrirVentana(clave) {
+        creadas[clave] = creadas[clave] || VENTANAS[clave]();
+        const dialogo = creadas[clave];
+        // Rellena los campos con lo guardado justo antes de abrir.
+        if (clave === 'nombre') {
+            dialogo.querySelector('#nuevo-nombre').value = P.leerUsuario().nombre;
+        } else if (clave === 'correo') {
+            dialogo.querySelector('#nuevo-correo').value = P.leerUsuario().correo;
+        }
+        dialogo.showModal();
+    }
+
     function prepararVentanas() {
-        const creadas = {};
         document.querySelectorAll('[data-ventana-ajustes]').forEach(function (boton) {
-            const clave = boton.dataset.ventanaAjustes;
             boton.addEventListener('click', function () {
-                creadas[clave] = creadas[clave] || VENTANAS[clave]();
-                // Rellena los campos con lo guardado justo antes de abrir.
-                const dialogo = creadas[clave];
-                if (clave === 'nombre') {
-                    dialogo.querySelector('#nuevo-nombre').value = P.leerUsuario().nombre;
-                } else if (clave === 'correo') {
-                    dialogo.querySelector('#nuevo-correo').value = P.leerUsuario().correo;
-                }
-                dialogo.showModal();
+                abrirVentana(boton.dataset.ventanaAjustes);
             });
         });
     }
