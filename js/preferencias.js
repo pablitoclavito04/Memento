@@ -7,8 +7,8 @@
 //   huella (PBKDF2 con sal) que permite comprobarla sin poder recuperarla.
 //
 // En las páginas con tablas de tareas aplica "Orden de tareas" y "Mostrar
-// tareas completadas", y programa los recordatorios. En inicio de sesión y
-// registro lleva a la "Vista por defecto". Ajustes usa window.MementoPreferencias.
+// tareas completadas", y programa los recordatorios. Al iniciar sesión
+// comprueba la contraseña y lleva a la "Vista por defecto". Ajustes usa window.MementoPreferencias.
 (function () {
     const CLAVE_AJUSTES = 'memento-ajustes';
     const CLAVE_USUARIO = 'memento-usuario';
@@ -25,6 +25,14 @@
         completadas: true,
         idioma: 'es'
     };
+
+    const REQUISITOS = [
+        { clave: 'longitud', texto: 'De 8 a 50 caracteres', prueba: function (c) { return c.length >= 8 && c.length <= 50; } },
+        { clave: 'mayuscula', texto: 'Una letra mayúscula', prueba: function (c) { return /\p{Lu}/u.test(c); } },
+        { clave: 'minuscula', texto: 'Una letra minúscula', prueba: function (c) { return /\p{Ll}/u.test(c); } },
+        { clave: 'numero', texto: 'Un número', prueba: function (c) { return /\p{N}/u.test(c); } },
+        { clave: 'especial', texto: 'Un carácter especial (!, &, %…)', prueba: function (c) { return /[^\p{L}\p{N}\s]/u.test(c); } }
+    ];
 
     const PAGINAS_VISTA = {
         'hoy': 'pagina-princiapl.html',
@@ -83,6 +91,25 @@
             return huella(contrasena, deTexto(guardada.sal)).then(function (resultado) {
                 return resultado === guardada.huella;
             });
+        },
+        // Requisitos de una contraseña nueva (registro y Ajustes). Devuelve
+        // cada requisito con "cumplido" true o false.
+        requisitosContrasena: function (contrasena) {
+            return REQUISITOS.map(function (requisito) {
+                return { clave: requisito.clave, texto: requisito.texto, cumplido: requisito.prueba(contrasena) };
+            });
+        },
+        // Mensaje para setCustomValidity: vacío si cumple todos los requisitos.
+        errorContrasena: function (contrasena) {
+            const pendientes = MementoPreferencias.requisitosContrasena(contrasena).filter(function (requisito) {
+                return !requisito.cumplido;
+            });
+            if (!pendientes.length) {
+                return '';
+            }
+            return 'A la contraseña le falta: ' + pendientes.map(function (requisito) {
+                return requisito.texto.charAt(0).toLowerCase() + requisito.texto.slice(1);
+            }).join(', ') + '.';
         },
         // Borra todo lo que Memento guarda en este navegador (ajustes, usuario,
         // foto de perfil, tema...): todas las claves que empiezan por "memento-".
@@ -220,11 +247,10 @@
         });
     }
 
-    // --- Inicio de sesión y registro ---------------------------------------
-    // Registro: guarda el nombre, el correo y la huella de la contraseña.
-    // Inicio de sesión: comprueba el nombre y la contraseña con lo guardado y,
-    // si son incorrectos, lo dice en rojo debajo de los campos. Después de
-    // entrar, lleva a la vista por defecto elegida en Ajustes.
+    // --- Inicio de sesión ---------------------------------------------------
+    // Comprueba el nombre y la contraseña con lo guardado y, si son
+    // incorrectos, lo dice en rojo encima del botón. Después de entrar, lleva
+    // a la vista por defecto elegida en Ajustes. (El registro está en js/registro.js.)
 
     // Mensaje de error en rojo, justo encima del botón del formulario. Con
     // role="alert", el lector de pantalla lo lee en cuanto aparece.
@@ -239,57 +265,20 @@
         error.textContent = texto;
     }
 
-    function prepararAcceso() {
-        const formulario = document.querySelector('.pagina-acceso form');
+    function prepararInicioSesion() {
+        const formulario = document.querySelector('.pagina-acceso form:not([data-registro])');
         if (!formulario) {
             return;
         }
-
         const usuario = formulario.querySelector('#usuario');
-        const correo = formulario.querySelector('#correo');
         const contrasena = formulario.querySelector('#contrasena');
-        const confirmacion = formulario.querySelector('#contrasena-confirmacion');
-        const esRegistro = Boolean(confirmacion);
-
-        // Registro: las dos contraseñas tienen que coincidir. El navegador
-        // muestra el aviso y no deja enviar el formulario hasta que coincidan.
-        if (esRegistro) {
-            const comprobar = function () {
-                confirmacion.setCustomValidity(
-                    confirmacion.value && confirmacion.value !== contrasena.value
-                        ? 'Las contraseñas no coinciden.'
-                        : ''
-                );
-            };
-            contrasena.addEventListener('input', comprobar);
-            confirmacion.addEventListener('input', comprobar);
-        }
 
         formulario.addEventListener('submit', function (evento) {
             evento.preventDefault();
-            const nombre = usuario.value.trim();
-
-            if (esRegistro) {
-                const hoy = new Date();
-                const cambios = {
-                    nombre: nombre,
-                    // Fecha de registro (la de este equipo), como 2026-12-10.
-                    registro: hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0')
-                };
-                if (correo && correo.value.trim()) {
-                    cambios.correo = correo.value.trim();
-                }
-                MementoPreferencias.guardarUsuario(cambios);
-                MementoPreferencias.guardarContrasena(contrasena.value).then(function () {
-                    window.location.href = MementoPreferencias.paginaInicial();
-                });
-                return;
-            }
-
             MementoPreferencias.comprobarContrasena(contrasena.value).then(function (correcta) {
                 if (correcta === null) {
                     mostrarError(formulario, 'No hay ninguna cuenta en este navegador. Crea una cuenta para empezar.');
-                } else if (!correcta || nombre !== MementoPreferencias.leerUsuario().nombre) {
+                } else if (!correcta || usuario.value.trim() !== MementoPreferencias.leerUsuario().nombre) {
                     mostrarError(formulario, 'El nombre de usuario o la contraseña son incorrectos.');
                     contrasena.value = '';
                     contrasena.focus();
@@ -306,6 +295,6 @@
         if (ajustes.recordatorios) {
             programarRecordatorios();
         }
-        prepararAcceso();
+        prepararInicioSesion();
     });
 })();

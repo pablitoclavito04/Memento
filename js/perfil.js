@@ -3,8 +3,8 @@
 //   "Quitar foto" la borra. Sin foto, el cuadro muestra la inicial del nombre
 //   (o el icono, si no hay nombre).
 // - Datos personales: nombre y correo, solo para ver (se cambian en Ajustes).
-// - Información de la cuenta: fecha de registro, idioma elegido en Ajustes y
-//   la zona horaria del equipo.
+// - Información de la cuenta: fecha de registro, país, fecha de nacimiento,
+//   idioma elegido en Ajustes y la zona horaria del equipo.
 (function () {
     const CLAVE = 'memento-foto-perfil';
     const LADO = 240; // px: el doble del cuadro (120px), para pantallas de alta densidad.
@@ -124,8 +124,9 @@
     }
 
     // Fecha guardada como 2026-12-10 → <time datetime="2026-12-10">10 de diciembre de 2026</time>.
-    function pintarRegistro(fecha) {
-        const elemento = document.querySelector('[data-dato-cuenta="registro"]');
+    // Sirve para la fecha de registro y para la de nacimiento.
+    function pintarFecha(clave, fecha) {
+        const elemento = document.querySelector('[data-dato-cuenta="' + clave + '"]');
         if (!elemento || !fecha) {
             return;
         }
@@ -160,7 +161,12 @@
     document.addEventListener('DOMContentLoaded', function () {
         const usuario = P.leerUsuario();
         rellenarCampos();
-        pintarRegistro(usuario.registro);
+        pintarFecha('registro', usuario.registro);
+        pintarFecha('nacimiento', usuario.nacimiento);
+        // País guardado como código (ES) → nombre en español (España).
+        if (usuario.pais && window.Intl && Intl.DisplayNames) {
+            escribir('[data-dato-cuenta="pais"]', new Intl.DisplayNames(['es'], { type: 'region' }).of(usuario.pais), 'Sin datos');
+        }
         escribir('[data-dato-cuenta="idioma"]', IDIOMAS[P.leerAjustes().idioma], 'Español');
         escribir('[data-dato-cuenta="zona"]', zonaHoraria(), 'Sin datos');
         pintarAvatar();

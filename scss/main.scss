@@ -60,6 +60,7 @@
     @include meta.load-css('components/seccion');
     @include meta.load-css('components/dialogo');
     @include meta.load-css('components/pagina-acceso');
+    @include meta.load-css('components/registro');
 }
 
 // 7. Utilities: clases de ayuda

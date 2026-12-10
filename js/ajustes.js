@@ -213,7 +213,7 @@
                 clave: 'correo',
                 titulo: 'Cambiar correo electrónico',
                 boton: 'Guardar',
-                campos: campo('nuevo-correo', 'Nuevo correo electrónico', 'type="email" autocomplete="email"'),
+                campos: campo('nuevo-correo', 'Nuevo correo electrónico', 'type="email" autocomplete="email" pattern="[^\\s@]+@[^\\s@.]+(\\.[^\\s@.]+)+" title="Un correo completo, como nombre@gmail.com"'),
                 alEnviar: function (formulario) {
                     P.guardarUsuario({ correo: formulario.elements['nuevo-correo'].value.trim() });
                     return 'Correo electrónico guardado.';
@@ -254,9 +254,9 @@
                 titulo: 'Nueva contraseña',
                 boton: 'Guardar contraseña',
                 campos:
-                    campo('contrasena-nueva', 'Nueva contraseña', 'type="password" autocomplete="new-password" minlength="8" aria-describedby="contrasena-nueva-ayuda"') +
-                    '<p class="u-texto-secundario u-texto-pequeno" id="contrasena-nueva-ayuda">Mínimo 8 caracteres.</p>' +
-                    campo('contrasena-repetida', 'Confirma la nueva contraseña', 'type="password" autocomplete="new-password" minlength="8"'),
+                    campo('contrasena-nueva', 'Nueva contraseña', 'type="password" autocomplete="new-password" maxlength="50" aria-describedby="contrasena-nueva-ayuda"') +
+                    '<p class="u-texto-secundario u-texto-pequeno" id="contrasena-nueva-ayuda">De 8 a 50 caracteres, con una mayúscula, una minúscula, un número y un carácter especial.</p>' +
+                    campo('contrasena-repetida', 'Confirma la nueva contraseña', 'type="password" autocomplete="new-password" maxlength="50"'),
                 alEnviar: function (formulario) {
                     return P.guardarContrasena(formulario.elements['contrasena-nueva'].value).then(function () {
                         return 'Contraseña actualizada.';
@@ -266,6 +266,7 @@
             const nueva = dialogo.querySelector('#contrasena-nueva');
             const repetida = dialogo.querySelector('#contrasena-repetida');
             const comprobar = function () {
+                nueva.setCustomValidity(P.errorContrasena(nueva.value)); // Mismos requisitos que en el registro.
                 repetida.setCustomValidity(
                     repetida.value && repetida.value !== nueva.value ? 'Las contraseñas no coinciden.' : ''
                 );

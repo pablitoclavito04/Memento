@@ -95,12 +95,13 @@ select,
 textarea {
     max-width: 100%;
     min-height: 2.75rem; // 44px, objetivo táctil
-    padding: var(--espaciado-numero-6) var(--espaciado-numero-7); // 12px 16px
+    // 12px 16px menos 1px, para que el borde de 2px no haga el campo más alto.
+    padding: calc(var(--espaciado-numero-6) - 1px) calc(var(--espaciado-numero-7) - 1px);
     font-size: var(--tamano-de-fuente-16);
     color: var(--colores-text);
     background-color: var(--colores-surface-subtle);
     // text-secondary y no border: el borde de un campo necesita 3:1 (border da 1,2).
-    border: 1px solid var(--colores-text-secondary);
+    border: 2px solid var(--colores-text-secondary);
     border-radius: var(--radio-md);
     transition: border-color var(--duracion-corta) var(--curva-suave);
 
@@ -150,11 +151,6 @@ select {
     --select-flecha-tamano: 5px; // Cada mitad de la "v"
 
     appearance: none;
-    // Trazo de 2px (los campos de texto tienen 1px). Se quita 1px del relleno
-    // para que el desplegable mida lo mismo que un campo de texto.
-    border-width: 2px;
-    padding-block: calc(var(--espaciado-numero-6) - 1px);
-    padding-left: calc(var(--espaciado-numero-7) - 1px);
     padding-right: calc(var(--select-flecha-derecha) + 2 * var(--select-flecha-tamano) + var(--espaciado-numero-6) - 1px); // Hueco para la flecha + 12px de aire con el texto
     background-image:
         linear-gradient(45deg, transparent 50%, currentColor 50%),
@@ -177,6 +173,59 @@ select {
         background-position:
             right calc(var(--select-flecha-derecha) + var(--select-flecha-tamano) / 2) top calc(50% - var(--select-flecha-tamano) / 2),
             right calc(var(--select-flecha-derecha) + var(--select-flecha-tamano) / 2) top calc(50% + var(--select-flecha-tamano) / 2);
+    }
+
+    // Lista desplegable con el estilo de Memento: justo debajo del campo, del
+    // mismo ancho, con esquinas redondeadas, sombra y una altura máxima de unas
+    // cinco opciones (el resto, deslizando). Solo los navegadores que permiten
+    // personalizarla (appearance: base-select, Chrome y Edge recientes); en los
+    // demás se sigue viendo la lista del sistema, que funciona igual.
+    @supports (appearance: base-select) {
+        &,
+        &::picker(select) {
+            appearance: base-select;
+        }
+
+        // La flecha ya la dibujan los degradados de arriba.
+        &::picker-icon {
+            display: none;
+        }
+
+        &::picker(select) {
+            max-height: 16rem; // Unas cinco opciones
+            margin-block: var(--espaciado-numero-4); // 4px de separación con el campo
+            padding: var(--espaciado-numero-4);
+            color: var(--colores-text);
+            background-color: var(--colores-surface);
+            border: 1px solid var(--colores-border);
+            border-radius: var(--radio-md);
+            box-shadow: var(--elevacion-3);
+            overflow-y: auto;
+        }
+
+        option {
+            min-height: 2.75rem; // 44px, objetivo táctil
+            padding: var(--espaciado-numero-6) var(--espaciado-numero-7); // 12px 16px
+            border-radius: var(--radio-sm);
+            cursor: pointer;
+
+            // Sin la marca del navegador junto a la opción elegida: se marca
+            // con el texto en negrita y el fondo.
+            &::checkmark {
+                display: none;
+            }
+
+            &:hover,
+            &:focus-visible {
+                background-color: var(--colores-surface-hover);
+                outline: none;
+            }
+
+            &:checked {
+                font-weight: var(--peso-de-la-fuente-600);
+                background-color: var(--colores-surface-subtle);
+            }
+        }
     }
 }
 

@@ -1,0 +1,190 @@
+@use "../tools/mixins" as *;
+
+// Registro en tres pasos (registro.html, js/registro.js).
+.registro {
+    // Arriba: flecha para volver, puntos de los pasos y X para cerrar.
+    &__cabecera {
+        display: grid;
+        grid-template-columns: 3rem 1fr 3rem; // Los dos botones miden 48px.
+        align-items: center;
+    }
+
+    // Flecha y X sin recuadro de fondo (solo aparece al pasar el cursor) y
+    // con el icono un poco más grande.
+    &__atras,
+    &__cerrar {
+        --boton-utilidad-fondo: transparent;
+        font-size: var(--tamano-de-fuente-24);
+    }
+
+    &__atras {
+        grid-column: 1;
+    }
+
+    &__cerrar {
+        grid-column: 3;
+    }
+
+    // Puntos de los pasos: pendiente (gris), actual (azul, más grande) y
+    // hecho (verde, con una marca).
+    &__pasos {
+        grid-column: 2;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: var(--espaciado-numero-5); // 8px
+        list-style: none;
+    }
+
+    &__paso {
+        display: inline-grid;
+        place-content: center;
+        width: 0.875rem; // 14px
+        height: 0.875rem;
+        font-size: 0.625rem; // Tamaño de la marca
+        color: transparent;
+        background-color: var(--colores-border);
+        border-radius: 50%;
+        transition:
+            background-color var(--duracion-corta) var(--curva-suave),
+            scale var(--duracion-corta) var(--curva-suave);
+
+        &[data-estado="actual"] {
+            background-color: var(--colores-primary);
+            scale: 1.3;
+        }
+
+        &[data-estado="hecho"] {
+            color: var(--colores-on-primary);
+            background-color: var(--colores-success);
+        }
+    }
+
+    &__logo {
+        font-family: var(--tipos-de-fuente-fuente-2);
+        font-size: var(--tamano-de-fuente-32);
+        text-align: center;
+    }
+
+    &__titulo {
+        width: 100%;
+        // La leyenda de un fieldset no recibe el espacio del .stack: se le da aquí.
+        margin-bottom: var(--espaciado-numero-7); // 16px
+        font-size: var(--tamano-de-fuente-20);
+        font-weight: var(--peso-de-la-fuente-700);
+        line-height: var(--interlineado-titulo);
+        text-align: center;
+
+        // Recibe el foco al cambiar de paso (para el lector de pantalla), pero
+        // no es un control: no se le dibuja el anillo de foco.
+        &:focus {
+            outline: none;
+        }
+    }
+
+    // Recuadro con consejos sobre el correo.
+    &__aviso {
+        padding: var(--espaciado-numero-7);
+        font-size: var(--tamano-de-fuente-14);
+        color: var(--colores-text-secondary);
+        background-color: var(--colores-surface-subtle);
+        border: 1px solid var(--colores-border);
+        border-radius: var(--radio-md);
+    }
+
+    // Leyenda "Fecha de nacimiento", con el mismo espacio que una etiqueta.
+    &__leyenda {
+        margin-bottom: var(--espaciado-numero-5); // 8px
+    }
+
+    // Día, mes y año: siempre en tres columnas, también en el móvil.
+    &__fecha {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    // Ayuda del nombre de usuario con el contador "0/24" a la derecha.
+    &__ayuda {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: var(--espaciado-numero-6);
+    }
+
+    &__contador {
+        flex-shrink: 0;
+        font-variant-numeric: tabular-nums;
+    }
+
+    // Campo de contraseña con el botón del ojo dentro, a la derecha.
+    &__campo-contrasena {
+        position: relative;
+        display: block;
+
+        input {
+            width: 100%;
+            padding-right: 3.5rem; // Hueco para el ojo
+        }
+    }
+
+    &__ver-contrasena {
+        position: absolute;
+        top: 50%;
+        right: var(--espaciado-numero-5);
+        translate: 0 -50%;
+        display: inline-grid;
+        place-content: center;
+        width: 2.5rem; // 40px
+        height: 2.5rem;
+        font-size: var(--tamano-de-fuente-20);
+        color: var(--colores-text-secondary);
+        border-radius: var(--radio-md);
+
+        &:hover {
+            color: var(--colores-text);
+        }
+
+        &:focus-visible {
+            @include focus-ring;
+        }
+    }
+
+    // Requisitos de la contraseña, en dos columnas cuando cabe.
+    &__requisitos {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+        gap: var(--espaciado-numero-4) var(--espaciado-numero-7);
+        list-style: none;
+        font-size: var(--tamano-de-fuente-14);
+        color: var(--colores-text-secondary);
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: var(--espaciado-numero-5);
+            transition: color var(--duracion-corta) var(--curva-suave);
+        }
+
+        [data-cumplido="true"] {
+            color: var(--colores-success);
+        }
+    }
+
+    // Círculo de cada requisito: gris con una X blanca; verde con una marca
+    // blanca cuando se cumple.
+    &__marca {
+        flex-shrink: 0;
+        display: inline-grid;
+        place-content: center;
+        width: 1.125rem; // 18px
+        height: 1.125rem;
+        font-size: 0.75rem; // Icono de 12px
+        color: var(--colores-surface);
+        background-color: var(--colores-text-secondary);
+        border-radius: 50%;
+        transition: background-color var(--duracion-corta) var(--curva-suave);
+
+        [data-cumplido="true"] > & {
+            background-color: var(--colores-success);
+        }
+    }
+}
