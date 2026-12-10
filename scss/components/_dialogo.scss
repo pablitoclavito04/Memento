@@ -65,7 +65,9 @@
 
     &__pie {
         display: flex;
+        flex-wrap: wrap;
         justify-content: center;
+        gap: var(--espaciado-numero-6); // 12px entre botones (Cancelar y Guardar)
         padding: 0 var(--espaciado-numero-9) var(--espaciado-numero-8);
     }
 }

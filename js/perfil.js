@@ -61,4 +61,27 @@
         };
         imagen.src = urlTemporal;
     });
+
+    // Nombre de usuario y correo: se rellenan con lo guardado (en Ajustes, en
+    // el registro o aquí mismo) y se guardan al escribir.
+    const P = window.MementoPreferencias;
+    if (P) {
+        document.addEventListener('DOMContentLoaded', function () {
+            const usuario = P.leerUsuario();
+            [['usuario', 'nombre'], ['correo', 'correo']].forEach(function (par) {
+                const entrada = document.getElementById(par[0]);
+                if (!entrada) {
+                    return;
+                }
+                entrada.value = usuario[par[1]];
+                entrada.addEventListener('change', function () {
+                    if (entrada.checkValidity()) {
+                        const cambio = {};
+                        cambio[par[1]] = entrada.value.trim();
+                        P.guardarUsuario(cambio);
+                    }
+                });
+            });
+        });
+    }
 })();

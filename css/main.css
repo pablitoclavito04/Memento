@@ -361,12 +361,74 @@
   textarea {
     resize: vertical;
   }
+  select {
+    --select-flecha-derecha: var(--espaciado-numero-7);
+    --select-flecha-tamano: 5px;
+    appearance: none;
+    border-width: 2px;
+    padding-block: calc(var(--espaciado-numero-6) - 1px);
+    padding-left: calc(var(--espaciado-numero-7) - 1px);
+    padding-right: calc(var(--select-flecha-derecha) + 2 * var(--select-flecha-tamano) + var(--espaciado-numero-6) - 1px);
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - var(--select-flecha-derecha) - var(--select-flecha-tamano)) 55%, calc(100% - var(--select-flecha-derecha)) 55%;
+    background-size: var(--select-flecha-tamano) var(--select-flecha-tamano);
+    background-repeat: no-repeat;
+    cursor: pointer;
+  }
+  select:is(:open, [data-abierto]) {
+    background-image: linear-gradient(45deg, currentColor 50%, transparent 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: right calc(var(--select-flecha-derecha) + var(--select-flecha-tamano) / 2) top calc(50% - var(--select-flecha-tamano) / 2), right calc(var(--select-flecha-derecha) + var(--select-flecha-tamano) / 2) top calc(50% + var(--select-flecha-tamano) / 2);
+  }
   input[type=checkbox],
   input[type=radio] {
     accent-color: var(--colores-primary);
     width: 1.25rem;
     height: 1.25rem;
     cursor: pointer;
+  }
+  input[type=checkbox][role=switch] {
+    --interruptor-ancho: 2.75rem;
+    --interruptor-alto: 1.5rem;
+    --interruptor-hueco: 3px;
+    --interruptor-circulo: calc(var(--interruptor-alto) - 2 * var(--interruptor-hueco));
+    --interruptor-pista: var(--colores-text-secondary);
+    --interruptor-color-circulo: var(--colores-surface);
+    appearance: none;
+    flex-shrink: 0;
+    position: relative;
+    width: var(--interruptor-ancho);
+    height: var(--interruptor-alto);
+    margin: 0;
+    background-color: var(--interruptor-pista);
+    border-radius: var(--radio-entero);
+    transition: background-color var(--duracion-corta) var(--curva-suave);
+  }
+  input[type=checkbox][role=switch]::before {
+    content: "";
+    position: absolute;
+    top: var(--interruptor-hueco);
+    left: var(--interruptor-hueco);
+    width: var(--interruptor-circulo);
+    height: var(--interruptor-circulo);
+    background-color: var(--interruptor-color-circulo);
+    border-radius: 50%;
+    box-shadow: var(--elevacion-1);
+    transition: translate var(--duracion-corta) var(--curva-suave);
+  }
+  input[type=checkbox][role=switch]:checked {
+    --interruptor-pista: var(--colores-primary);
+    --interruptor-color-circulo: var(--colores-on-primary);
+  }
+  input[type=checkbox][role=switch]:checked::before {
+    translate: calc(var(--interruptor-ancho) - var(--interruptor-circulo) - 2 * var(--interruptor-hueco)) 0;
+  }
+  input[type=checkbox][role=switch]:focus-visible {
+    outline: 2px solid var(--colores-primary);
+    outline-offset: 2px;
+  }
+  input[type=checkbox][role=switch]:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
   }
   th {
     text-align: left;
@@ -551,6 +613,7 @@
     --boton-fondo-hover: color-mix(in oklch, var(--colores-danger-subtle), var(--colores-danger) 15%);
     --boton-texto: var(--colores-danger);
     --boton-borde: var(--colores-danger);
+    box-shadow: inset 0 0 0 1px var(--boton-borde);
   }
   .boton--pequeno {
     min-height: 2.5rem;
@@ -1213,7 +1276,9 @@
   }
   .dialogo__pie {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
+    gap: var(--espaciado-numero-6);
     padding: 0 var(--espaciado-numero-9) var(--espaciado-numero-8);
   }
   html:has(.dialogo[open]) {

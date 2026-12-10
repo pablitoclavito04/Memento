@@ -8,6 +8,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap">
     <link rel="stylesheet" href="css/main.css">
+    <script src="js/preferencias.js" defer></script>
+    <script src="js/ajustes.js" defer></script>
+    <script src="js/desplegables.js" defer></script>
     <script src="js/dialogos.js" defer></script>
     <script src="js/tema.js"></script>
 </head>
@@ -68,7 +71,8 @@
             <header class="cluster cluster--between">
                 <hgroup class="stack stack--sm">
                     <h2>Ajustes</h2>
-                    <p class="u-texto-secundario">Configura y personaliza tu experiencia.</p>
+                    <p class="u-texto-secundario">Configura y personaliza tu experiencia. Los cambios se guardan solos.</p>
+                    <p class="u-texto-pequeno" role="status" data-estado-ajustes></p>
                 </hgroup>
                 <a class="boton boton--secundario" href="perfil.html">
                     <i class="icon-undo-2" aria-hidden="true"></i>
@@ -166,7 +170,7 @@
                     </span>
                     <span class="cluster">
                         <span class="u-texto-secundario u-texto-pequeno">Actualiza tu nombre en la app.</span>
-                        <a class="boton boton--secundario" href="#" aria-label="Cambiar nombre de usuario">Cambiar</a>
+                        <button class="boton boton--secundario" type="button" data-ventana-ajustes="nombre" aria-haspopup="dialog" aria-label="Cambiar nombre de usuario">Cambiar</button>
                     </span>
                 </p>
 
@@ -177,7 +181,7 @@
                     </span>
                     <span class="cluster">
                         <span class="u-texto-secundario u-texto-pequeno">Actualiza tu email.</span>
-                        <a class="boton boton--secundario" href="#" aria-label="Cambiar correo electrónico">Cambiar</a>
+                        <button class="boton boton--secundario" type="button" data-ventana-ajustes="correo" aria-haspopup="dialog" aria-label="Cambiar correo electrónico">Cambiar</button>
                     </span>
                 </p>
 
@@ -188,7 +192,7 @@
                     </span>
                     <span class="cluster">
                         <span class="u-texto-secundario u-texto-pequeno">Actualiza tu contraseña de acceso.</span>
-                        <a class="boton boton--secundario" href="#" aria-label="Cambiar contraseña">Cambiar</a>
+                        <button class="boton boton--secundario" type="button" data-ventana-ajustes="contrasena" aria-haspopup="dialog" aria-label="Cambiar contraseña">Cambiar</button>
                     </span>
                 </p>
 
@@ -213,7 +217,7 @@
                     </span>
                     <span class="cluster">
                         <span class="u-texto-secundario u-texto-pequeno">Elimina tu cuenta junto a todos tus datos.</span>
-                        <button class="boton boton--peligro" type="submit" name="accion" value="eliminar-cuenta">Eliminar cuenta</button>
+                        <button class="boton boton--peligro" type="button" data-ventana-ajustes="eliminar" aria-haspopup="dialog">Eliminar cuenta</button>
                     </span>
                 </p>
             </section>
