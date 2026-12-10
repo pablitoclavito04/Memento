@@ -69,7 +69,8 @@
         nota(1046.5, ahora + 0.12, 0.6); // Do, más agudo y más largo
     }
 
-    // La campana: el icono, el texto y aria-pressed dicen el estado.
+    // La campana: el icono, el texto, el tooltip (js/tooltips.js) y aria-pressed
+    // dicen el estado.
     function actualizarBotones() {
         const recordatorios = recordatoriosActivos();
         const encendido = recordatorios && activo();
@@ -78,7 +79,7 @@
             if (recordatorios) {
                 boton.setAttribute('aria-pressed', String(encendido));
                 boton.querySelector('.u-visualmente-oculto').textContent = 'Sonido de los recordatorios';
-                boton.title = encendido
+                boton.dataset.tooltip = encendido
                     ? 'Sonido de los recordatorios: activado'
                     : 'Sonido de los recordatorios: desactivado';
             } else {
@@ -86,7 +87,7 @@
                 // interruptor y pasa a ser un acceso a Ajustes.
                 boton.removeAttribute('aria-pressed');
                 boton.querySelector('.u-visualmente-oculto').textContent = 'Recordatorios desactivados: actívalos en Ajustes';
-                boton.title = 'Recordatorios desactivados: actívalos en Ajustes para recibir avisos';
+                boton.dataset.tooltip = 'Recordatorios desactivados: actívalos en Ajustes para recibir avisos';
             }
         });
     }

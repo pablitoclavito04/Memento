@@ -1,0 +1,48 @@
+// Tooltip: cuadrito con un texto que aparece al pasar el cursor por encima de
+// un elemento o al llegar a él con el tabulador (lo crea y lo coloca
+// js/tooltips.js). Colores invertidos (fondo oscuro en modo claro y claro en
+// modo oscuro), para que destaque sobre la página en los dos modos.
+.tooltip {
+    // Es un popover: se quitan los estilos que el navegador le da por defecto.
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    max-width: min(18rem, 100vw - 1rem);
+    padding: var(--espaciado-numero-4) var(--espaciado-numero-6); // 4px 12px
+    font-size: var(--tamano-de-fuente-14);
+    font-weight: var(--peso-de-la-fuente-500);
+    line-height: var(--interlineado-texto);
+    color: var(--colores-background);
+    background-color: var(--colores-text);
+    border: none;
+    border-radius: var(--radio-sm);
+    box-shadow: var(--elevacion-2);
+    overflow: visible; // Para que se vea la flechita
+    animation: tooltip-entrada var(--duracion-corta) var(--curva-suave);
+
+    // Flechita que apunta al elemento (--tooltip-flecha la pone el script).
+    &::before {
+        content: "";
+        position: absolute;
+        left: var(--tooltip-flecha, 50%);
+        width: 0.5rem;
+        height: 0.5rem;
+        background-color: inherit;
+        translate: -50% 0;
+        rotate: 45deg;
+    }
+
+    &[data-posicion="abajo"]::before {
+        top: -0.25rem;
+    }
+
+    &[data-posicion="arriba"]::before {
+        bottom: -0.25rem;
+    }
+}
+
+@keyframes tooltip-entrada {
+    from {
+        opacity: 0;
+    }
+}
