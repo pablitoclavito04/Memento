@@ -206,10 +206,16 @@
                 return;
             }
             setTimeout(function () {
+                // silent: sin el sonido del sistema. Suena el de Memento, y
+                // solo si la campana de la cabecera está activada (js/sonido.js).
                 new Notification('Memento', {
                     body: datos.nombre + ' a las ' + datos.hora + '.',
-                    tag: 'memento-' + datos.nombre + '-' + datos.hora
+                    tag: 'memento-' + datos.nombre + '-' + datos.hora,
+                    silent: true
                 });
+                if (window.MementoSonido) {
+                    window.MementoSonido.avisar();
+                }
             }, espera);
         });
     }

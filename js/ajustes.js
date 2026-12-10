@@ -31,9 +31,24 @@
                     return;
                 }
                 P.guardarAjuste(nombre, casilla.checked);
+                if (nombre === 'recordatorios') {
+                    actualizarSonido();
+                }
                 avisar(nombre === 'email' && casilla.checked ? AVISOS.email : 'Guardado.');
             });
         });
+
+        // Sonido de los recordatorios: el mismo ajuste que la campana de la
+        // cabecera (js/sonido.js). Solo se puede tocar con los recordatorios activados.
+        const sonido = document.getElementById('sonido');
+        if (sonido && window.MementoSonido) {
+            sonido.checked = window.MementoSonido.activo();
+            sonido.addEventListener('change', function () {
+                window.MementoSonido.cambiar(sonido.checked);
+                avisar(sonido.checked ? 'Guardado. Así suena cada recordatorio.' : 'Guardado. Los recordatorios llegarán sin sonido.');
+            });
+        }
+        actualizarSonido();
 
         ['vista', 'orden', 'idioma'].forEach(function (nombre) {
             const desplegable = document.getElementById(nombre);
@@ -45,20 +60,35 @@
         });
     }
 
+    // Sin recordatorios no hay nada que pueda sonar: el interruptor del sonido
+    // se deshabilita y la campana de la cabecera lo refleja.
+    function actualizarSonido() {
+        const sonido = document.getElementById('sonido');
+        if (sonido) {
+            sonido.disabled = !document.getElementById('recordatorios').checked;
+        }
+        if (window.MementoSonido) {
+            window.MementoSonido.actualizarBotones();
+        }
+    }
+
     // Los recordatorios son avisos del navegador: hay que pedir permiso.
     function activarRecordatorios(casilla) {
         if (!('Notification' in window)) {
             casilla.checked = false;
+            actualizarSonido();
             avisar('Este navegador no permite mostrar avisos, así que no se pueden activar los recordatorios.');
             return;
         }
         Notification.requestPermission().then(function (permiso) {
             if (permiso === 'granted') {
                 P.guardarAjuste('recordatorios', true);
+                actualizarSonido();
                 avisar('Guardado. Recibirás un aviso 10 minutos antes de cada tarea pendiente, mientras tengas Memento abierto.');
             } else {
                 casilla.checked = false;
                 P.guardarAjuste('recordatorios', false);
+                actualizarSonido();
                 avisar('No se han activado: el navegador no tiene permiso para mostrar avisos. Puedes darlo en la configuración del sitio.');
             }
         });

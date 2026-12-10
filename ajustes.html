@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap">
     <link rel="stylesheet" href="css/main.css">
+    <script src="js/sonido.js" defer></script>
     <script src="js/preferencias.js" defer></script>
     <script src="js/ajustes.js" defer></script>
     <script src="js/desplegables.js" defer></script>
@@ -25,8 +26,8 @@
                     </button>
                 </li>
                 <li>
-                    <button class="boton-utilidad" type="button">
-                        <i class="icon-bell" aria-hidden="true"></i><span class="u-visualmente-oculto">Notificaciones</span>
+                    <button class="boton-utilidad" type="button" data-sonido aria-pressed="true">
+                        <i class="icon-bell" aria-hidden="true"></i><span class="u-visualmente-oculto">Sonido de los recordatorios</span>
                     </button>
                 </li>
                 <li>
@@ -95,6 +96,17 @@
                     <span class="cluster">
                         <span class="u-texto-secundario u-texto-pequeno">Recibe un aviso cuando se acerca la hora de una tarea.</span>
                         <input type="checkbox" role="switch" id="recordatorios" name="recordatorios" checked>
+                    </span>
+                </p>
+
+                <p class="cluster cluster--between">
+                    <span class="cluster cluster--sm">
+                        <i class="icon-volume-2" aria-hidden="true"></i>
+                        <label for="sonido">Sonido de los recordatorios</label>
+                    </span>
+                    <span class="cluster">
+                        <span class="u-texto-secundario u-texto-pequeno" id="sonido-ayuda">Suena con cada recordatorio. También puedes cambiarlo con la campana de arriba.</span>
+                        <input type="checkbox" role="switch" id="sonido" name="sonido" aria-describedby="sonido-ayuda" checked>
                     </span>
                 </p>
 
