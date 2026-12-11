@@ -8,8 +8,9 @@
 //
 // Los botones de tipo submit cierran la ventana (method="dialog") y su
 // "value" llega a alCerrar. Escape, la X o un clic fuera de la ventana
-// cierran sin valor. Si se pasa alEnviar, se llama en su lugar y la ventana
-// se queda abierta (para comprobar algo antes, como una contraseña).
+// cierran sin valor. El foco empieza en el botón con data-autofocus, si lo
+// hay. Si se pasa alEnviar, se llama en su lugar y la ventana se queda
+// abierta (para comprobar algo antes, como una contraseña).
 import { useEffect, useId, useRef } from 'react';
 import { useIdioma } from '../contextos/Idioma.jsx';
 
@@ -23,6 +24,13 @@ export default function Dialogo({ abierto, titulo, alCerrar, alEnviar, pie, chil
         if (abierto && !dialogo.open) {
             dialogo.returnValue = '';
             dialogo.showModal();
+            // El foco, en el botón marcado con data-autofocus (por ejemplo,
+            // "Cancelar", para no borrar sin querer). El autoFocus de React no
+            // sirve aquí: se aplica al crear el botón, con la ventana cerrada.
+            const inicial = dialogo.querySelector('[data-autofocus]');
+            if (inicial) {
+                inicial.focus();
+            }
         } else if (!abierto && dialogo.open) {
             dialogo.close();
         }

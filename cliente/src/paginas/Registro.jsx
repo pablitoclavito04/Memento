@@ -10,7 +10,7 @@
 // Las comprobaciones usan las del propio navegador (required, pattern...)
 // más mensajes propios con setCustomValidity.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { useIdioma } from '../contextos/Idioma.jsx';
 import { useSesion } from '../contextos/Sesion.jsx';
 import useClasesPagina from '../hooks/useClasesPagina.js';
@@ -29,6 +29,7 @@ function dos(numero) {
 export default function Registro() {
     const { t, formato, idioma, locale } = useIdioma();
     const { registrar } = useSesion();
+    const navegar = useNavigate();
     useClasesPagina({ titulo: t('Crea tu cuenta · Memento'), html: 'u-solo-claro', body: 'pagina-acceso pagina-acceso--registro' });
 
     const paises = useMemo(function () {
@@ -172,8 +173,7 @@ export default function Registro() {
                 contrasena: v.contrasena,
                 ajustes: { idioma: idioma }
             });
-            // Hoy y Mis tareas aún son páginas antiguas: se va con una carga completa.
-            window.location.href = leerAjustes().vista === 'mis-tareas' ? '/mis-tareas.html' : '/pagina-princiapl.html';
+            navegar(leerAjustes().vista === 'mis-tareas' ? '/mis-tareas' : '/hoy');
         } catch (fallo) {
             setEnviando(false);
             if (fallo.campo in PASO_DE_CAMPO) {

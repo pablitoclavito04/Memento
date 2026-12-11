@@ -70,8 +70,7 @@ export function ProveedorSesion({ children }) {
             cerrarSesion: cerrarSesion,
             guardarAjuste: guardarAjuste,
             // Página a la que se entra: la "Vista por defecto" de Ajustes.
-            // (Mientras Hoy y Mis tareas no estén en React, son las antiguas.)
-            paginaInicial: estado.ajustes.vista === 'mis-tareas' ? '/mis-tareas.html' : '/pagina-princiapl.html'
+            paginaInicial: estado.ajustes.vista === 'mis-tareas' ? '/mis-tareas' : '/hoy'
         });
     }, [estado, aplicar, iniciarSesion, registrar, cerrarSesion, guardarAjuste]);
 

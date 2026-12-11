@@ -107,19 +107,27 @@ async function iniciarSesion(res, usuarioId) {
 }
 
 // --- Páginas ---------------------------------------------------------------------
-// La aplicación React (bienvenida, inicio de sesión y registro, de momento)
-// es una sola página: el servidor envía siempre cliente/dist/index.html y
-// React pinta la ruta que toque. Las páginas de la aplicación que aún no
-// están en React son los *.html de siempre.
+// La aplicación React es una sola página: el servidor envía siempre
+// cliente/dist/index.html y React pinta la ruta que toque. Perfil y Ajustes
+// aún son los *.html de siempre, hasta pasarlos a React.
 
-const PRIVADAS = ['pagina-princiapl.html', 'mis-tareas.html', 'pagina-nueva-tarea.html', 'editar-tarea.html', 'perfil.html', 'ajustes.html'];
-const RUTAS_REACT = ['/', '/iniciar-sesion', '/registro'];
+const PRIVADAS = ['perfil.html', 'ajustes.html'];
+const RUTAS_PUBLICAS = ['/'];
 const RUTAS_ACCESO = ['/iniciar-sesion', '/registro'];
+const RUTAS_PRIVADAS = ['/hoy', '/mis-tareas', '/tareas/nueva', '/tareas/:id/editar'];
 // Direcciones antiguas de las páginas que ya están en React.
-const ANTIGUAS = { '/index.html': '/', '/login.html': '/iniciar-sesion', '/registro.html': '/registro' };
+const ANTIGUAS = {
+    '/index.html': '/',
+    '/login.html': '/iniciar-sesion',
+    '/registro.html': '/registro',
+    '/pagina-princiapl.html': '/hoy',
+    '/mis-tareas.html': '/mis-tareas',
+    '/pagina-nueva-tarea.html': '/tareas/nueva',
+    '/editar-tarea.html': '/mis-tareas'
+};
 
 function paginaInicial(usuario) {
-    return (usuario.ajustes || {}).vista === 'mis-tareas' ? '/mis-tareas.html' : '/pagina-princiapl.html';
+    return (usuario.ajustes || {}).vista === 'mis-tareas' ? '/mis-tareas' : '/hoy';
 }
 
 function enviarReact(res) {
@@ -137,14 +145,25 @@ Object.keys(ANTIGUAS).forEach(function (antigua) {
     });
 });
 
-RUTAS_REACT.forEach(function (ruta) {
-    app.get(ruta, function (req, res) {
-        // Iniciar sesión y Registro: si ya hay sesión, directamente dentro.
-        if (RUTAS_ACCESO.includes(ruta) && req.usuario) {
-            return res.redirect(paginaInicial(req.usuario));
-        }
-        enviarReact(res);
-    });
+app.get(RUTAS_PUBLICAS, function (req, res) {
+    enviarReact(res);
+});
+
+// Iniciar sesión y Registro: si ya hay sesión, directamente dentro.
+app.get(RUTAS_ACCESO, function (req, res) {
+    if (req.usuario) {
+        return res.redirect(paginaInicial(req.usuario));
+    }
+    enviarReact(res);
+});
+
+// Páginas de la aplicación: sin sesión, al inicio de sesión. (React también
+// lo comprueba al navegar dentro de la aplicación.)
+app.get(RUTAS_PRIVADAS, function (req, res) {
+    if (!req.usuario) {
+        return res.redirect('/iniciar-sesion');
+    }
+    enviarReact(res);
 });
 
 PRIVADAS.concat(['componentes.html']).forEach(function (pagina) {

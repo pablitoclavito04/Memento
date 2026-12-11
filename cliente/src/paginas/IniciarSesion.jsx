@@ -2,7 +2,7 @@
 // incorrectos, lo dice en rojo encima del botón; si son correctos, lleva a
 // la "Vista por defecto" de Ajustes.
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { useIdioma } from '../contextos/Idioma.jsx';
 import { useSesion } from '../contextos/Sesion.jsx';
 import useClasesPagina from '../hooks/useClasesPagina.js';
@@ -11,6 +11,7 @@ import { leerAjustes } from '../lib/copia.js';
 export default function IniciarSesion() {
     const { t } = useIdioma();
     const { iniciarSesion } = useSesion();
+    const navegar = useNavigate();
     const [nombre, setNombre] = useState('');
     const [contrasena, setContrasena] = useState('');
     const [error, setError] = useState('');
@@ -22,8 +23,7 @@ export default function IniciarSesion() {
         setEnviando(true); // Para no enviarlo dos veces mientras se comprueba.
         try {
             await iniciarSesion(nombre.trim(), contrasena);
-            // Hoy y Mis tareas aún son páginas antiguas: se va con una carga completa.
-            window.location.href = leerAjustes().vista === 'mis-tareas' ? '/mis-tareas.html' : '/pagina-princiapl.html';
+            navegar(leerAjustes().vista === 'mis-tareas' ? '/mis-tareas' : '/hoy');
         } catch (fallo) {
             setError(t(fallo.message));
             setContrasena('');

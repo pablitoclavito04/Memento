@@ -55,7 +55,7 @@ npm start
 `npm run build` compila la aplicación React en `cliente/dist/` y `npm start` la sirve con Express. Abre **http://localhost:3000**.
 
 - La interfaz está hecha con **React** (en `cliente/`) y el servidor con **Express** (en `servidor/`). Los estilos son los SCSS de `scss/`, que Vite compila solo.
-- Las páginas de la aplicación se están pasando a React por partes: mientras tanto, Hoy, Mis tareas, Perfil y Ajustes siguen siendo los `*.html` antiguos, con la misma sesión. Sus estilos se compilan con `npm run sass` (`scss/` → `css/main.css`).
+- Las páginas se están pasando a React por partes: mientras tanto, Perfil y Ajustes siguen siendo los `*.html` antiguos, con la misma sesión. Sus estilos se compilan con `npm run sass` (`scss/` → `css/main.css`).
 - Por defecto se conecta al MongoDB del equipo (`mongodb://127.0.0.1:27017/memento`); para otro, pon `MONGODB_URI` en `.env`. Las colecciones se crean solas.
 - Las claves de las notificaciones push se crean solas en `servidor/datos/` (no se suben al repositorio).
 - Opciones (puerto, correo para el resumen diario, producción con HTTPS…): copia `.env.example` como `.env` y rellénalo.
