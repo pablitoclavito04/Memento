@@ -113,18 +113,6 @@ async function iniciarSesion(res, usuarioId) {
 const RUTAS_PUBLICAS = ['/'];
 const RUTAS_ACCESO = ['/iniciar-sesion', '/registro'];
 const RUTAS_PRIVADAS = ['/hoy', '/mis-tareas', '/tareas/nueva', '/tareas/:id/editar', '/perfil', '/ajustes'];
-// Direcciones antiguas de las páginas que ya están en React.
-const ANTIGUAS = {
-    '/index.html': '/',
-    '/login.html': '/iniciar-sesion',
-    '/registro.html': '/registro',
-    '/pagina-princiapl.html': '/hoy',
-    '/mis-tareas.html': '/mis-tareas',
-    '/pagina-nueva-tarea.html': '/tareas/nueva',
-    '/editar-tarea.html': '/mis-tareas',
-    '/perfil.html': '/perfil',
-    '/ajustes.html': '/ajustes'
-};
 
 function paginaInicial(usuario) {
     return (usuario.ajustes || {}).vista === 'mis-tareas' ? '/mis-tareas' : '/hoy';
@@ -138,12 +126,6 @@ function enviarReact(res) {
     res.set('Cache-Control', 'no-store');
     res.sendFile(indice);
 }
-
-Object.keys(ANTIGUAS).forEach(function (antigua) {
-    app.get(antigua, function (req, res) {
-        res.redirect(301, ANTIGUAS[antigua]);
-    });
-});
 
 app.get(RUTAS_PUBLICAS, function (req, res) {
     enviarReact(res);
@@ -166,25 +148,16 @@ app.get(RUTAS_PRIVADAS, function (req, res) {
     enviarReact(res);
 });
 
-// La guía de estilos sigue siendo una página aparte (no es de React).
-app.get('/componentes.html', function (req, res) {
-    res.set('Cache-Control', 'no-store');
-    res.sendFile(path.join(RAIZ, 'componentes.html'));
-});
-
 // Memento no tiene icono de pestaña: se responde "sin contenido" en lugar de un error.
 app.get('/favicon.ico', function (req, res) {
     res.status(204).end();
 });
 
-// Archivos públicos: la aplicación compilada (assets/, sw.js...), las
-// imágenes y, para las páginas antiguas, css/ y js/. Nunca servidor/,
+// Archivos públicos: la aplicación compilada (assets/, sw.js, la guía de
+// estilos componentes.html...) y las imágenes. Nunca servidor/,
 // node_modules/ ni .git/.
 app.use(express.static(DIST, { index: false, maxAge: PRODUCCION ? '1h' : 0 }));
 app.use(express.static(PUBLICO, { index: false, maxAge: PRODUCCION ? '1h' : 0 }));
-['css', 'js'].forEach(function (carpeta) {
-    app.use('/' + carpeta, express.static(path.join(RAIZ, carpeta), { maxAge: PRODUCCION ? '1h' : 0 }));
-});
 
 // --- API: comprobaciones comunes ---------------------------------------------------
 

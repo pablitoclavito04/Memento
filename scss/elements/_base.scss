@@ -164,7 +164,7 @@ select {
 
     // Abierto: la flecha apunta a la derecha. Las dos mitades pasan a ir una
     // encima de otra (arriba y abajo del centro) en vez de una al lado de otra.
-    // :open lo entienden los navegadores nuevos; en los demás, js/desplegables.js
+    // :open lo entienden los navegadores nuevos; en los demás, Desplegables.jsx
     // pone data-abierto. :is() hace que la regla valga aunque no entiendan :open.
     &:is(:open, [data-abierto]) {
         background-image:

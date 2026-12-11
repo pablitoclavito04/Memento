@@ -18,18 +18,18 @@ Memento nace de la necesidad de facilitar la organización de las responsabilida
 
 ## Tecnologías:
 
-El proyecto se desarrollará utilizando el stack MERN:
+El proyecto está desarrollado con el stack MERN:
 
 - **MongoDB:** base de datos.
 - **Express.js:** framework para desarrollar la API del servidor.
 - **React:** biblioteca para construir la interfaz de usuario.
 - **Node.js:** entorno de ejecución del servidor.
 
-También se utilizarán herramientas de desarrollo y control de versiones, como Git y GitHub.
+Además, **Vite** para desarrollar y compilar la interfaz, **SCSS** para los estilos y **Mongoose** para trabajar con MongoDB desde Node.js. El control de versiones se lleva con Git y GitHub.
 
 ## Cómo arrancarlo:
 
-Hace falta **Node.js 20.6 o posterior** y **MongoDB** (en el propio equipo, o una base de datos en la nube como MongoDB Atlas).
+Hace falta **Node.js 20.19 o posterior** (o 22.12 o posterior) y **MongoDB** (en el propio equipo, o una base de datos en la nube como MongoDB Atlas).
 
 La primera vez, instala las dependencias:
 
@@ -55,10 +55,29 @@ npm start
 `npm run build` compila la aplicación React en `cliente/dist/` y `npm start` la sirve con Express. Abre **http://localhost:3000**.
 
 - La interfaz está hecha con **React** (en `cliente/`) y el servidor con **Express** (en `servidor/`). Los estilos son los SCSS de `scss/`, que Vite compila solo.
-- Las páginas se están pasando a React por partes: mientras tanto, Perfil y Ajustes siguen siendo los `*.html` antiguos, con la misma sesión. Sus estilos se compilan con `npm run sass` (`scss/` → `css/main.css`).
+- La guía de estilos con todos los componentes está en **/componentes.html** (también enlazada en el pie de la página de bienvenida).
 - Por defecto se conecta al MongoDB del equipo (`mongodb://127.0.0.1:27017/memento`); para otro, pon `MONGODB_URI` en `.env`. Las colecciones se crean solas.
 - Las claves de las notificaciones push se crean solas en `servidor/datos/` (no se suben al repositorio).
 - Opciones (puerto, correo para el resumen diario, producción con HTTPS…): copia `.env.example` como `.env` y rellénalo.
+
+## Estructura:
+
+```
+cliente/            Interfaz (React + Vite)
+  index.html        Página de la aplicación React
+  componentes.html  Guía de estilos
+  public/           Imágenes, service worker de los avisos (sw.js)
+  src/
+    paginas/        Una por pantalla: Bienvenida, Iniciar sesión, Registro, Hoy,
+                    Mis tareas, Nueva/Editar tarea, Perfil y Ajustes
+    componentes/    Piezas compartidas: cabecera, menú, pie, ventanas, tabla...
+    contextos/      Sesión, idioma y tareas, compartidos por toda la aplicación
+    lib/            Peticiones a la API, avisos, sonido, validación, fechas...
+    i18n/           Traducción al inglés
+scss/               Estilos (ITCSS: settings, tools, generic, elements, objects,
+                    components, utilities)
+servidor/           API (Express), base de datos (Mongoose), avisos y correo
+```
 
 ## Diseño:
 
@@ -80,7 +99,16 @@ La documentación del proyecto incluirá los siguientes archivos:
 
 ## Estado del proyecto:
 
-Actualmente, Memento se encuentra en su fase inicial de planificación y diseño. Se están definiendo las necesidades de los usuarios, el alcance de la primera versión y la estructura de la aplicación antes de comenzar su implementación.
+La primera versión de Memento está terminada y funciona de principio a fin:
+
+- Registro en tres pasos, inicio y cierre de sesión (sesión guardada en una cookie segura).
+- Tareas con fecha, hora, repetición y recordatorio: crear, editar, eliminar, marcar como realizadas y buscar.
+- Página de hoy con el progreso del día y listado de todas las tareas.
+- Recordatorios con notificaciones push (llegan aunque Memento esté cerrado) y resumen diario por correo opcional.
+- Perfil con foto y Ajustes: notificaciones, sonido, vista por defecto, orden, cambiar nombre, correo y contraseña, y eliminar la cuenta.
+- Modo claro y oscuro, español e inglés, y diseño adaptado al móvil.
+
+Queda pendiente publicarla en internet (con la base de datos en MongoDB Atlas).
 
 ## Autor:
 

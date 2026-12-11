@@ -6,9 +6,7 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env servidor/index.js",
     "dev": "concurrently --names servidor,react --prefix-colors blue,magenta \"node --env-file-if-exists=.env --watch servidor/index.js\" \"vite --config cliente/vite.config.js\"",
-    "build": "vite build --config cliente/vite.config.js",
-    "sass": "sass scss/main.scss css/main.css",
-    "sass:watch": "sass --watch scss/main.scss css/main.css"
+    "build": "vite build --config cliente/vite.config.js"
   },
   "repository": {
     "type": "git",
@@ -38,6 +36,6 @@
     "web-push": "^4.0.0"
   },
   "engines": {
-    "node": ">=20.6"
+    "node": "^20.19.0 || >=22.12.0"
   }
 }

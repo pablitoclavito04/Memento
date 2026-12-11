@@ -5,6 +5,7 @@ import { ProveedorIdioma } from './contextos/Idioma.jsx';
 import { ProveedorSesion, useSesion } from './contextos/Sesion.jsx';
 import { ProveedorTareas } from './contextos/Tareas.jsx';
 import Tooltips from './componentes/Tooltips.jsx';
+import Desplegables from './componentes/Desplegables.jsx';
 import DisenoAplicacion from './componentes/DisenoAplicacion.jsx';
 import Bienvenida from './paginas/Bienvenida.jsx';
 import IniciarSesion from './paginas/IniciarSesion.jsx';
@@ -49,6 +50,7 @@ export default function App() {
             <ProveedorSesion>
                 <ConIdioma>
                     <Tooltips />
+                    <Desplegables />
                     <Routes>
                         <Route path="/" element={<Bienvenida />} />
                         <Route path="/iniciar-sesion" element={<RutaAcceso><IniciarSesion /></RutaAcceso>} />

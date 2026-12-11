@@ -1,7 +1,7 @@
 @use "../tools/mixins" as *;
 
 // Ventana modal con información ("Sobre nosotros", "Política de privacidad"...).
-// La crea js/dialogos.js con un <dialog> que se abre con showModal().
+// Es el componente Dialogo.jsx: un <dialog> que se abre con showModal().
 .dialogo {
     width: min(100% - 2 * var(--espaciado-numero-7), 36rem); // 16px de margen en móvil
     max-height: min(100dvh - 2 * var(--espaciado-numero-7), 48rem);

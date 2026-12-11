@@ -1,6 +1,6 @@
 @use "../tools/mixins" as *;
 
-// Registro en tres pasos (registro.html, js/registro.js).
+// Registro en tres pasos (página Registro.jsx).
 .registro {
     // Arriba: flecha para volver, puntos de los pasos y X para cerrar.
     &__cabecera {

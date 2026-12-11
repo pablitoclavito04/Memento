@@ -129,7 +129,7 @@ async function revisar() {
                         titulo: 'Memento',
                         cuerpo: texto(idioma, fecha === local.fecha ? 'hoy' : 'manana', [tarea.nombre, tarea.hora]),
                         etiqueta: 'memento-' + tarea._id + '-' + fecha,
-                        url: '/pagina-princiapl.html',
+                        url: '/hoy',
                         sonido: ajustes.sonido !== false
                     });
                 }

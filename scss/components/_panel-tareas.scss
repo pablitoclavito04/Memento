@@ -40,7 +40,7 @@
 }
 
 // Mensaje cuando la tabla no tiene ninguna tarea que mostrar (lo pinta
-// js/lista-tareas.js): "No tienes tareas para hoy...".
+// TablaTareas.jsx): "No tienes tareas para hoy...".
 .panel-tareas__vacio {
     padding: var(--espaciado-numero-9) var(--espaciado-numero-7); // 24px 16px
     text-align: center;

@@ -1,6 +1,5 @@
 // Copia en el navegador (localStorage) de los datos de la cuenta, para leerlos
 // al momento sin esperar al servidor. El servidor sigue siendo quien manda.
-// Las mismas claves que usan las páginas antiguas, mientras se pasan a React.
 //   "memento-usuario"     nombre, correo, país, fecha de nacimiento...
 //   "memento-ajustes"     ajustes (idioma, orden, recordatorios...)
 //   "memento-foto-perfil" foto (va aparte: es lo que más ocupa)

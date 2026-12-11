@@ -24,8 +24,8 @@ export default function Pie({ variante, enlaceSecciones }) {
     const { t } = useIdioma();
     const [abierta, setAbierta] = useState(null);
     const contenido = abierta && CONTENIDOS[abierta];
-    // Las secciones de la aplicación, con el componente de enlace que toque
-    // (Link de React Router, o un enlace normal a las páginas antiguas).
+    // Las secciones de la aplicación, con el componente de enlace que le pase
+    // el diseño de la aplicación (DisenoAplicacion, con Link de React Router).
     const Enlace = enlaceSecciones;
 
     return (

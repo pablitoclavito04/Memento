@@ -40,7 +40,7 @@ function diaSemana(fecha) {
     return new Date(Date.UTC(a, m - 1, d)).getUTCDay();
 }
 
-// ¿La tarea toca ese día? Igual que en el navegador (js/tareas.js).
+// ¿La tarea toca ese día? Igual que en el navegador (cliente/src/lib/fechas.js).
 function ocurreEl(tarea, fecha) {
     if (fecha < tarea.fecha) {
         return false;
