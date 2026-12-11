@@ -1,0 +1,31 @@
+// Campo de búsqueda con la lupa dentro, a la izquierda (Mis tareas).
+//
+// <p class="campo-busqueda">
+//     <i class="icon-search campo-busqueda__icono" aria-hidden="true"></i>
+//     <input class="campo-busqueda__entrada" type="search" ...>
+// </p>
+.campo-busqueda {
+    position: relative;
+    width: min(100%, 20rem);
+
+    &__icono {
+        position: absolute;
+        top: 50%;
+        left: var(--espaciado-numero-7); // 16px, como el relleno del campo
+        translate: 0 -50%;
+        font-size: var(--tamano-de-fuente-18);
+        color: var(--colores-text-secondary);
+        pointer-events: none; // Un clic en la lupa llega al campo.
+    }
+
+    &__entrada {
+        width: 100%;
+        // Hueco para la lupa: 16px + 18px de lupa + 8px de aire (menos 1px del borde).
+        padding-left: calc(var(--espaciado-numero-7) + var(--tamano-de-fuente-18) + var(--espaciado-numero-5) - 1px);
+    }
+}
+
+// Mensaje de "ninguna tarea coincide" debajo de la tabla; vacío no ocupa sitio.
+.busqueda-sin-resultados:empty {
+    display: none;
+}

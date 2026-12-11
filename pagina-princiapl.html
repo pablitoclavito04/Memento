@@ -11,6 +11,7 @@
     <script src="js/tooltips.js" defer></script>
     <script src="js/sonido.js" defer></script>
     <script src="js/preferencias.js" defer></script>
+    <script src="js/progreso.js" defer></script>
     <script src="js/dialogos.js" defer></script>
     <script src="js/tema.js"></script>
     <title>Página principal de Memento</title>
@@ -71,7 +72,7 @@
         <section class="with-sidebar__principal stack stack--xl">
             <header class="stack stack--sm">
                 <h2>Saludos ¿Qué tal tu día?</h2>
-                <p class="u-texto-secundario"><time datetime="2026-11-24">Martes, 24 de noviembre de 2026</time></p>
+                <p class="u-texto-secundario"><time datetime="2026-11-24" data-fecha-hoy>Martes, 24 de noviembre de 2026</time></p>
             </header>
 
             <article class="tarjeta tarjeta--progreso-diario">
@@ -93,7 +94,7 @@
 
             <section class="tarjeta">
                 <header class="tarjeta__cabecera">
-                    <h3 class="tarjeta__titulo">Tareas de hoy (3)</h3>
+                    <h3 class="tarjeta__titulo" data-titulo-tareas>Tareas de hoy (3)</h3>
                     <a class="boton tarjeta__boton" href="pagina-nueva-tarea.html">
                         <i class="icon-plus" aria-hidden="true"></i>
                         Nueva tarea

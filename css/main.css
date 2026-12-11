@@ -154,7 +154,7 @@
     --colores-text: light-dark(var(--cerulean-850), var(--cerulean-50));
     --colores-text-secondary: light-dark(var(--gris-650), var(--cerulean-200));
     --colores-border: light-dark(var(--cerulean-100), var(--cerulean-650));
-    --colores-separador: light-dark(var(--cerulean-200), var(--cerulean-650));
+    --colores-separador: light-dark(var(--cerulean-200), var(--cerulean-400));
     --colores-success: light-dark(var(--honeydew-800), var(--honeydew-300));
     --colores-success-subtle: light-dark(var(--honeydew-100), var(--honeydew-900));
     --colores-danger: light-dark(var(--coral-800), var(--coral-300));
@@ -1012,7 +1012,7 @@
   .panel-tareas {
     width: 100%;
     font-size: var(--tamano-de-fuente-14);
-    border: 1px solid var(--colores-border);
+    border: var(--borde-ancho) solid var(--colores-separador);
     border-radius: var(--radio-lg);
     border-collapse: separate;
     border-spacing: 0;
@@ -1038,7 +1038,7 @@
   .fila-tarea__celda, .fila-tarea__nombre {
     padding: var(--espaciado-numero-6) var(--espaciado-numero-5);
     vertical-align: middle;
-    border-top: 1px solid var(--colores-border);
+    border-top: 1px solid var(--colores-separador);
   }
   @media (width >= 48rem) {
     .fila-tarea__celda, .fila-tarea__nombre {
@@ -1048,9 +1048,6 @@
   .fila-tarea__nombre {
     font-weight: var(--peso-de-la-fuente-600);
     text-align: left;
-  }
-  .fila-tarea:has(.casilla-tarea:not(:checked)) {
-    --fila-fondo: var(--colores-surface-subtle);
   }
   .cabecera {
     display: flex;
@@ -1535,6 +1532,26 @@
     from {
       opacity: 0;
     }
+  }
+  .campo-busqueda {
+    position: relative;
+    width: min(100%, 20rem);
+  }
+  .campo-busqueda__icono {
+    position: absolute;
+    top: 50%;
+    left: var(--espaciado-numero-7);
+    translate: 0 -50%;
+    font-size: var(--tamano-de-fuente-18);
+    color: var(--colores-text-secondary);
+    pointer-events: none;
+  }
+  .campo-busqueda__entrada {
+    width: 100%;
+    padding-left: calc(var(--espaciado-numero-7) + var(--tamano-de-fuente-18) + var(--espaciado-numero-5) - 1px);
+  }
+  .busqueda-sin-resultados:empty {
+    display: none;
   }
 }
 @layer utilities {

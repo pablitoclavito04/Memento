@@ -16,7 +16,9 @@
 .panel-tareas {
     width: 100%;
     font-size: var(--tamano-de-fuente-14);
-    border: 1px solid var(--colores-border);
+    // Borde exterior de 2px con el color de los separadores: con el de los
+    // bordes (border) casi no se veía, sobre todo en modo oscuro.
+    border: var(--borde-ancho) solid var(--colores-separador);
     border-radius: var(--radio-lg);
     // "separate" para que se vean las esquinas redondeadas.
     border-collapse: separate;

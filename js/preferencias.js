@@ -197,6 +197,12 @@
         };
     }
 
+    // Una fila se oculta si es una tarea realizada y "Mostrar tareas
+    // completadas" está apagado, o si no coincide con la búsqueda.
+    function actualizarFila(fila) {
+        fila.hidden = fila.dataset.completadaOculta === 'true' || fila.dataset.noCoincide === 'true';
+    }
+
     function aplicarATablas(ajustes) {
         document.querySelectorAll('.panel-tareas tbody').forEach(function (cuerpo) {
             const filas = Array.from(cuerpo.querySelectorAll('.fila-tarea'));
@@ -204,8 +210,46 @@
                 cuerpo.append(fila);
             });
             filas.forEach(function (fila) {
-                fila.hidden = !ajustes.completadas && datosFila(fila).realizada;
+                fila.dataset.completadaOculta = String(!ajustes.completadas && datosFila(fila).realizada);
+                actualizarFila(fila);
             });
+        });
+    }
+
+    // --- Buscar tarea (Mis tareas) ------------------------------------------
+    // Filtra las filas por el nombre de la tarea mientras se escribe, sin
+    // distinguir mayúsculas ni tildes ("padel" encuentra "Pádel"). Si no queda
+    // ninguna, lo dice debajo de la tabla (también al lector de pantalla).
+
+    function sinTildes(texto) {
+        return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    }
+
+    function prepararBusqueda() {
+        const entrada = document.querySelector('input[type="search"][name="buscar"]');
+        const resultado = document.querySelector('[data-resultados-busqueda]');
+        if (!entrada) {
+            return;
+        }
+        // La búsqueda es al momento: Intro no envía el formulario (recargaría la página).
+        entrada.form.addEventListener('submit', function (evento) {
+            evento.preventDefault();
+        });
+        entrada.addEventListener('input', function () {
+            const busqueda = sinTildes(entrada.value);
+            let visibles = 0;
+            document.querySelectorAll('.panel-tareas .fila-tarea').forEach(function (fila) {
+                fila.dataset.noCoincide = String(busqueda !== '' && sinTildes(datosFila(fila).nombre).indexOf(busqueda) === -1);
+                actualizarFila(fila);
+                if (!fila.hidden) {
+                    visibles++;
+                }
+            });
+            if (resultado) {
+                resultado.textContent = busqueda && !visibles
+                    ? I.formato('No hay ninguna tarea que coincida con «{0}».', [entrada.value.trim()])
+                    : '';
+            }
         });
     }
 
@@ -299,5 +343,6 @@
             programarRecordatorios();
         }
         prepararInicioSesion();
+        prepararBusqueda();
     });
 })();

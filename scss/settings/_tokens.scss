@@ -194,7 +194,7 @@
     --colores-text: light-dark(var(--cerulean-850), var(--cerulean-50));               // Color del texto principal.
     --colores-text-secondary: light-dark(var(--gris-650), var(--cerulean-200));        // Color del texto secundario.
     --colores-border: light-dark(var(--cerulean-100), var(--cerulean-650));            // Color de bordes y separadores.
-    --colores-separador: light-dark(var(--cerulean-200), var(--cerulean-650));         // Líneas que separan cabecera, menú lateral y pie: más marcadas que border.
+    --colores-separador: light-dark(var(--cerulean-200), var(--cerulean-400));         // Líneas que separan cabecera, menú lateral y pie: más marcadas que border. En oscuro era cerulean-650 (1,07:1 con la cabecera, no se veía); cerulean-400 da 2:1 con la cabecera y 3,2:1 con el fondo.
     --colores-success: light-dark(var(--honeydew-800), var(--honeydew-300));           // Color del estado de éxito.
     --colores-success-subtle: light-dark(var(--honeydew-100), var(--honeydew-900));    // Fondo suave del estado de éxito.
     --colores-danger: light-dark(var(--coral-800), var(--coral-300));                  // Color de errores y acciones destructivas.

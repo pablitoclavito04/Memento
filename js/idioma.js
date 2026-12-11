@@ -171,6 +171,12 @@
         'Tareas completadas hoy': 'Tasks completed today',
         '2 de 3': '2 of 3',
         'Un paso más para completar tu día.': 'One more step to complete your day.',
+        'No tienes tareas para hoy.': 'You have no tasks for today.',
+        '¡Has completado todas las tareas de hoy!': 'You’ve completed all of today’s tasks!',
+        'Empieza por tu primera tarea del día.': 'Start with your first task of the day.',
+        'Te quedan {0} tareas para completar tu día.': 'You have {0} tasks left to complete your day.',
+        'Tareas de hoy ({0})': 'Today’s tasks ({0})',
+        '{0} de {1}': '{0} of {1}',
         'Tareas de hoy (3)': 'Today’s tasks (3)',
         'Tareas de hoy': 'Today’s tasks',
         'Estado': 'Status',
@@ -200,6 +206,7 @@
         'Buscar tarea': 'Search task',
         'Buscar tarea...': 'Search task...',
         'Tareas por página:': 'Tasks per page:',
+        'No hay ninguna tarea que coincida con «{0}».': 'No task matches “{0}”.',
 
         // --- Nueva tarea y Editar tarea ---
         'Rellena los datos de la tarea para añadirla a tu lista.': 'Fill in the task details to add it to your list.',

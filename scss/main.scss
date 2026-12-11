@@ -62,6 +62,7 @@
     @include meta.load-css('components/pagina-acceso');
     @include meta.load-css('components/registro');
     @include meta.load-css('components/tooltip');
+    @include meta.load-css('components/campo-busqueda');
 }
 
 // 7. Utilities: clases de ayuda

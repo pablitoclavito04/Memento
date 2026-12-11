@@ -1,7 +1,8 @@
 // ==========================================================================
 // COMPONENTE: FILA DE TAREA
 // Figma: "Fila de tarea" (Estado = Realizada, Pendiente).
-// La fila pendiente lleva un fondo suave para destacarla.
+// Todas las filas tienen el mismo fondo: el estado ya lo dicen la casilla y
+// la etiqueta.
 //
 // <tr class="fila-tarea">
 //     <td class="fila-tarea__celda"> ... </td>
@@ -21,7 +22,9 @@
     &__nombre {
         padding: var(--espaciado-numero-6) var(--espaciado-numero-5); // 12px 8px
         vertical-align: middle;
-        border-top: 1px solid var(--colores-border);
+        // Línea entre filas con el color de los separadores, para que también
+        // se vea en modo oscuro (con el de border no se distinguía).
+        border-top: 1px solid var(--colores-separador);
 
         @include from($bp-md) {
             padding: var(--espaciado-numero-7); // 16px
@@ -31,11 +34,5 @@
     &__nombre {
         font-weight: var(--peso-de-la-fuente-600);
         text-align: left;
-    }
-
-    // Estado: Pendiente. No es una clase: la fila se marca sola cuando su
-    // casilla está sin marcar, y cambia al marcarla.
-    &:has(.casilla-tarea:not(:checked)) {
-        --fila-fondo: var(--colores-surface-subtle);
     }
 }

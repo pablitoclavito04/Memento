@@ -12,6 +12,7 @@
     <script src="js/tooltips.js" defer></script>
     <script src="js/sonido.js" defer></script>
     <script src="js/preferencias.js" defer></script>
+    <script src="js/progreso.js" defer></script>
     <script src="js/desplegables.js" defer></script>
     <script src="js/dialogos.js" defer></script>
     <script src="js/tema.js"></script>
@@ -82,7 +83,7 @@
             </header>
 
             <section class="tarjeta">
-                <h3 class="tarjeta__titulo">Tareas de hoy (3)</h3>
+                <h3 class="tarjeta__titulo" data-titulo-tareas>Tareas de hoy (3)</h3>
 
                 <table class="panel-tareas tarjeta__desplazable" tabindex="0" aria-label="Tareas">
                     <thead>
@@ -123,11 +124,13 @@
                     </tbody>
                 </table>
 
+                <p class="u-texto-secundario busqueda-sin-resultados" role="status" data-resultados-busqueda></p>
+
 
                 <form class="cluster cluster--between" role="search" action="#" method="get">
-                    <p class="cluster cluster--sm">
-                        <i class="icon-search" aria-hidden="true"></i>
-                        <input type="search" name="buscar" placeholder="Buscar tarea..." aria-label="Buscar tarea">
+                    <p class="campo-busqueda">
+                        <i class="icon-search campo-busqueda__icono" aria-hidden="true"></i>
+                        <input class="campo-busqueda__entrada" type="search" name="buscar" placeholder="Buscar tarea..." aria-label="Buscar tarea" autocomplete="off">
                     </p>
 
                     <p class="cluster cluster--sm">
