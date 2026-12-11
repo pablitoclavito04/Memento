@@ -9,13 +9,27 @@
 
     // Avisos para lo que se guarda pero aún no puede tener efecto sin servidor.
     const AVISOS = {
-        email: 'Guardado. Los correos se enviarán cuando Memento tenga servidor; por ahora no se envía ninguno.'
+        email: 'Guardado. Recibirás cada mañana un correo con tus tareas del día.',
+        emailSinConfigurar: 'Guardado. Este servidor todavía no tiene correo configurado, así que por ahora no se envía ninguno.'
     };
 
     let estado;
+    let correoDisponible = false;
+
+    // ¿El servidor puede enviar correos? (para el aviso del interruptor del email)
+    if (window.MementoApi) {
+        window.MementoApi.pedir('GET', '/api/estado').then(function (respuesta) {
+            correoDisponible = Boolean(respuesta.ok && respuesta.datos.correo);
+        });
+    }
 
     function avisar(texto) {
         estado.textContent = texto;
+    }
+
+    // Si el servidor no guarda un cambio, se dice en el mismo sitio.
+    function fallo(error) {
+        avisar(error.message);
     }
 
     // --- Interruptores y desplegables ---------------------------------------
@@ -31,11 +45,15 @@
                     activarRecordatorios(casilla);
                     return;
                 }
-                P.guardarAjuste(nombre, casilla.checked);
+                P.guardarAjuste(nombre, casilla.checked).catch(fallo);
                 if (nombre === 'recordatorios') {
                     actualizarSonido();
                 }
-                avisar(nombre === 'email' && casilla.checked ? AVISOS.email : 'Guardado.');
+                if (nombre === 'email' && casilla.checked) {
+                    avisar(correoDisponible ? AVISOS.email : AVISOS.emailSinConfigurar);
+                } else {
+                    avisar('Guardado.');
+                }
             });
         });
 
@@ -55,7 +73,7 @@
             const desplegable = document.getElementById(nombre);
             desplegable.value = ajustes[nombre];
             desplegable.addEventListener('change', function () {
-                P.guardarAjuste(nombre, desplegable.value);
+                P.guardarAjuste(nombre, desplegable.value).catch(fallo);
                 // El idioma cambia toda la página: se recarga ya traducida (js/idioma.js).
                 if (nombre === 'idioma') {
                     window.location.reload();
@@ -88,14 +106,16 @@
         }
         Notification.requestPermission().then(function (permiso) {
             if (permiso === 'granted') {
-                P.guardarAjuste('recordatorios', true);
+                P.guardarAjuste('recordatorios', true).catch(fallo);
                 actualizarSonido();
-                // Que js/tareas.js vuelva a programar los avisos.
-                window.dispatchEvent(new Event('memento:tareas'));
-                avisar('Guardado. Recibirás un aviso de cada tarea pendiente según el recordatorio que elijas en ella, mientras tengas Memento abierto.');
+                // Este navegador se apunta para recibir los avisos push (js/tareas.js).
+                if (window.MementoTareas) {
+                    window.MementoTareas.activarAvisos();
+                }
+                avisar('Guardado. Recibirás un aviso de cada tarea pendiente según el recordatorio que elijas en ella, aunque tengas Memento cerrado.');
             } else {
                 casilla.checked = false;
-                P.guardarAjuste('recordatorios', false);
+                P.guardarAjuste('recordatorios', false).catch(fallo);
                 actualizarSonido();
                 avisar('No se han activado: el navegador no tiene permiso para mostrar avisos. Puedes darlo en la configuración del sitio.');
             }
@@ -203,16 +223,26 @@
             '</p>';
     }
 
+    // Contraseña actual comprobada en el primer paso de "Cambiar contraseña";
+    // solo vive en memoria mientras dura el cambio.
+    let contrasenaActual = '';
+
     const VENTANAS = {
         nombre: function () {
             return crearVentana({
                 clave: 'nombre',
                 titulo: 'Cambiar nombre de usuario',
                 boton: 'Guardar',
-                campos: campo('nuevo-nombre', 'Nuevo nombre de usuario', 'type="text" autocomplete="username" maxlength="40"'),
+                campos: campo('nuevo-nombre', 'Nuevo nombre de usuario', 'type="text" autocomplete="username" maxlength="24" pattern="[\\p{L}\\p{N}_.]+"') +
+                    error('nuevo-nombre'),
+                // Si otra cuenta ya usa ese nombre, se dice debajo del campo.
                 alEnviar: function (formulario) {
-                    P.guardarUsuario({ nombre: formulario.elements['nuevo-nombre'].value.trim() });
-                    return 'Nombre de usuario guardado.';
+                    return P.cambiarDatos({ nombre: formulario.elements['nuevo-nombre'].value.trim() }).then(function () {
+                        return 'Nombre de usuario guardado.';
+                    }, function (fallo) {
+                        mostrarError(formulario, 'nuevo-nombre', fallo.message);
+                        return false;
+                    });
                 }
             });
         },
@@ -221,10 +251,15 @@
                 clave: 'correo',
                 titulo: 'Cambiar correo electrónico',
                 boton: 'Guardar',
-                campos: campo('nuevo-correo', 'Nuevo correo electrónico', 'type="email" autocomplete="email" pattern="[^\\s@]+@[^\\s@.]+(\\.[^\\s@.]+)+" title="Un correo completo, como nombre@gmail.com"'),
+                campos: campo('nuevo-correo', 'Nuevo correo electrónico', 'type="email" autocomplete="email" pattern="[^\\s@]+@[^\\s@.]+(\\.[^\\s@.]+)+" title="Un correo completo, como nombre@gmail.com"') +
+                    error('nuevo-correo'),
                 alEnviar: function (formulario) {
-                    P.guardarUsuario({ correo: formulario.elements['nuevo-correo'].value.trim() });
-                    return 'Correo electrónico guardado.';
+                    return P.cambiarDatos({ correo: formulario.elements['nuevo-correo'].value.trim() }).then(function () {
+                        return 'Correo electrónico guardado.';
+                    }, function (fallo) {
+                        mostrarError(formulario, 'nuevo-correo', fallo.message);
+                        return false;
+                    });
                 }
             });
         },
@@ -240,17 +275,19 @@
                     campo('contrasena-actual', 'Contraseña actual', 'type="password" autocomplete="current-password"') +
                     error('contrasena-actual'),
                 alEnviar: function (formulario, dialogo) {
-                    return P.comprobarContrasena(formulario.elements['contrasena-actual'].value).then(function (correcta) {
-                        if (correcta === null) {
-                            mostrarError(formulario, 'contrasena-actual', 'No hay ninguna contraseña guardada en este navegador. Crea una cuenta para poder cambiarla.');
-                            return false;
-                        }
+                    const actual = formulario.elements['contrasena-actual'].value;
+                    return P.comprobarContrasena(actual).then(function (correcta) {
                         if (!correcta) {
                             mostrarError(formulario, 'contrasena-actual', 'La contraseña es incorrecta.');
                             return false;
                         }
+                        // El servidor la vuelve a pedir al guardar la nueva.
+                        contrasenaActual = actual;
                         dialogo.close();
                         abrirVentana('contrasena-nueva');
+                        return false;
+                    }, function (fallo) {
+                        mostrarError(formulario, 'contrasena-actual', fallo.message);
                         return false;
                     });
                 }
@@ -264,10 +301,15 @@
                 campos:
                     campo('contrasena-nueva', 'Nueva contraseña', 'type="password" autocomplete="new-password" maxlength="50" aria-describedby="contrasena-nueva-ayuda"') +
                     '<p class="u-texto-secundario u-texto-pequeno" id="contrasena-nueva-ayuda">De 8 a 50 caracteres, con una mayúscula, una minúscula, un número y un carácter especial.</p>' +
-                    campo('contrasena-repetida', 'Confirma la nueva contraseña', 'type="password" autocomplete="new-password" maxlength="50"'),
+                    campo('contrasena-repetida', 'Confirma la nueva contraseña', 'type="password" autocomplete="new-password" maxlength="50"') +
+                    error('contrasena-repetida'),
                 alEnviar: function (formulario) {
-                    return P.guardarContrasena(formulario.elements['contrasena-nueva'].value).then(function () {
+                    return P.cambiarContrasena(contrasenaActual, formulario.elements['contrasena-nueva'].value).then(function () {
+                        contrasenaActual = '';
                         return 'Contraseña actualizada.';
+                    }, function (fallo) {
+                        mostrarError(formulario, 'contrasena-repetida', fallo.message);
+                        return false;
                     });
                 }
             });
@@ -290,11 +332,16 @@
                 boton: 'Eliminar cuenta',
                 peligro: true,
                 campos:
-                    '<p>Se borrarán tus datos guardados en este navegador: nombre, correo, contraseña, foto de perfil y ajustes. Esta acción no se puede deshacer.</p>',
-                alEnviar: function () {
-                    P.borrarTodo();
-                    window.location.href = 'index.html';
-                    return '';
+                    '<p>Se borrarán tu cuenta y todos tus datos: tareas, perfil, foto y ajustes. Esta acción no se puede deshacer.</p>' +
+                    '<p class="u-texto-error" id="eliminar-error" role="alert"></p>',
+                alEnviar: function (formulario) {
+                    return P.eliminarCuenta().then(function () {
+                        window.location.href = 'index.html';
+                        return false;
+                    }, function (fallo) {
+                        formulario.querySelector('#eliminar-error').textContent = fallo.message;
+                        return false;
+                    });
                 }
             });
             // Para evitar errores, el foco empieza en "Cancelar" y no en "Eliminar".

@@ -44,9 +44,9 @@
         'privacidad': {
             titulo: 'Política de privacidad',
             apartados: [
-                ['Qué datos guardamos', 'Tu nombre de usuario, tu correo electrónico y las tareas que creas.'],
+                ['Qué datos guardamos', 'Tu nombre de usuario, tu correo electrónico, tu país, tu fecha de nacimiento, tu foto de perfil, tus ajustes y las tareas que creas. Tu contraseña nunca se guarda: solo una huella cifrada para comprobarla.'],
                 ['Para qué los usamos', 'Solo para que puedas usar Memento: mostrarte tus tareas y enviarte los recordatorios. No los compartimos con nadie.'],
-                ['Datos en tu navegador', 'Tu foto de perfil y el modo claro u oscuro se guardan solo en tu navegador. Puedes borrarlos desde la configuración del navegador.'],
+                ['Datos en tu navegador', 'El modo claro u oscuro se guarda solo en tu navegador. Además, se guarda una copia de tus datos para que Memento cargue más rápido; se borra al cerrar sesión.'],
                 ['Tus derechos', 'Puedes consultar, corregir o eliminar tus datos cuando quieras desde tu perfil o escribiéndonos.']
             ]
         },
@@ -62,8 +62,8 @@
             titulo: 'Configuración de cookies',
             apartados: [
                 ['Sin cookies de seguimiento', 'Memento no usa cookies de publicidad ni de seguimiento.'],
-                ['Qué guardamos', 'Solo guardamos en tu navegador tus preferencias: el modo claro u oscuro y tu foto de perfil.'],
-                ['Cómo borrarlo', 'Puedes eliminar estos datos en cualquier momento desde la configuración de tu navegador.']
+                ['Cookie de sesión', 'Usamos una sola cookie, necesaria para mantener tu sesión iniciada. Se borra al cerrar sesión y no se puede leer desde otras webs.'],
+                ['Cómo borrarlo', 'Puedes borrar la cookie y los datos del navegador en cualquier momento desde su configuración. Si lo haces, tendrás que volver a iniciar sesión.']
             ]
         }
     };

@@ -259,38 +259,61 @@
         }
     });
 
-    // "Crear cuenta" (último paso): se guarda todo y se entra en la aplicación.
-    formulario.addEventListener('submit', function (evento) {
+    // "Crear cuenta" (último paso): se crea la cuenta en el servidor y se entra
+    // en la aplicación. Si el correo o el nombre ya los usa otra cuenta, se
+    // vuelve al paso de ese campo y se dice en él.
+    const PASO_DE_CAMPO = { correo: 0, pais: 1, nacimiento: 1, nombre: 2, contrasena: 2 };
+    const CAMPO = { correo: correo, pais: pais, nacimiento: dia, nombre: usuario, contrasena: contrasena };
+    const crearCuenta = formulario.querySelector('button[type="submit"]');
+
+    function errorGeneral(texto) {
+        let error = formulario.querySelector('.u-texto-error');
+        if (!error) {
+            error = document.createElement('p');
+            error.className = 'u-texto-error';
+            error.setAttribute('role', 'alert');
+            crearCuenta.before(error);
+        }
+        error.textContent = texto;
+    }
+
+    formulario.addEventListener('submit', async function (evento) {
         evento.preventDefault();
         if (!pasoValido(pasos[actual])) {
             return;
         }
-
-        const hoy = new Date();
-        P.guardarUsuario({
-            nombre: usuario.value.trim(),
+        crearCuenta.disabled = true; // Para no crearla dos veces mientras se envía.
+        const respuesta = await window.MementoApi.pedir('POST', '/api/registro', {
             correo: correo.value.trim(),
             pais: pais.value,
             nacimiento: anio.value + '-' + fechaTexto(mes.value) + '-' + fechaTexto(dia.value),
-            registro: hoy.getFullYear() + '-' + fechaTexto(hoy.getMonth() + 1) + '-' + fechaTexto(hoy.getDate())
+            nombre: usuario.value.trim(),
+            contrasena: contrasena.value,
+            zona: P.zonaHoraria(),
+            ajustes: { idioma: I.idioma }
         });
-        // Cuenta nueva en este navegador: empieza sin las tareas de otra anterior.
-        if (window.MementoTareas) {
-            window.MementoTareas.borrarTodas();
-        } else {
-            try {
-                localStorage.removeItem('memento-tareas');
-                localStorage.removeItem('memento-avisados');
-            } catch (error) {
-                // Nada que borrar.
-            }
-        }
-        P.guardarContrasena(contrasena.value).then(function () {
-            if (window.MementoSesion) {
-                window.MementoSesion.iniciar(usuario.value.trim());
-            }
+        crearCuenta.disabled = false;
+
+        if (respuesta.ok) {
+            P.guardarCopia(respuesta.datos);
             window.location.href = P.paginaInicial();
+            return;
+        }
+        const campo = CAMPO[respuesta.datos.campo];
+        if (!campo) {
+            errorGeneral(respuesta.datos.error);
+            return;
+        }
+        // El aviso se queda en el campo hasta que se escriba en él otra vez.
+        mostrarPaso(PASO_DE_CAMPO[respuesta.datos.campo], false);
+        campo.setCustomValidity(respuesta.datos.error);
+        campo.addEventListener('input', function limpiar() {
+            campo.setCustomValidity('');
+            campo.removeEventListener('input', limpiar);
+            campo.dispatchEvent(new Event('input', { bubbles: true }));
         });
+        actualizarBoton();
+        campo.reportValidity();
     });
 
     // --- Al cargar -------------------------------------------------------------

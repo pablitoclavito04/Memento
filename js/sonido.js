@@ -100,6 +100,11 @@
         // activarlo, suena una vez de muestra.
         cambiar: function (valor) {
             guardar(valor);
+            // También en la cuenta: el servidor lo usa para que los avisos push
+            // suenen o no con Memento cerrado.
+            if (window.MementoPreferencias) {
+                window.MementoPreferencias.guardarAjuste('sonido', valor).catch(function () {});
+            }
             actualizarBotones();
             if (valor) {
                 sonar();

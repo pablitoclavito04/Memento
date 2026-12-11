@@ -1,6 +1,6 @@
-// Página de Perfil. Todo sale de lo guardado en este navegador:
-// - Foto: "Cambiar foto" la recorta, la reduce y la guarda (localStorage);
-//   "Quitar foto" la borra. Sin foto, el cuadro muestra la inicial del nombre
+// Página de Perfil. Todo sale de tu cuenta (servidor, con una copia en el navegador):
+// - Foto: "Cambiar foto" la recorta, la reduce y la guarda en la cuenta
+//   (servidor); "Quitar foto" la borra. Sin foto, el cuadro muestra la inicial del nombre
 //   (o el icono, si no hay nombre).
 // - Datos personales: nombre y correo, solo para ver (se cambian en Ajustes).
 // - Información de la cuenta: fecha de registro, país, fecha de nacimiento,
@@ -80,31 +80,31 @@
         imagen.onload = function () {
             const foto = reducir(imagen);
             URL.revokeObjectURL(urlTemporal);
-            try {
-                localStorage.setItem(CLAVE, foto);
-                pintarAvatar();
-            } catch (error) {
-                // Si no se puede guardar, la foto se ve solo hasta recargar.
-                const vista = document.createElement('img');
-                vista.src = foto;
-                vista.alt = 'Tu foto de perfil';
-                avatar.replaceChildren(vista);
-            }
             campo.value = ''; // Para poder volver a elegir la misma imagen.
+            // Se guarda en la cuenta (servidor); si falla, se dice y no cambia.
+            P.guardarFoto(foto).then(pintarAvatar, function (error) {
+                avisar(error.message);
+            });
         };
         imagen.src = urlTemporal;
     });
 
     if (quitar) {
         quitar.addEventListener('click', function () {
-            try {
-                localStorage.removeItem(CLAVE);
-            } catch (error) {
-                // Nada que borrar.
-            }
-            pintarAvatar();
-            campo.focus(); // El botón desaparece: el foco pasa a "Cambiar foto".
+            P.quitarFoto().then(function () {
+                pintarAvatar();
+                campo.focus(); // El botón desaparece: el foco pasa a "Cambiar foto".
+            }, function (error) {
+                avisar(error.message);
+            });
         });
+    }
+
+    function avisar(texto) {
+        const estado = document.querySelector('[data-estado-perfil]');
+        if (estado) {
+            estado.textContent = texto;
+        }
     }
 
     // --- Datos personales e información de la cuenta ------------------------
@@ -160,7 +160,7 @@
         }
     }
 
-    document.addEventListener('DOMContentLoaded', function () {
+    function pintarTodo() {
         const usuario = P.leerUsuario();
         rellenarCampos();
         pintarFecha('registro', usuario.registro);
@@ -172,5 +172,10 @@
         escribir('[data-dato-cuenta="idioma"]', IDIOMAS[P.leerAjustes().idioma], 'Español');
         escribir('[data-dato-cuenta="zona"]', zonaHoraria(), 'Sin datos');
         pintarAvatar();
-    });
+    }
+
+    // Se pinta con la copia del navegador y otra vez cuando llegan los datos
+    // al día del servidor (js/preferencias.js).
+    document.addEventListener('DOMContentLoaded', pintarTodo);
+    window.addEventListener('memento:usuario', pintarTodo);
 })();

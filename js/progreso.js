@@ -68,7 +68,11 @@
 
     window.addEventListener('memento:tareas', pintarProgreso);
 
+    window.addEventListener('memento:usuario', pintarSaludo);
+
     pintarSaludo();
     pintarFecha();
-    pintarProgreso();
+    if (T) {
+        T.listo.then(pintarProgreso);
+    }
 })();

@@ -1,21 +1,21 @@
-// Preferencias de Memento guardadas en el navegador (localStorage), y lo que
-// hacen en cada página. No hay servidor: todo vive en este navegador.
+// Datos de la cuenta y ajustes de Memento. Se guardan en el servidor
+// (/api/yo); en el navegador queda una copia ("memento-usuario",
+// "memento-ajustes", "memento-foto-perfil") para leerlos al momento, sin
+// esperar, y para que el idioma y el tema se apliquen antes de pintar la página.
 //
-// - Ajustes ("memento-ajustes"): los interruptores y desplegables de Ajustes.
-// - Usuario ("memento-usuario"): nombre y correo (Ajustes, Perfil y Registro).
-// - Contraseña ("memento-contrasena"): nunca la contraseña en sí, sino una
-//   huella (PBKDF2 con sal) que permite comprobarla sin poder recuperarla.
-//
-// Al iniciar sesión comprueba la contraseña, inicia la sesión (js/sesion.js)
-// y lleva a la "Vista por defecto". Las tareas y sus recordatorios están en
-// js/tareas.js. Ajustes, Perfil y Registro usan window.MementoPreferencias.
+// - Cada página de la aplicación pide sus datos al servidor al cargar y
+//   actualiza la copia (por si cambiaron desde otro equipo).
+// - Cada cambio se envía al servidor y se guarda también en la copia.
+// - Inicio de sesión: comprueba el nombre y la contraseña en el servidor y
+//   lleva a la "Vista por defecto". (El registro está en js/registro.js.)
+// Ajustes, Perfil, Registro y las tablas usan window.MementoPreferencias.
 (function () {
     // Traducción (js/idioma.js): si no está cargado, el texto se queda en español.
     const I = window.MementoIdioma || { idioma: 'es', locale: 'es-ES', t: function (texto) { return texto; }, formato: function (p, v) { return p.replace(/\{(\d)\}/g, function (h, i) { return v[Number(i)]; }); } };
+    const API = window.MementoApi;
     const CLAVE_AJUSTES = 'memento-ajustes';
     const CLAVE_USUARIO = 'memento-usuario';
-    const CLAVE_CONTRASENA = 'memento-contrasena';
-    const ITERACIONES = 210000; // Las que recomienda OWASP para PBKDF2 con SHA-256.
+    const CLAVE_FOTO = 'memento-foto-perfil';
 
     // Valores de fábrica: los mismos que vienen marcados en ajustes.html.
     const AJUSTES_INICIALES = {
@@ -51,47 +51,125 @@
     function guardarJSON(clave, valor) {
         try {
             localStorage.setItem(clave, JSON.stringify(valor));
-            return true;
         } catch (error) {
-            return false; // Sin acceso a localStorage (modo privado, por ejemplo).
+            // Sin localStorage la copia no se guarda; el servidor sí.
         }
     }
 
+    function zonaHoraria() {
+        try {
+            return Intl.DateTimeFormat().resolvedOptions().timeZone;
+        } catch (error) {
+            return 'Europe/Madrid';
+        }
+    }
+
+    // Guarda en la copia del navegador lo que devuelve el servidor
+    // ({ usuario, ajustes }). La foto va aparte: es lo que más ocupa.
+    function guardarCopia(datos) {
+        if (!datos || !datos.usuario) {
+            return;
+        }
+        const usuario = Object.assign({}, datos.usuario);
+        const foto = usuario.foto;
+        delete usuario.foto;
+        guardarJSON(CLAVE_USUARIO, usuario);
+        guardarJSON(CLAVE_AJUSTES, Object.assign({}, AJUSTES_INICIALES, datos.ajustes || {}));
+        try {
+            if (foto) {
+                localStorage.setItem(CLAVE_FOTO, foto);
+            } else {
+                localStorage.removeItem(CLAVE_FOTO);
+            }
+            // La campana (js/sonido.js) lee su propia clave.
+            localStorage.setItem('memento-sonido', (datos.ajustes || {}).sonido === false ? 'desactivado' : 'activado');
+        } catch (error) {
+            // Sin localStorage no hay copia.
+        }
+    }
+
+    // Borra la copia del navegador. Al cerrar sesión se conservan el tema y el
+    // idioma (la página de bienvenida sigue en el idioma elegido); al
+    // eliminar la cuenta se borra todo.
+    function borrarCopia(todo) {
+        const idioma = leerJSON(CLAVE_AJUSTES).idioma || 'es';
+        try {
+            Object.keys(localStorage).forEach(function (clave) {
+                if (clave.indexOf('memento-') === 0 && (todo || clave !== 'memento-tema')) {
+                    localStorage.removeItem(clave);
+                }
+            });
+        } catch (error) {
+            // Nada que borrar.
+        }
+        if (!todo) {
+            guardarJSON(CLAVE_AJUSTES, { idioma: idioma });
+        }
+    }
+
+    function comprobar(respuesta) {
+        if (!respuesta.ok) {
+            const error = new Error(respuesta.datos.error || 'Error');
+            error.campo = respuesta.datos.campo;
+            throw error;
+        }
+        return respuesta.datos;
+    }
+
     const MementoPreferencias = {
+        zonaHoraria: zonaHoraria,
+        guardarCopia: guardarCopia,
+        borrarCopia: borrarCopia,
         leerAjustes: function () {
             return Object.assign({}, AJUSTES_INICIALES, leerJSON(CLAVE_AJUSTES));
         },
+        // Guarda un ajuste: al momento en la copia y, después, en el servidor.
         guardarAjuste: function (nombre, valor) {
             const ajustes = MementoPreferencias.leerAjustes();
             ajustes[nombre] = valor;
-            return guardarJSON(CLAVE_AJUSTES, ajustes);
+            guardarJSON(CLAVE_AJUSTES, ajustes);
+            const cambio = {};
+            cambio[nombre] = valor;
+            return API.pedir('PUT', '/api/yo/ajustes', cambio).then(comprobar);
         },
         leerUsuario: function () {
             return Object.assign({ nombre: '', correo: '' }, leerJSON(CLAVE_USUARIO));
         },
-        guardarUsuario: function (cambios) {
-            return guardarJSON(CLAVE_USUARIO, Object.assign(MementoPreferencias.leerUsuario(), cambios));
+        // Cambia el nombre o el correo en el servidor ({ nombre } o { correo }).
+        // Si ya lo usa otra cuenta, la promesa se rechaza con el mensaje.
+        cambiarDatos: async function (cambios) {
+            guardarCopia(comprobar(await API.pedir('PATCH', '/api/yo', cambios)));
+        },
+        guardarFoto: async function (foto) {
+            comprobar(await API.pedir('PUT', '/api/yo/foto', { foto: foto }));
+            try {
+                localStorage.setItem(CLAVE_FOTO, foto);
+            } catch (error) {
+                // Sin copia: la foto sigue en el servidor.
+            }
+        },
+        quitarFoto: async function () {
+            comprobar(await API.pedir('DELETE', '/api/yo/foto'));
+            try {
+                localStorage.removeItem(CLAVE_FOTO);
+            } catch (error) {
+                // Nada que borrar.
+            }
         },
         paginaInicial: function () {
             return PAGINAS_VISTA[MementoPreferencias.leerAjustes().vista] || PAGINAS_VISTA.hoy;
         },
-        // Guarda la huella de una contraseña nueva (en el registro o al cambiarla).
-        guardarContrasena: function (contrasena) {
-            const sal = crypto.getRandomValues(new Uint8Array(16));
-            return huella(contrasena, sal).then(function (resultado) {
-                return guardarJSON(CLAVE_CONTRASENA, { sal: aTexto(sal), huella: resultado });
-            });
+        // Comprueba la contraseña actual en el servidor: true o false.
+        comprobarContrasena: async function (contrasena) {
+            return comprobar(await API.pedir('POST', '/api/yo/contrasena/comprobar', { contrasena: contrasena })).correcta === true;
         },
-        // Comprueba una contraseña: true si es la guardada, false si no, y
-        // null si en este navegador todavía no hay ninguna (nadie se ha registrado).
-        comprobarContrasena: function (contrasena) {
-            const guardada = leerJSON(CLAVE_CONTRASENA);
-            if (!guardada.sal || !guardada.huella) {
-                return Promise.resolve(null);
-            }
-            return huella(contrasena, deTexto(guardada.sal)).then(function (resultado) {
-                return resultado === guardada.huella;
-            });
+        cambiarContrasena: async function (actual, nueva) {
+            comprobar(await API.pedir('PUT', '/api/yo/contrasena', { actual: actual, nueva: nueva }));
+        },
+        // Elimina la cuenta y todos sus datos en el servidor, y la copia.
+        eliminarCuenta: async function () {
+            comprobar(await API.pedir('DELETE', '/api/yo'));
+            borrarCopia(true);
         },
         // Requisitos de una contraseña nueva (registro y Ajustes). Devuelve
         // cada requisito con "cumplido" true o false.
@@ -112,54 +190,38 @@
                 const texto = I.t(requisito.texto);
                 return texto.charAt(0).toLowerCase() + texto.slice(1);
             }).join(', ')]);
-        },
-        // Borra todo lo que Memento guarda en este navegador (ajustes, usuario,
-        // foto de perfil, tema...): todas las claves que empiezan por "memento-".
-        borrarTodo: function () {
-            try {
-                Object.keys(localStorage).forEach(function (clave) {
-                    if (clave.indexOf('memento-') === 0) {
-                        localStorage.removeItem(clave);
-                    }
-                });
-            } catch (error) {
-                // Nada que borrar si no hay acceso a localStorage.
-            }
         }
     };
 
-    // --- Huella de la contraseña ----------------------------------------
-    // PBKDF2 del propio navegador (Web Crypto): de la huella no se puede sacar
-    // la contraseña, y la sal hace que dos contraseñas iguales den huellas distintas.
+    window.MementoPreferencias = MementoPreferencias;
 
-    function aTexto(bytes) {
-        return btoa(String.fromCharCode.apply(null, new Uint8Array(bytes)));
-    }
+    // --- Al cargar una página de la aplicación: datos al día ----------------------
+    // Si desde otro equipo se cambió el idioma, se recarga ya traducida.
 
-    function deTexto(texto) {
-        return Uint8Array.from(atob(texto), function (letra) {
-            return letra.charCodeAt(0);
+    if (document.documentElement.dataset.pagina === 'privada') {
+        const idiomaAntes = MementoPreferencias.leerAjustes().idioma;
+        API.pedir('GET', '/api/yo').then(function (respuesta) {
+            if (!respuesta.ok) {
+                return;
+            }
+            guardarCopia(respuesta.datos);
+            if (MementoPreferencias.leerAjustes().idioma !== idiomaAntes) {
+                window.location.reload();
+                return;
+            }
+            // La zona horaria del equipo, para que los avisos lleguen a su hora.
+            if (respuesta.datos.usuario.zona !== zonaHoraria()) {
+                API.pedir('PATCH', '/api/yo', { zona: zonaHoraria() }).then(function (cambio) {
+                    if (cambio.ok) {
+                        guardarCopia(cambio.datos);
+                    }
+                });
+            }
+            window.dispatchEvent(new Event('memento:usuario'));
         });
     }
 
-    function huella(contrasena, sal) {
-        return crypto.subtle.importKey('raw', new TextEncoder().encode(contrasena), 'PBKDF2', false, ['deriveBits'])
-            .then(function (clave) {
-                return crypto.subtle.deriveBits(
-                    { name: 'PBKDF2', hash: 'SHA-256', salt: sal, iterations: ITERACIONES },
-                    clave,
-                    256
-                );
-            })
-            .then(aTexto);
-    }
-
-    window.MementoPreferencias = MementoPreferencias;
-
     // --- Inicio de sesión ---------------------------------------------------
-    // Comprueba el nombre y la contraseña con lo guardado y, si son
-    // incorrectos, lo dice en rojo encima del botón. Después de entrar, lleva
-    // a la vista por defecto elegida en Ajustes. (El registro está en js/registro.js.)
 
     // Mensaje de error en rojo, justo encima del botón del formulario. Con
     // role="alert", el lector de pantalla lo lee en cuanto aparece.
@@ -181,27 +243,27 @@
         }
         const usuario = formulario.querySelector('#usuario');
         const contrasena = formulario.querySelector('#contrasena');
+        const boton = formulario.querySelector('button[type="submit"]');
 
-        formulario.addEventListener('submit', function (evento) {
+        formulario.addEventListener('submit', async function (evento) {
             evento.preventDefault();
-            MementoPreferencias.comprobarContrasena(contrasena.value).then(function (correcta) {
-                if (correcta === null) {
-                    mostrarError(formulario, I.t('No hay ninguna cuenta en este navegador. Crea una cuenta para empezar.'));
-                } else if (!correcta || usuario.value.trim() !== MementoPreferencias.leerUsuario().nombre) {
-                    mostrarError(formulario, I.t('El nombre de usuario o la contraseña son incorrectos.'));
-                    contrasena.value = '';
-                    contrasena.focus();
-                } else {
-                    if (window.MementoSesion) {
-                        window.MementoSesion.iniciar(usuario.value.trim());
-                    }
-                    window.location.href = MementoPreferencias.paginaInicial();
-                }
+            boton.disabled = true; // Para no enviarlo dos veces mientras se comprueba.
+            const respuesta = await API.pedir('POST', '/api/sesion', {
+                nombre: usuario.value.trim(),
+                contrasena: contrasena.value,
+                zona: zonaHoraria()
             });
+            boton.disabled = false;
+            if (!respuesta.ok) {
+                mostrarError(formulario, respuesta.datos.error);
+                contrasena.value = '';
+                contrasena.focus();
+                return;
+            }
+            guardarCopia(respuesta.datos);
+            window.location.href = MementoPreferencias.paginaInicial();
         });
     }
 
-    document.addEventListener('DOMContentLoaded', function () {
-        prepararInicioSesion();
-    });
+    document.addEventListener('DOMContentLoaded', prepararInicioSesion);
 })();

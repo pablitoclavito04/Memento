@@ -27,6 +27,23 @@ El proyecto se desarrollará utilizando el stack MERN:
 
 También se utilizarán herramientas de desarrollo y control de versiones, como Git y GitHub.
 
+## Cómo arrancarlo:
+
+Hace falta **Node.js 20.6 o posterior** y **MongoDB** (en el propio equipo, o una base de datos en la nube como MongoDB Atlas).
+
+```bash
+npm install
+npm start
+```
+
+Después, abre **http://localhost:3000** en el navegador. Las páginas ya no funcionan abriendo los archivos `.html` directamente: necesitan el servidor para guardar las cuentas y las tareas.
+
+- `npm run dev`: igual que `npm start`, pero el servidor se reinicia solo al cambiar su código.
+- `npm run sass`: compila los estilos (`scss/` → `css/main.css`).
+- Por defecto se conecta al MongoDB del equipo (`mongodb://127.0.0.1:27017/memento`); para otro, pon `MONGODB_URI` en `.env`. Las colecciones se crean solas.
+- Las claves de las notificaciones push se crean solas en `servidor/datos/` (no se suben al repositorio).
+- Opciones (puerto, correo para el resumen diario, producción con HTTPS…): copia `.env.example` como `.env` y rellénalo.
+
 ## Diseño:
 
 La interfaz de Memento se diseñará teniendo en cuenta la facilidad de uso, la claridad de la información y la adaptación a diferentes tamaños de pantalla.

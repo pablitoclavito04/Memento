@@ -1,4 +1,4 @@
-// Tablas de tareas, pintadas con las tareas guardadas (js/tareas.js):
+// Tablas de tareas, pintadas con las tareas de tu cuenta (js/tareas.js):
 // - Hoy (<table data-lista="hoy">): las tareas que tocan hoy.
 // - Mis tareas (<table data-lista="todas">): todas, cada una con su próximo
 //   día (las que se repiten) o su fecha. Con búsqueda y páginas.
@@ -207,7 +207,10 @@
         }
         const tr = casilla.closest('.fila-tarea');
         marcando = true;
-        T.marcar(tr.dataset.id, tr.dataset.fecha, casilla.checked);
+        // Si el servidor no lo guarda, se deshace (js/tareas.js) y se repinta.
+        T.marcar(tr.dataset.id, tr.dataset.fecha, casilla.checked).catch(function () {
+            pintar();
+        });
         marcando = false;
         tr.querySelector('.etiqueta-estado').replaceWith(etiquetaEstado(casilla.checked));
     });
@@ -256,5 +259,6 @@
         }
     });
 
-    pintar();
+    // Las tareas llegan del servidor: se pinta en cuanto están.
+    T.listo.then(pintar);
 })();

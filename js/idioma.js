@@ -370,6 +370,33 @@
         'Qué guardamos': 'What we keep',
         'Solo guardamos en tu navegador tus preferencias: el modo claro u oscuro y tu foto de perfil.': 'We only keep your preferences in your browser: light or dark mode and your profile photo.',
         'Cómo borrarlo': 'How to delete it',
+        'Tu nombre de usuario, tu correo electrónico, tu país, tu fecha de nacimiento, tu foto de perfil, tus ajustes y las tareas que creas. Tu contraseña nunca se guarda: solo una huella cifrada para comprobarla.': 'Your username, email, country, date of birth, profile photo, settings and the tasks you create. Your password is never stored: only an encrypted fingerprint to check it.',
+        'El modo claro u oscuro se guarda solo en tu navegador. Además, se guarda una copia de tus datos para que Memento cargue más rápido; se borra al cerrar sesión.': 'Light or dark mode is saved only in your browser. A copy of your data is also kept there so Memento loads faster; it’s deleted when you log out.',
+        'Cookie de sesión': 'Session cookie',
+        'Usamos una sola cookie, necesaria para mantener tu sesión iniciada. Se borra al cerrar sesión y no se puede leer desde otras webs.': 'We use a single cookie, needed to keep you logged in. It’s deleted when you log out and can’t be read by other websites.',
+        'Puedes borrar la cookie y los datos del navegador en cualquier momento desde su configuración. Si lo haces, tendrás que volver a iniciar sesión.': 'You can delete the cookie and the browser data at any time from its settings. If you do, you’ll need to log in again.',
+
+        // --- Mensajes del servidor y de la conexión ---
+        'No se puede conectar con el servidor. Comprueba tu conexión y vuelve a probar.': 'Can’t connect to the server. Check your connection and try again.',
+        'Algo ha fallado en el servidor. Vuelve a probar.': 'Something went wrong on the server. Please try again.',
+        'Tienes que iniciar sesión.': 'You need to log in.',
+        'Demasiados intentos. Espera unos minutos y vuelve a probar.': 'Too many attempts. Wait a few minutes and try again.',
+        'Ya hay una cuenta con ese correo electrónico.': 'There’s already an account with that email.',
+        'Ese nombre de usuario ya está en uso.': 'That username is already taken.',
+        'El nombre de usuario solo puede tener letras, números, guiones bajos y puntos, y como mucho 24 caracteres.': 'The username can only have letters, numbers, underscores and dots, and 24 characters max.',
+        'La contraseña tiene que tener de 8 a 50 caracteres, una mayúscula, una minúscula, un número y un carácter especial.': 'The password must have 8 to 50 characters, an uppercase letter, a lowercase letter, a number and a special character.',
+        'Elige un país o región.': 'Choose a country or region.',
+        'Esa fecha de nacimiento no existe.': 'That date of birth doesn’t exist.',
+        'El nombre de la tarea tiene que tener entre 1 y 80 caracteres.': 'The task name must be between 1 and 80 characters.',
+        'La descripción puede tener como mucho 500 caracteres.': 'The description can be 500 characters max.',
+        'Elige una fecha válida.': 'Choose a valid date.',
+        'Elige una hora válida.': 'Choose a valid time.',
+        'La foto tiene que ser una imagen.': 'The photo must be an image.',
+        'La foto es demasiado grande.': 'The photo is too large.',
+        'Guardado. Recibirás cada mañana un correo con tus tareas del día.': 'Saved. Every morning you’ll get an email with your tasks for the day.',
+        'Guardado. Este servidor todavía no tiene correo configurado, así que por ahora no se envía ninguno.': 'Saved. This server doesn’t have email set up yet, so no emails are sent for now.',
+        'Guardado. Recibirás un aviso de cada tarea pendiente según el recordatorio que elijas en ella, aunque tengas Memento cerrado.': 'Saved. You’ll get an alert for each pending task according to the reminder you choose for it, even with Memento closed.',
+        'Se borrarán tu cuenta y todos tus datos: tareas, perfil, foto y ajustes. Esta acción no se puede deshacer.': 'Your account and all your data will be deleted: tasks, profile, photo and settings. This can’t be undone.',
         'Puedes eliminar estos datos en cualquier momento desde la configuración de tu navegador.': 'You can delete this data at any time from your browser settings.'
     };
 
