@@ -78,7 +78,16 @@ function crearLimite(maximo, ventana) {
     };
 }
 
+// Compara dos textos secretos (como la clave del despertador) tardando lo
+// mismo aunque difieran: así nadie puede adivinarlos midiendo el tiempo.
+function mismoSecreto(a, b) {
+    const x = crypto.createHash('sha256').update(String(a)).digest();
+    const y = crypto.createHash('sha256').update(String(b)).digest();
+    return crypto.timingSafeEqual(x, y);
+}
+
 module.exports = {
+    mismoSecreto,
     huellaContrasena,
     comprobarContrasena,
     HUELLA_FALSA,

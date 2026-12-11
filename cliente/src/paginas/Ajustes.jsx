@@ -16,6 +16,15 @@ import { guardarSonido } from '../lib/sonido.js';
 import { PATRON_CORREO, PATRON_NOMBRE, errorContrasena } from '../lib/validacion.js';
 import Dialogo from '../componentes/Dialogo.jsx';
 
+// En el iPhone y el iPad, los avisos solo existen si Memento está añadido a la
+// pantalla de inicio y se abre desde ahí (lo pide Apple). Los iPad nuevos se
+// presentan como un Mac, pero con pantalla táctil.
+function iPhoneSinInstalar() {
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    return ios && !window.matchMedia('(display-mode: standalone)').matches;
+}
+
 // --- Filas de la página ----------------------------------------------------------
 
 // Una fila: icono y nombre a la izquierda; explicación y control a la derecha.
@@ -338,7 +347,9 @@ export default function Ajustes() {
             return;
         }
         if (!('Notification' in window)) {
-            setEstado('Este navegador no permite mostrar avisos, así que no se pueden activar los recordatorios.');
+            setEstado(iPhoneSinInstalar()
+                ? 'En el iPhone y el iPad, los recordatorios solo funcionan si añades Memento a la pantalla de inicio: pulsa Compartir, luego «Añadir a pantalla de inicio», y abre Memento desde ese icono.'
+                : 'Este navegador no permite mostrar avisos, así que no se pueden activar los recordatorios.');
             return;
         }
         const permiso = await Notification.requestPermission();

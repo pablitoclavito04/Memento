@@ -148,7 +148,8 @@ app.get(RUTAS_PRIVADAS, function (req, res) {
     enviarReact(res);
 });
 
-// Memento no tiene icono de pestaña: se responde "sin contenido" en lugar de un error.
+// El icono de la pestaña lo indica la página (/img/icono-192.png). Si un
+// navegador lo pide aquí por su cuenta, se responde "sin contenido" en lugar de un error.
 app.get('/favicon.ico', function (req, res) {
     res.status(204).end();
 });
@@ -158,6 +159,25 @@ app.get('/favicon.ico', function (req, res) {
 // node_modules/ ni .git/.
 app.use(express.static(DIST, { index: false, maxAge: PRODUCCION ? '1h' : 0 }));
 app.use(express.static(PUBLICO, { index: false, maxAge: PRODUCCION ? '1h' : 0 }));
+
+// --- Despertador de los avisos ---------------------------------------------------
+// Un servicio externo (como cron-job.org) llama aquí cada minuto con la
+// cabecera "Authorization: Bearer <AVISOS_CLAVE>". Así el servidor no se duerme
+// en un alojamiento gratuito y los recordatorios salen a su hora. Va antes de
+// la comprobación CSRF porque no viene de la página ni envía JSON. Sin
+// AVISOS_CLAVE, la dirección no existe.
+app.post('/api/avisos/revisar', async function (req, res) {
+    const clave = process.env.AVISOS_CLAVE;
+    if (!clave) {
+        return res.status(404).json({ error: 'No existe.' });
+    }
+    const enviada = (req.get('authorization') || '').replace(/^Bearer\s+/i, '');
+    if (!seguridad.mismoSecreto(enviada, clave)) {
+        return res.status(401).json({ error: 'Clave incorrecta.' });
+    }
+    await avisos.revisarSinRepetir();
+    res.json({ ok: true });
+});
 
 // --- API: comprobaciones comunes ---------------------------------------------------
 

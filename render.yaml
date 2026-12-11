@@ -1,0 +1,40 @@
+# Despliegue en Render (Blueprint). En Render: New → Blueprint → este
+# repositorio. Crea el servicio web de Memento con esta configuración; solo
+# pide a mano las variables marcadas con "sync: false" (son secretas y no se
+# suben al repositorio).
+services:
+  - type: web
+    name: memento
+    runtime: node
+    plan: free
+    region: frankfurt # Cerca de la base de datos de MongoDB Atlas (París).
+    # Vite y Sass son dependencias de desarrollo: con NODE_ENV=production npm
+    # no las instalaría y la compilación de React fallaría. --include=dev lo evita.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/estado
+    autoDeploy: true # Cada commit subido a GitHub se publica solo.
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production # La cookie de sesión solo viaja por HTTPS.
+      - key: DETRAS_DE_PROXY
+        value: "1" # Render pone un proxy delante: así se sabe que es HTTPS.
+      # Dirección de MongoDB Atlas, con la contraseña y /memento al final.
+      - key: MONGODB_URI
+        sync: false
+      # Claves de las notificaciones push (npx web-push generate-vapid-keys).
+      # Tienen que ser siempre las mismas: si cambian, los navegadores
+      # apuntados dejan de recibir avisos.
+      - key: VAPID_PUBLICA
+        sync: false
+      - key: VAPID_PRIVADA
+        sync: false
+      - key: VAPID_CONTACTO
+        value: mailto:contactomemento@gmail.com
+      # Clave del despertador (cron-job.org la envía en la cabecera
+      # Authorization). Render la inventa al crear el servicio; se copia de
+      # su pestaña Environment.
+      - key: AVISOS_CLAVE
+        generateValue: true

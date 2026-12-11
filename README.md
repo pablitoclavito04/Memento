@@ -60,6 +60,16 @@ npm start
 - Las claves de las notificaciones push se crean solas en `servidor/datos/` (no se suben al repositorio).
 - Opciones (puerto, correo para el resumen diario, producción con HTTPS…): copia `.env.example` como `.env` y rellénalo.
 
+## Despliegue:
+
+Memento está preparado para publicarse gratis con tres servicios:
+
+- **[Render](https://render.com)** (plan gratuito): ejecuta el servidor. El archivo [`render.yaml`](render.yaml) tiene toda la configuración: en Render, *New → Blueprint* y elegir este repositorio. Pide a mano las variables secretas: `MONGODB_URI`, `VAPID_PUBLICA` y `VAPID_PRIVADA`. Cada commit subido a GitHub se publica solo.
+- **[MongoDB Atlas](https://www.mongodb.com/cloud/atlas)** (plan gratuito): la base de datos. Su dirección va en `MONGODB_URI`, con `/memento` al final para el nombre de la base de datos.
+- **[cron-job.org](https://cron-job.org)**: el plan gratuito de Render duerme el servidor si nadie lo visita en 15 minutos, y dormido no enviaría los recordatorios. Por eso cron-job.org llama cada minuto a `POST /api/avisos/revisar` con la cabecera `Authorization: Bearer <AVISOS_CLAVE>` (la clave la genera Render). Así el servidor no se duerme y revisa los avisos.
+
+Las notificaciones push necesitan HTTPS (Render lo da solo) y unas claves fijas (`npx web-push generate-vapid-keys`). En el iPhone y el iPad, además, Memento tiene que estar añadido a la pantalla de inicio.
+
 ## Estructura:
 
 ```

@@ -282,6 +282,7 @@ const EN = {
     'Guardado. Los recordatorios llegarán sin sonido.': 'Saved. Reminders will arrive without sound.',
     'Activa los recordatorios para poder usar el sonido.': 'Turn on reminders to use the sound.',
     'Este navegador no permite mostrar avisos, así que no se pueden activar los recordatorios.': 'This browser can’t show alerts, so reminders can’t be turned on.',
+    'En el iPhone y el iPad, los recordatorios solo funcionan si añades Memento a la pantalla de inicio: pulsa Compartir, luego «Añadir a pantalla de inicio», y abre Memento desde ese icono.': 'On iPhone and iPad, reminders only work if you add Memento to your Home Screen: tap Share, then “Add to Home Screen”, and open Memento from that icon.',
     'Guardado. Recibirás un aviso 10 minutos antes de cada tarea pendiente, mientras tengas Memento abierto.': 'Saved. You’ll get an alert 10 minutes before each pending task, while Memento is open.',
     'No se han activado: el navegador no tiene permiso para mostrar avisos. Puedes darlo en la configuración del sitio.': 'Not turned on: the browser doesn’t have permission to show alerts. You can allow it in the site settings.',
     'Guardar': 'Save',

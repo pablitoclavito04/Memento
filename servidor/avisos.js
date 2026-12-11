@@ -1,4 +1,6 @@
-// Avisos que el servidor envía solo, cada minuto:
+// Avisos que el servidor envía solo, cada minuto (y cada vez que llama el
+// despertador externo, POST /api/avisos/revisar, para que en un alojamiento
+// gratuito que se duerme el servidor siga despierto y revisando):
 // - Recordatorios de tareas como notificaciones push, que llegan aunque
 //   Memento esté cerrado (mientras el navegador esté abierto o en segundo plano).
 // - Resumen de las tareas del día por correo, a las 8:00 de cada usuario, si
@@ -165,9 +167,23 @@ async function revisar() {
     // Los avisos de hace más de una semana los borra MongoDB solo (índice TTL).
 }
 
+// Si ya hay una revisión en marcha (por ejemplo, la del minuto y la del
+// despertador a la vez), se espera a esa en lugar de empezar otra. De todas
+// formas, ningún aviso se envía dos veces (apuntarEnviado).
+let enCurso = null;
+
+function revisarSinRepetir() {
+    if (!enCurso) {
+        enCurso = revisar().finally(function () {
+            enCurso = null;
+        });
+    }
+    return enCurso;
+}
+
 function empezar() {
     const ejecutar = function () {
-        revisar().catch(function (error) {
+        revisarSinRepetir().catch(function (error) {
             console.error('Error al revisar los avisos:', error);
         });
     };
@@ -175,4 +191,4 @@ function empezar() {
     return setInterval(ejecutar, 60 * 1000);
 }
 
-module.exports = { empezar, revisar, clavePublica: VAPID.publicKey, enviarPush };
+module.exports = { empezar, revisar, revisarSinRepetir, clavePublica: VAPID.publicKey, enviarPush };

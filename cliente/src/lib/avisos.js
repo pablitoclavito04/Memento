@@ -15,7 +15,8 @@ function claveEnBytes(base64) {
 }
 
 export async function activarAvisos(recordatoriosActivos) {
-    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !window.isSecureContext) {
+    // Navegador sin avisos (o un iPhone sin Memento en la pantalla de inicio): nada que hacer.
+    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window) || !window.isSecureContext) {
         return false;
     }
     if (Notification.permission !== 'granted' || !recordatoriosActivos) {
