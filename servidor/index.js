@@ -108,13 +108,11 @@ async function iniciarSesion(res, usuarioId) {
 
 // --- Páginas ---------------------------------------------------------------------
 // La aplicación React es una sola página: el servidor envía siempre
-// cliente/dist/index.html y React pinta la ruta que toque. Perfil y Ajustes
-// aún son los *.html de siempre, hasta pasarlos a React.
+// cliente/dist/index.html y React pinta la ruta que toque.
 
-const PRIVADAS = ['perfil.html', 'ajustes.html'];
 const RUTAS_PUBLICAS = ['/'];
 const RUTAS_ACCESO = ['/iniciar-sesion', '/registro'];
-const RUTAS_PRIVADAS = ['/hoy', '/mis-tareas', '/tareas/nueva', '/tareas/:id/editar'];
+const RUTAS_PRIVADAS = ['/hoy', '/mis-tareas', '/tareas/nueva', '/tareas/:id/editar', '/perfil', '/ajustes'];
 // Direcciones antiguas de las páginas que ya están en React.
 const ANTIGUAS = {
     '/index.html': '/',
@@ -123,7 +121,9 @@ const ANTIGUAS = {
     '/pagina-princiapl.html': '/hoy',
     '/mis-tareas.html': '/mis-tareas',
     '/pagina-nueva-tarea.html': '/tareas/nueva',
-    '/editar-tarea.html': '/mis-tareas'
+    '/editar-tarea.html': '/mis-tareas',
+    '/perfil.html': '/perfil',
+    '/ajustes.html': '/ajustes'
 };
 
 function paginaInicial(usuario) {
@@ -166,14 +166,10 @@ app.get(RUTAS_PRIVADAS, function (req, res) {
     enviarReact(res);
 });
 
-PRIVADAS.concat(['componentes.html']).forEach(function (pagina) {
-    app.get('/' + pagina, function (req, res) {
-        if (PRIVADAS.includes(pagina) && !req.usuario) {
-            return res.redirect('/iniciar-sesion');
-        }
-        res.set('Cache-Control', 'no-store');
-        res.sendFile(path.join(RAIZ, pagina));
-    });
+// La guía de estilos sigue siendo una página aparte (no es de React).
+app.get('/componentes.html', function (req, res) {
+    res.set('Cache-Control', 'no-store');
+    res.sendFile(path.join(RAIZ, 'componentes.html'));
 });
 
 // Memento no tiene icono de pestaña: se responde "sin contenido" en lugar de un error.

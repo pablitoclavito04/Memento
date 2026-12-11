@@ -11,6 +11,7 @@
 // cierran sin valor. El foco empieza en el botón con data-autofocus, si lo
 // hay. Si se pasa alEnviar, se llama en su lugar y la ventana se queda
 // abierta (para comprobar algo antes, como una contraseña).
+// Intro en un campo pulsa el botón principal del pie (no la X).
 import { useEffect, useId, useRef } from 'react';
 import { useIdioma } from '../contextos/Idioma.jsx';
 
@@ -45,6 +46,20 @@ export default function Dialogo({ abierto, titulo, alCerrar, alEnviar, pie, chil
         }
     }
 
+    // Al pulsar Intro en un campo, el navegador envía el formulario con su
+    // primer botón, que es la X de cerrar: la ventana se cerraría sin guardar.
+    // Por eso se envía con el botón principal del pie (el que no es "cancelar").
+    function alPulsarTecla(evento) {
+        if (evento.key !== 'Enter' || evento.target.tagName !== 'INPUT') {
+            return;
+        }
+        const principal = evento.currentTarget.querySelector('.dialogo__pie [type="submit"]:not([value="cancelar"]):not(:disabled)');
+        if (principal) {
+            evento.preventDefault();
+            evento.currentTarget.requestSubmit(principal);
+        }
+    }
+
     return (
         <dialog
             ref={referencia}
@@ -62,7 +77,7 @@ export default function Dialogo({ abierto, titulo, alCerrar, alEnviar, pie, chil
                 }
             }}
         >
-            <form className="dialogo__contenido" method="dialog" onSubmit={alEnviarFormulario}>
+            <form className="dialogo__contenido" method="dialog" onSubmit={alEnviarFormulario} onKeyDown={alPulsarTecla}>
                 <header className="dialogo__cabecera">
                     <h2 id={idTitulo}>{titulo}</h2>
                     <button className="boton-utilidad dialogo__cerrar" type="submit" value="cancelar" formNoValidate>

@@ -2,7 +2,8 @@
 // el móvil es un popover que abre el botón de menú de la cabecera.
 //
 // La sección actual se marca con aria-current: "page" en su página y "true"
-// en sus subpáginas (Nueva tarea y Editar tarea son de Mis tareas).
+// en sus subpáginas (Nueva tarea y Editar tarea son de Mis tareas; Ajustes,
+// de Perfil).
 // "Cerrar sesión" pide confirmación en una ventana antes de cerrarla.
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
@@ -49,13 +50,7 @@ export default function MenuLateral() {
             <ul className="navegacion-lateral__lista">
                 <Elemento a="/hoy" icono="icon-house" actual={ruta === '/hoy' && 'page'}>{t('Hoy')}</Elemento>
                 <Elemento a="/mis-tareas" icono="icon-list" actual={ruta === '/mis-tareas' ? 'page' : (ruta.startsWith('/tareas') && 'true')}>{t('Mis tareas')}</Elemento>
-                {/* Perfil todavía es una página antigua. */}
-                <li>
-                    <a className="elemento-navegacion" href="/perfil.html">
-                        <i className="icon-user" aria-hidden="true"></i>
-                        {t('Perfil')}
-                    </a>
-                </li>
+                <Elemento a="/perfil" icono="icon-user" actual={ruta === '/perfil' ? 'page' : (ruta === '/ajustes' && 'true')}>{t('Perfil')}</Elemento>
             </ul>
 
             <a className="cerrar-sesion" href="/" aria-haspopup="dialog"

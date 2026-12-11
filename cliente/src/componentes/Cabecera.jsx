@@ -1,14 +1,15 @@
 // Cabecera de la aplicación: logotipo (lleva a la bienvenida) y tres botones:
 // - Luna/sol: modo claro u oscuro. Se guarda en el navegador ("memento-tema")
 //   y se aplica antes de pintar (public/tema-inicial.js).
-// - Campana: sonido de los recordatorios. Si los recordatorios están
-//   desactivados, se ve tachada y lleva a Ajustes.
+// - Campana: sonido de los recordatorios (el mismo ajuste "sonido" que el
+//   interruptor de Ajustes). Si los recordatorios están desactivados, se ve
+//   tachada y lleva a Ajustes.
 // - Menú (solo en el móvil): abre el menú lateral (popover).
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useIdioma } from '../contextos/Idioma.jsx';
 import { useSesion } from '../contextos/Sesion.jsx';
-import { guardarSonido, sonar, sonidoActivo } from '../lib/sonido.js';
+import { guardarSonido, sonar } from '../lib/sonido.js';
 
 function temaActual() {
     const raiz = document.documentElement;
@@ -46,7 +47,7 @@ function BotonTema() {
 function BotonSonido() {
     const { t } = useIdioma();
     const { ajustes, guardarAjuste } = useSesion();
-    const [activo, setActivo] = useState(sonidoActivo);
+    const activo = ajustes.sonido !== false;
     const recordatorios = ajustes.recordatorios !== false;
 
     // Sin recordatorios no hay nada que silenciar: deja de ser un interruptor
@@ -54,17 +55,17 @@ function BotonSonido() {
     if (!recordatorios) {
         const texto = t('Recordatorios desactivados: actívalos en Ajustes para recibir avisos');
         return (
-            <a className="boton-utilidad" href="/ajustes.html" data-tooltip={texto}>
+            <Link className="boton-utilidad" to="/ajustes" data-tooltip={texto}>
                 <i className="icon-bell-off" aria-hidden="true"></i>
                 <span className="u-visualmente-oculto">{t('Recordatorios desactivados: actívalos en Ajustes')}</span>
-            </a>
+            </Link>
         );
     }
 
     function cambiar() {
         const nuevo = !activo;
+        // También en el navegador: ahí lo lee el aviso cuando llega (lib/avisos.js).
         guardarSonido(nuevo);
-        setActivo(nuevo);
         if (nuevo) {
             sonar(); // Una vez de muestra.
         }

@@ -1,4 +1,5 @@
-// Estructura de las páginas de la aplicación (Hoy, Mis tareas, formularios):
+// Estructura de las páginas de la aplicación (Hoy, Mis tareas, formularios,
+// Perfil y Ajustes):
 // cabecera, menú lateral, la página que toque (<Outlet />) y el pie.
 // Al entrar, apunta este navegador a los avisos push y escucha al service
 // worker para tocar el sonido de Memento con la página a la vista.
@@ -10,14 +11,11 @@ import Cabecera from './Cabecera.jsx';
 import MenuLateral from './MenuLateral.jsx';
 import Pie from './Pie.jsx';
 
-// Enlaces de la columna "Secciones" del pie. Ajustes aún es una página antigua.
-const SECCIONES = { 'nueva-tarea': '/tareas/nueva', 'mis-tareas': '/mis-tareas' };
+// Enlaces de la columna "Secciones" del pie.
+const SECCIONES = { 'nueva-tarea': '/tareas/nueva', 'mis-tareas': '/mis-tareas', 'ajustes': '/ajustes' };
 
 function EnlaceSeccion({ a, className, children }) {
-    if (SECCIONES[a]) {
-        return <Link className={className} to={SECCIONES[a]}>{children}</Link>;
-    }
-    return <a className={className} href="/ajustes.html">{children}</a>;
+    return <Link className={className} to={SECCIONES[a]}>{children}</Link>;
 }
 
 export default function DisenoAplicacion() {
