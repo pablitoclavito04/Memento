@@ -31,15 +31,31 @@ También se utilizarán herramientas de desarrollo y control de versiones, como 
 
 Hace falta **Node.js 20.6 o posterior** y **MongoDB** (en el propio equipo, o una base de datos en la nube como MongoDB Atlas).
 
+La primera vez, instala las dependencias:
+
 ```bash
 npm install
+```
+
+**Para desarrollar** (los cambios se ven al momento):
+
+```bash
+npm run dev
+```
+
+Arranca a la vez el servidor Express y Vite. Abre **http://localhost:5173**.
+
+**Para usarlo como en producción**:
+
+```bash
+npm run build
 npm start
 ```
 
-Después, abre **http://localhost:3000** en el navegador. Las páginas ya no funcionan abriendo los archivos `.html` directamente: necesitan el servidor para guardar las cuentas y las tareas.
+`npm run build` compila la aplicación React en `cliente/dist/` y `npm start` la sirve con Express. Abre **http://localhost:3000**.
 
-- `npm run dev`: igual que `npm start`, pero el servidor se reinicia solo al cambiar su código.
-- `npm run sass`: compila los estilos (`scss/` → `css/main.css`).
+- La interfaz está hecha con **React** (en `cliente/`) y el servidor con **Express** (en `servidor/`). Los estilos son los SCSS de `scss/`, que Vite compila solo.
+- Las páginas de la aplicación se están pasando a React por partes: mientras tanto, Hoy, Mis tareas, Perfil y Ajustes siguen siendo los `*.html` antiguos, con la misma sesión. Sus estilos se compilan con `npm run sass` (`scss/` → `css/main.css`).
 - Por defecto se conecta al MongoDB del equipo (`mongodb://127.0.0.1:27017/memento`); para otro, pon `MONGODB_URI` en `.env`. Las colecciones se crean solas.
 - Las claves de las notificaciones push se crean solas en `servidor/datos/` (no se suben al repositorio).
 - Opciones (puerto, correo para el resumen diario, producción con HTTPS…): copia `.env.example` como `.env` y rellénalo.

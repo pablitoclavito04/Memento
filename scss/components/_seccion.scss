@@ -25,14 +25,14 @@
 
     // Variante: Hero de bienvenida (texto e imagen centrados en vertical).
     &--hero {
-        --seccion-ilustracion: url("../img/hero-fondo.webp");
+        --seccion-ilustracion: url("/img/hero-fondo.webp");
 
         align-items: center;
     }
 
     // Variante: Llamada a la acción ("Empieza a organizar tus tareas").
     &--llamada {
-        --seccion-ilustracion: url("../img/llamada-fondo.webp");
+        --seccion-ilustracion: url("/img/llamada-fondo.webp");
     }
 
     // Variante: con una ilustración de fondo (la pone --seccion-ilustracion,

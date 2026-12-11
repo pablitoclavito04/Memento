@@ -10,7 +10,12 @@ const validar = require('./validar');
 const avisos = require('./avisos');
 const correo = require('./correo');
 
+const fs = require('node:fs');
+
 const RAIZ = path.join(__dirname, '..');
+// Aplicación React: compilada con "npm run build" en cliente/dist.
+const DIST = path.join(RAIZ, 'cliente', 'dist');
+const PUBLICO = path.join(RAIZ, 'cliente', 'public');
 const PUERTO = Number(process.env.PORT || 3000);
 const PRODUCCION = process.env.NODE_ENV === 'production';
 const COOKIE = 'memento_sesion';
@@ -102,27 +107,50 @@ async function iniciarSesion(res, usuarioId) {
 }
 
 // --- Páginas ---------------------------------------------------------------------
-// Las de la aplicación piden sesión; las de acceso, si ya hay sesión, llevan dentro.
+// La aplicación React (bienvenida, inicio de sesión y registro, de momento)
+// es una sola página: el servidor envía siempre cliente/dist/index.html y
+// React pinta la ruta que toque. Las páginas de la aplicación que aún no
+// están en React son los *.html de siempre.
 
 const PRIVADAS = ['pagina-princiapl.html', 'mis-tareas.html', 'pagina-nueva-tarea.html', 'editar-tarea.html', 'perfil.html', 'ajustes.html'];
-const ACCESO = ['login.html', 'registro.html'];
-const PUBLICAS = ['index.html', 'componentes.html'];
+const RUTAS_REACT = ['/', '/iniciar-sesion', '/registro'];
+const RUTAS_ACCESO = ['/iniciar-sesion', '/registro'];
+// Direcciones antiguas de las páginas que ya están en React.
+const ANTIGUAS = { '/index.html': '/', '/login.html': '/iniciar-sesion', '/registro.html': '/registro' };
 
 function paginaInicial(usuario) {
     return (usuario.ajustes || {}).vista === 'mis-tareas' ? '/mis-tareas.html' : '/pagina-princiapl.html';
 }
 
-app.get('/', function (req, res) {
-    res.sendFile(path.join(RAIZ, 'index.html'));
+function enviarReact(res) {
+    const indice = path.join(DIST, 'index.html');
+    if (!fs.existsSync(indice)) {
+        return res.status(503).type('text').send('Falta compilar la aplicación React: ejecuta "npm run build" (o usa "npm run dev" para desarrollar).');
+    }
+    res.set('Cache-Control', 'no-store');
+    res.sendFile(indice);
+}
+
+Object.keys(ANTIGUAS).forEach(function (antigua) {
+    app.get(antigua, function (req, res) {
+        res.redirect(301, ANTIGUAS[antigua]);
+    });
 });
 
-PRIVADAS.concat(ACCESO, PUBLICAS).forEach(function (pagina) {
+RUTAS_REACT.forEach(function (ruta) {
+    app.get(ruta, function (req, res) {
+        // Iniciar sesión y Registro: si ya hay sesión, directamente dentro.
+        if (RUTAS_ACCESO.includes(ruta) && req.usuario) {
+            return res.redirect(paginaInicial(req.usuario));
+        }
+        enviarReact(res);
+    });
+});
+
+PRIVADAS.concat(['componentes.html']).forEach(function (pagina) {
     app.get('/' + pagina, function (req, res) {
         if (PRIVADAS.includes(pagina) && !req.usuario) {
-            return res.redirect('/login.html');
-        }
-        if (ACCESO.includes(pagina) && req.usuario) {
-            return res.redirect(paginaInicial(req.usuario));
+            return res.redirect('/iniciar-sesion');
         }
         res.set('Cache-Control', 'no-store');
         res.sendFile(path.join(RAIZ, pagina));
@@ -134,14 +162,12 @@ app.get('/favicon.ico', function (req, res) {
     res.status(204).end();
 });
 
-// El service worker (notificaciones push) tiene que estar en la raíz.
-app.get('/sw.js', function (req, res) {
-    res.set('Cache-Control', 'no-cache');
-    res.sendFile(path.join(RAIZ, 'js', 'sw.js'));
-});
-
-// Solo estas carpetas son públicas: nunca servidor/, node_modules/ ni .git/.
-['css', 'js', 'img'].forEach(function (carpeta) {
+// Archivos públicos: la aplicación compilada (assets/, sw.js...), las
+// imágenes y, para las páginas antiguas, css/ y js/. Nunca servidor/,
+// node_modules/ ni .git/.
+app.use(express.static(DIST, { index: false, maxAge: PRODUCCION ? '1h' : 0 }));
+app.use(express.static(PUBLICO, { index: false, maxAge: PRODUCCION ? '1h' : 0 }));
+['css', 'js'].forEach(function (carpeta) {
     app.use('/' + carpeta, express.static(path.join(RAIZ, carpeta), { maxAge: PRODUCCION ? '1h' : 0 }));
 });
 
@@ -508,8 +534,12 @@ app.use('/api', function (req, res) {
     res.status(404).json({ error: 'No existe.' });
 });
 
+// Cualquier otra dirección: la aplicación React decide (lleva a la bienvenida).
 app.use(function (req, res) {
-    res.status(404).sendFile(path.join(RAIZ, 'index.html'));
+    if (req.method !== 'GET') {
+        return res.status(404).end();
+    }
+    enviarReact(res);
 });
 
 // Errores inesperados: se apuntan en la consola, pero al navegador no se le

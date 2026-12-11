@@ -1,3 +1,4 @@
 node_modules/
 servidor/datos/
 .env
+cliente/dist/

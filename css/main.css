@@ -1256,11 +1256,11 @@
     --seccion-fondo: var(--colores-background);
   }
   .seccion--hero {
-    --seccion-ilustracion: url("../img/hero-fondo.webp");
+    --seccion-ilustracion: url("/img/hero-fondo.webp");
     align-items: center;
   }
   .seccion--llamada {
-    --seccion-ilustracion: url("../img/llamada-fondo.webp");
+    --seccion-ilustracion: url("/img/llamada-fondo.webp");
   }
   .seccion--ilustrada {
     --seccion-velo: color-mix(in oklch, var(--colores-background) 65%, transparent);
@@ -1357,7 +1357,7 @@
     }
   }
   .pagina-acceso {
-    --pagina-acceso-fondo: url("../img/login-fondo.webp");
+    --pagina-acceso-fondo: url("/img/login-fondo.webp");
     min-height: 100dvh;
     background-image: var(--pagina-acceso-fondo);
     background-size: cover;
@@ -1365,7 +1365,7 @@
     background-attachment: fixed;
   }
   .pagina-acceso--registro {
-    --pagina-acceso-fondo: url("../img/registro-fondo.webp");
+    --pagina-acceso-fondo: url("/img/registro-fondo.webp");
   }
   .registro__cabecera {
     display: grid;

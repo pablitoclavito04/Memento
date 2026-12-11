@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Aplicación React de Memento. Las dependencias están en el package.json de la raíz; este solo marca la carpeta como de módulos ES (import/export)."
+}
