@@ -1031,6 +1031,20 @@
       padding-inline: var(--espaciado-numero-7);
     }
   }
+  .panel-tareas__vacio {
+    padding: var(--espaciado-numero-9) var(--espaciado-numero-7);
+    text-align: center;
+    color: var(--colores-text-secondary);
+    border-top: 1px solid var(--colores-separador);
+  }
+  .paginacion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espaciado-numero-7);
+    font-size: var(--tamano-de-fuente-14);
+  }
   .fila-tarea {
     --fila-fondo: var(--colores-surface);
     background-color: var(--fila-fondo);

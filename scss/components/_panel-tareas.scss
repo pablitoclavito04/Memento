@@ -38,3 +38,23 @@
         }
     }
 }
+
+// Mensaje cuando la tabla no tiene ninguna tarea que mostrar (lo pinta
+// js/lista-tareas.js): "No tienes tareas para hoy...".
+.panel-tareas__vacio {
+    padding: var(--espaciado-numero-9) var(--espaciado-numero-7); // 24px 16px
+    text-align: center;
+    color: var(--colores-text-secondary);
+    border-top: 1px solid var(--colores-separador);
+}
+
+// Páginas de Mis tareas: "Anterior · Página 1 de 2 · Siguiente". Solo se ve
+// cuando hay más de una página.
+.paginacion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espaciado-numero-7); // 16px
+    font-size: var(--tamano-de-fuente-14);
+}

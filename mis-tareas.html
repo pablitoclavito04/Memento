@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-pagina="privada">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,10 +9,12 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap">
     <link rel="stylesheet" href="css/main.css">
     <script src="js/idioma.js"></script>
+    <script src="js/sesion.js"></script>
     <script src="js/tooltips.js" defer></script>
     <script src="js/sonido.js" defer></script>
+    <script src="js/tareas.js" defer></script>
     <script src="js/preferencias.js" defer></script>
-    <script src="js/progreso.js" defer></script>
+    <script src="js/lista-tareas.js" defer></script>
     <script src="js/desplegables.js" defer></script>
     <script src="js/dialogos.js" defer></script>
     <script src="js/tema.js"></script>
@@ -83,9 +85,9 @@
             </header>
 
             <section class="tarjeta">
-                <h3 class="tarjeta__titulo" data-titulo-tareas>Tareas de hoy (3)</h3>
+                <h3 class="tarjeta__titulo" data-titulo-tareas>Todas tus tareas</h3>
 
-                <table class="panel-tareas tarjeta__desplazable" tabindex="0" aria-label="Tareas">
+                <table class="panel-tareas tarjeta__desplazable" tabindex="0" aria-label="Tareas" data-lista="todas">
                     <thead>
                         <tr>
                             <th class="panel-tareas__titulo-columna" scope="col">Hecha</th>
@@ -97,34 +99,23 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr class="fila-tarea">
-                            <td class="fila-tarea__celda"><input class="casilla-tarea" type="checkbox" checked aria-label="Marcar Sacar al perro como realizada"></td>
-                            <td class="fila-tarea__celda"><time datetime="2026-11-24">24/11/2026</time></td>
-                            <td class="fila-tarea__celda"><time datetime="10:00">10:00</time></td>
-                            <th class="fila-tarea__nombre" scope="row">Sacar al perro</th>
-                            <td class="fila-tarea__celda"><span class="etiqueta-estado etiqueta-estado--realizada">Realizada</span></td>
-                            <td class="fila-tarea__celda"><a class="boton boton--secundario" href="editar-tarea.html" aria-label="Editar Sacar al perro">Editar</a></td>
-                        </tr>
-                        <tr class="fila-tarea">
-                            <td class="fila-tarea__celda"><input class="casilla-tarea" type="checkbox" checked aria-label="Marcar Comprar el pan como realizada"></td>
-                            <td class="fila-tarea__celda"><time datetime="2026-11-24">24/11/2026</time></td>
-                            <td class="fila-tarea__celda"><time datetime="13:00">13:00</time></td>
-                            <th class="fila-tarea__nombre" scope="row">Comprar el pan</th>
-                            <td class="fila-tarea__celda"><span class="etiqueta-estado etiqueta-estado--realizada">Realizada</span></td>
-                            <td class="fila-tarea__celda"><a class="boton boton--secundario" href="editar-tarea.html" aria-label="Editar Comprar el pan">Editar</a></td>
-                        </tr>
-                        <tr class="fila-tarea">
-                            <td class="fila-tarea__celda"><input class="casilla-tarea" type="checkbox" aria-label="Marcar Partido de padel como realizada"></td>
-                            <td class="fila-tarea__celda"><time datetime="2026-11-24">24/11/2026</time></td>
-                            <td class="fila-tarea__celda"><time datetime="20:00">20:00</time></td>
-                            <th class="fila-tarea__nombre" scope="row">Partido de padel</th>
-                            <td class="fila-tarea__celda"><span class="etiqueta-estado etiqueta-estado--pendiente">Pendiente</span></td>
-                            <td class="fila-tarea__celda"><a class="boton boton--secundario" href="editar-tarea.html" aria-label="Editar Partido de padel">Editar</a></td>
-                        </tr>
+                        <!-- Las filas las pinta js/lista-tareas.js con todas tus tareas. -->
                     </tbody>
                 </table>
 
                 <p class="u-texto-secundario busqueda-sin-resultados" role="status" data-resultados-busqueda></p>
+
+                <nav class="paginacion" aria-label="Páginas de tareas" data-paginacion hidden>
+                    <button class="boton boton--secundario boton--pequeno" type="button" data-pagina-anterior>
+                        <i class="icon-chevron-left" aria-hidden="true"></i>
+                        Anterior
+                    </button>
+                    <span class="u-texto-secundario" aria-live="polite" data-pagina-estado>Página 1 de 1</span>
+                    <button class="boton boton--secundario boton--pequeno" type="button" data-pagina-siguiente>
+                        Siguiente
+                        <i class="icon-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </nav>
 
 
                 <form class="cluster cluster--between" role="search" action="#" method="get">

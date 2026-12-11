@@ -90,7 +90,9 @@
             if (permiso === 'granted') {
                 P.guardarAjuste('recordatorios', true);
                 actualizarSonido();
-                avisar('Guardado. Recibirás un aviso 10 minutos antes de cada tarea pendiente, mientras tengas Memento abierto.');
+                // Que js/tareas.js vuelva a programar los avisos.
+                window.dispatchEvent(new Event('memento:tareas'));
+                avisar('Guardado. Recibirás un aviso de cada tarea pendiente según el recordatorio que elijas en ella, mientras tengas Memento abierto.');
             } else {
                 casilla.checked = false;
                 P.guardarAjuste('recordatorios', false);

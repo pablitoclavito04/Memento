@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-pagina="privada">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,9 +8,12 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap">
     <link rel="stylesheet" href="css/main.css">
     <script src="js/idioma.js"></script>
+    <script src="js/sesion.js"></script>
     <script src="js/tooltips.js" defer></script>
     <script src="js/sonido.js" defer></script>
+    <script src="js/tareas.js" defer></script>
     <script src="js/preferencias.js" defer></script>
+    <script src="js/lista-tareas.js" defer></script>
     <script src="js/progreso.js" defer></script>
     <script src="js/dialogos.js" defer></script>
     <script src="js/tema.js"></script>
@@ -71,7 +74,7 @@
 
         <section class="with-sidebar__principal stack stack--xl">
             <header class="stack stack--sm">
-                <h2>Saludos ¿Qué tal tu día?</h2>
+                <h2 data-saludo>Saludos ¿Qué tal tu día?</h2>
                 <p class="u-texto-secundario"><time datetime="2026-11-24" data-fecha-hoy>Martes, 24 de noviembre de 2026</time></p>
             </header>
 
@@ -101,7 +104,7 @@
                     </a>
                 </header>
 
-                <table class="panel-tareas tarjeta__desplazable" tabindex="0" aria-label="Tareas de hoy">
+                <table class="panel-tareas tarjeta__desplazable" tabindex="0" aria-label="Tareas de hoy" data-lista="hoy">
                     <thead>
                         <tr>
                             <th class="panel-tareas__titulo-columna" scope="col">Estado</th>
@@ -111,24 +114,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr class="fila-tarea">
-                            <td class="fila-tarea__celda"><input class="casilla-tarea" type="checkbox" checked aria-label="Marcar Sacar al perro como realizada"></td>
-                            <td class="fila-tarea__celda"><time datetime="10:00">10:00</time></td>
-                            <th class="fila-tarea__nombre" scope="row">Sacar al perro</th>
-                            <td class="fila-tarea__celda"><span class="etiqueta-estado etiqueta-estado--realizada">Realizada</span></td>
-                        </tr>
-                        <tr class="fila-tarea">
-                            <td class="fila-tarea__celda"><input class="casilla-tarea" type="checkbox" checked aria-label="Marcar Comprar el pan como realizada"></td>
-                            <td class="fila-tarea__celda"><time datetime="13:00">13:00</time></td>
-                            <th class="fila-tarea__nombre" scope="row">Comprar el pan</th>
-                            <td class="fila-tarea__celda"><span class="etiqueta-estado etiqueta-estado--realizada">Realizada</span></td>
-                        </tr>
-                        <tr class="fila-tarea">
-                            <td class="fila-tarea__celda"><input class="casilla-tarea" type="checkbox" aria-label="Marcar Partido de padel como realizada"></td>
-                            <td class="fila-tarea__celda"><time datetime="20:00">20:00</time></td>
-                            <th class="fila-tarea__nombre" scope="row">Partido de padel</th>
-                            <td class="fila-tarea__celda"><span class="etiqueta-estado etiqueta-estado--pendiente">Pendiente</span></td>
-                        </tr>
+                        <!-- Las filas las pinta js/lista-tareas.js con las tareas de hoy. -->
                     </tbody>
                 </table>
 

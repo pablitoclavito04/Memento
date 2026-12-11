@@ -274,7 +274,21 @@
             nacimiento: anio.value + '-' + fechaTexto(mes.value) + '-' + fechaTexto(dia.value),
             registro: hoy.getFullYear() + '-' + fechaTexto(hoy.getMonth() + 1) + '-' + fechaTexto(hoy.getDate())
         });
+        // Cuenta nueva en este navegador: empieza sin las tareas de otra anterior.
+        if (window.MementoTareas) {
+            window.MementoTareas.borrarTodas();
+        } else {
+            try {
+                localStorage.removeItem('memento-tareas');
+                localStorage.removeItem('memento-avisados');
+            } catch (error) {
+                // Nada que borrar.
+            }
+        }
         P.guardarContrasena(contrasena.value).then(function () {
+            if (window.MementoSesion) {
+                window.MementoSesion.iniciar(usuario.value.trim());
+            }
             window.location.href = P.paginaInicial();
         });
     });

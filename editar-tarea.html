@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-pagina="privada">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,8 +9,11 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap">
     <link rel="stylesheet" href="css/main.css">
     <script src="js/idioma.js"></script>
+    <script src="js/sesion.js"></script>
     <script src="js/tooltips.js" defer></script>
     <script src="js/sonido.js" defer></script>
+    <script src="js/tareas.js" defer></script>
+    <script src="js/formulario-tarea.js" defer></script>
     <script src="js/desplegables.js" defer></script>
     <script src="js/dialogos.js" defer></script>
     <script src="js/tema.js"></script>
@@ -77,11 +80,11 @@
                 <a class="boton boton--secundario" href="mis-tareas.html">Cancelar y volver</a>
             </header>
 
-            <form class="tarjeta" action="#" method="post">
+            <form class="tarjeta" action="#" method="post" data-formulario-tarea="editar">
                 <fieldset class="grid grid--2">
                     <p class="stack stack--sm">
                         <label for="nombre">Nombre de la tarea</label>
-                        <input type="text" id="nombre" name="nombre" value="Partido de padel" required>
+                        <input type="text" id="nombre" name="nombre" placeholder="Escribe el nombre de la tarea" maxlength="80" required>
                     </p>
 
                     <p class="stack stack--sm">
@@ -91,12 +94,12 @@
 
                     <p class="stack stack--sm">
                         <label for="fecha">Fecha</label>
-                        <input type="date" id="fecha" name="fecha" value="2026-11-27" required>
+                        <input type="date" id="fecha" name="fecha" required>
                     </p>
 
                     <p class="stack stack--sm">
                         <label for="hora">Hora</label>
-                        <input type="time" id="hora" name="hora" value="20:00" required>
+                        <input type="time" id="hora" name="hora" required>
                     </p>
 
                     <p class="stack stack--sm">
@@ -122,10 +125,28 @@
                 </fieldset>
 
                 <p class="cluster cluster--end">
-                    <button class="boton" type="submit" name="accion" value="guardar">Guardar cambios</button>
-                    <button class="boton boton--peligro" type="submit" name="accion" value="eliminar">Eliminar tarea</button>
+                    <button class="boton" type="submit">Guardar cambios</button>
+                    <button class="boton boton--peligro" type="button" data-eliminar-tarea aria-haspopup="dialog">Eliminar tarea</button>
                 </p>
             </form>
+
+            <dialog class="dialogo" aria-labelledby="eliminar-tarea-titulo" data-confirmar-eliminar>
+                <form class="dialogo__contenido" method="dialog">
+                    <header class="dialogo__cabecera">
+                        <h2 id="eliminar-tarea-titulo">Eliminar tarea</h2>
+                        <button class="boton-utilidad dialogo__cerrar" type="submit" value="cancelar">
+                            <i class="icon-x" aria-hidden="true"></i><span class="u-visualmente-oculto">Cerrar</span>
+                        </button>
+                    </header>
+                    <div class="dialogo__cuerpo">
+                        <p data-texto-eliminar>Se eliminará la tarea. Esta acción no se puede deshacer.</p>
+                    </div>
+                    <footer class="dialogo__pie">
+                        <button class="boton boton--secundario" type="submit" value="cancelar" autofocus>Cancelar</button>
+                        <button class="boton boton--peligro" type="submit" value="aceptar">Eliminar tarea</button>
+                    </footer>
+                </form>
+            </dialog>
         </section>
     </main>
 
