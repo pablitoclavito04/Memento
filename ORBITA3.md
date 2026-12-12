@@ -4,8 +4,8 @@
 
 | Qué | Enlace |
 |---|---|
-| Aplicación publicada | |
-| Página de componentes | [componentes.html](componentes.html) |
+| Aplicación publicada | https://memento-f55m.onrender.com |
+| Página de componentes | https://memento-f55m.onrender.com/componentes.html (código en [cliente/componentes.html](cliente/componentes.html)) |
 | Archivo de Figma (versión "Entrega Órbita 2") | https://www.figma.com/design/uZ3e3QeUTAd20Y5Rz2PAVp/Mockup?node-id=0-1&p=f&t=aF90XPZzqaCS0iGk-0 |
 
 
@@ -80,7 +80,7 @@ Comprobado con la letra al 200 % (equivale a 640 px de ancho) y al 400 % (320 px
 
 Se ha comprobado el contraste de todas las parejas de texto y fondo en los dos modos, y todas pasan 4,5:1. La de menor contraste es el texto de error sobre la superficie en oscuro, con 4,83:1. Las superficies son más claras que el fondo y no se usa negro puro.
 
-La bienvenida, el inicio de sesión y el registro se ven siempre en modo claro (`u-solo-claro`). Dentro de la aplicación, el botón de la luna cambia el modo y lo recuerda (`js/tema.js`).
+La bienvenida, el inicio de sesión y el registro se ven siempre en modo claro (`u-solo-claro`). Dentro de la aplicación, el botón de la luna cambia el modo y lo recuerda (`cliente/src/componentes/Cabecera.jsx`). Al abrir la página, `cliente/public/tema-inicial.js` aplica el modo guardado antes de pintar nada, para que no se vea un momento en el otro modo.
 
 
 ## Uso de IA y pendientes.
