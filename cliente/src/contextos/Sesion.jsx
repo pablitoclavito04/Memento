@@ -4,6 +4,7 @@
 // nombre, correo, contraseña y eliminar la cuenta).
 // Al abrir Memento se pide al servidor quién eres (/api/yo). Mientras llega,
 // se usa la copia del navegador (lib/copia.js), así la página no espera.
+// La sesión se cierra sola al cerrar todas las pestañas de Memento (ver abajo).
 // "usuario" es null si no has iniciado sesión; "salida" es true si es porque
 // acabas de cerrar la sesión o de eliminar la cuenta (para ir a la bienvenida).
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
@@ -12,17 +13,102 @@ import { borrarCopia, guardarAjustes, guardarCopia, leerAjustes, zonaHoraria } f
 
 const ContextoSesion = createContext(null);
 
+// --- La sesión dura mientras Memento esté abierto ----------------------------------
+// Al cerrar todas las pestañas de Memento, la sesión se cierra: la próxima vez
+// hay que volver a escribir el usuario y la contraseña.
+// - sessionStorage se borra al cerrar la pestaña, pero no al recargarla. Ahí
+//   se guarda una marca mientras hay sesión.
+// - Una pestaña nueva no tiene la marca: pregunta a las demás pestañas de
+//   Memento (BroadcastChannel) si alguna sigue abierta con la sesión iniciada.
+//   Si ninguna contesta, se cierra la sesión que hubiera.
+// Los recordatorios no dependen de esto: van con la cuenta, no con la sesión.
+const MARCA = 'memento-abierta';
+const CANAL = 'memento-sesion';
+const ESTA_PESTANA = Math.random().toString(36).slice(2);
+
+function marcarAbierta(abierta) {
+    try {
+        if (abierta) {
+            sessionStorage.setItem(MARCA, '1');
+        } else {
+            sessionStorage.removeItem(MARCA);
+        }
+    } catch {
+        // Sin sessionStorage (modo muy restringido): no se puede marcar.
+    }
+}
+
+// Pregunta a las otras pestañas si alguna tiene la sesión abierta. Espera
+// como mucho 300 ms la respuesta.
+function hayOtraPestanaAbierta() {
+    return new Promise(function (resolver) {
+        if (!('BroadcastChannel' in window)) {
+            resolver(false);
+            return;
+        }
+        const canal = new BroadcastChannel(CANAL);
+        const espera = setTimeout(function () {
+            canal.close();
+            resolver(false);
+        }, 300);
+        canal.onmessage = function (evento) {
+            if (evento.data && evento.data.tipo === 'abierta' && evento.data.para === ESTA_PESTANA) {
+                clearTimeout(espera);
+                canal.close();
+                resolver(true);
+            }
+        };
+        canal.postMessage({ tipo: 'pregunta', de: ESTA_PESTANA });
+    });
+}
+
+async function sigueAbierta() {
+    try {
+        if (sessionStorage.getItem(MARCA)) {
+            return true;
+        }
+    } catch {
+        // Sin sessionStorage: se pregunta a las demás pestañas.
+    }
+    return hayOtraPestanaAbierta();
+}
+
 export function ProveedorSesion({ children }) {
     const [estado, setEstado] = useState({ cargando: true, usuario: null, ajustes: leerAjustes() });
 
     // Guarda lo que devuelve el servidor en el estado y en la copia.
     const aplicar = useCallback(function (datos) {
         guardarCopia(datos);
+        marcarAbierta(true);
         setEstado({ cargando: false, usuario: datos.usuario, ajustes: leerAjustes() });
     }, []);
 
+    // Contesta a las pestañas nuevas que preguntan si hay alguna abierta.
+    const conSesion = Boolean(estado.usuario);
     useEffect(function () {
-        pedir('GET', '/api/yo').then(function (respuesta) {
+        if (!conSesion || !('BroadcastChannel' in window)) {
+            return undefined;
+        }
+        const canal = new BroadcastChannel(CANAL);
+        canal.onmessage = function (evento) {
+            if (evento.data && evento.data.tipo === 'pregunta' && evento.data.de !== ESTA_PESTANA) {
+                canal.postMessage({ tipo: 'abierta', para: evento.data.de });
+            }
+        };
+        return function () {
+            canal.close();
+        };
+    }, [conSesion]);
+
+    useEffect(function () {
+        sigueAbierta().then(async function (abierta) {
+            if (!abierta) {
+                // Memento estaba cerrado: se cierra la sesión que quedara.
+                await pedir('DELETE', '/api/sesion');
+                borrarCopia(false);
+            }
+            return pedir('GET', '/api/yo');
+        }).then(function (respuesta) {
             if (respuesta.ok) {
                 aplicar(respuesta.datos);
                 // La zona horaria del equipo, para que los avisos lleguen a su hora.
@@ -52,6 +138,7 @@ export function ProveedorSesion({ children }) {
     const cerrarSesion = useCallback(async function () {
         await pedir('DELETE', '/api/sesion');
         borrarCopia(false);
+        marcarAbierta(false);
         setEstado({ cargando: false, usuario: null, salida: true, ajustes: leerAjustes() });
     }, []);
 
@@ -101,6 +188,7 @@ export function ProveedorSesion({ children }) {
     const eliminarCuenta = useCallback(async function () {
         await pedirOFallar('DELETE', '/api/yo');
         borrarCopia(true);
+        marcarAbierta(false);
         setEstado({ cargando: false, usuario: null, salida: true, ajustes: leerAjustes() });
     }, []);
 
