@@ -12,6 +12,15 @@
     background-position: center;
     background-attachment: fixed; // El fondo no se mueve si la página se desliza.
 
+    // Con React, el <main> no va directo en el <body>, sino dentro de
+    // <div id="raiz">. Ese div ocupa toda la pantalla y deja crecer al <main>
+    // (.center, flex: 1), y así la tarjeta queda centrada en vertical.
+    > #raiz {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+    }
+
     // Variante: pantalla de registro.
     &--registro {
         --pagina-acceso-fondo: url("/img/registro-fondo.webp");
