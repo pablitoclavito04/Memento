@@ -3,8 +3,12 @@
 // servidor lo sirve en /sw.js para que valga para toda la web.
 //
 // Sonido: si Memento está abierto y a la vista, la notificación va en silencio
-// y la página toca el sonido de Memento (js/tareas.js). Si no, suena la del
+// y la página toca el sonido de Memento (src/lib/avisos.js). Si no, suena la del
 // sistema, salvo que el usuario haya silenciado los recordatorios con la campana.
+//
+// Cartel: si llega un aviso con la misma etiqueta que otro que sigue en el
+// centro de notificaciones, el navegador lo sustituye sin enseñar el cartel.
+// Con renotify: true el aviso vuelve a mostrarse como nuevo.
 
 self.addEventListener('push', function (evento) {
     let aviso = {};
@@ -27,6 +31,7 @@ self.addEventListener('push', function (evento) {
         await self.registration.showNotification(aviso.titulo || 'Memento', {
             body: aviso.cuerpo || '',
             tag: aviso.etiqueta,
+            renotify: Boolean(aviso.etiqueta),
             data: { url: aviso.url || '/' },
             silent: aLaVista || !aviso.sonido
         });

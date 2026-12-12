@@ -130,7 +130,10 @@ async function revisar() {
                     await enviarPush(usuario._id, {
                         titulo: 'Memento',
                         cuerpo: texto(idioma, fecha === local.fecha ? 'hoy' : 'manana', [tarea.nombre, tarea.hora]),
-                        etiqueta: 'memento-' + tarea._id + '-' + fecha,
+                        // La etiqueta lleva la hora y el recordatorio, igual que la
+                        // clave: si se cambia la hora de una tarea, el aviso nuevo
+                        // no sustituye en silencio al anterior, sale como uno nuevo.
+                        etiqueta: 'memento-' + tarea._id + '-' + fecha + '-' + tarea.hora.replace(':', '') + '-' + tarea.recordatorio,
                         url: '/hoy',
                         sonido: ajustes.sonido !== false
                     });
