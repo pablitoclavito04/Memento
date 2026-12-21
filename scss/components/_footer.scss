@@ -17,10 +17,12 @@
         padding-inline: var(--espaciado-numero-13); // 40px
     }
 
+    // Es un <p>, no un encabezado: no da título a ninguna sección del pie.
     &__logo {
         font-family: var(--tipos-de-fuente-fuente-2);
         font-size: var(--tamano-de-fuente-32);
         line-height: var(--interlineado-titulo);
+        font-weight: var(--peso-de-la-fuente-700);
         margin-bottom: var(--espaciado-numero-6);
     }
 

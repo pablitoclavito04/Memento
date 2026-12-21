@@ -31,13 +31,13 @@ export default function Pie({ variante, enlaceSecciones }) {
     return (
         <footer className="footer">
             <div className="footer__brand">
-                <h2 className="footer__logo">MEMENTO</h2>
+                <p className="footer__logo">MEMENTO</p>
                 <p className="footer__text">{t('Organiza tus tareas y recibe recordatorios en un solo lugar.')}</p>
             </div>
 
             {variante === 'bienvenida' ? (
                 <nav aria-label={t('Enlaces de información')}>
-                    <h3 className="footer__heading">{t('Enlaces')}</h3>
+                    <h2 className="footer__heading">{t('Enlaces')}</h2>
                     <ul className="footer__list">
                         <BotonInformacion clave="sobre-nosotros" alAbrir={setAbierta}>{t('Sobre nosotros')}</BotonInformacion>
                         <BotonInformacion clave="caracteristicas" alAbrir={setAbierta}>{t('Características')}</BotonInformacion>
@@ -48,7 +48,7 @@ export default function Pie({ variante, enlaceSecciones }) {
                 </nav>
             ) : (
                 <nav aria-label={t('Secciones de la aplicación')}>
-                    <h3 className="footer__heading">{t('Secciones')}</h3>
+                    <h2 className="footer__heading">{t('Secciones')}</h2>
                     <ul className="footer__list">
                         <li><Enlace className="footer__link" a="nueva-tarea">{t('Nueva tarea')}</Enlace></li>
                         <li><Enlace className="footer__link" a="mis-tareas">{t('Mis tareas')}</Enlace></li>
@@ -58,7 +58,7 @@ export default function Pie({ variante, enlaceSecciones }) {
             )}
 
             <nav aria-label={t('Información legal')}>
-                <h3 className="footer__heading">{t('Legal')}</h3>
+                <h2 className="footer__heading">{t('Legal')}</h2>
                 <ul className="footer__list">
                     <BotonInformacion clave="privacidad" alAbrir={setAbierta}>{t('Política de privacidad')}</BotonInformacion>
                     <BotonInformacion clave="terminos" alAbrir={setAbierta}>{t('Términos de servicio')}</BotonInformacion>
