@@ -66,7 +66,7 @@ export default function MisTareas() {
             <section className="tarjeta">
                 <h3 className="tarjeta__titulo">{formato('Todas tus tareas ({0})', [todas.length])}</h3>
 
-                {!cargando && <TablaTareas lista="todas" filas={enPagina} vacia={vacia} etiqueta={t('Tareas')} />}
+                {!cargando && <TablaTareas lista="todas" filas={enPagina} vacia={vacia} etiqueta={t('Todas tus tareas')} />}
 
                 {/* También lo lee el lector de pantalla al buscar. */}
                 <p className="u-texto-secundario busqueda-sin-resultados" role="status">

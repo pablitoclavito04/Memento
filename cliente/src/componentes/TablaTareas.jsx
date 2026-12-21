@@ -28,7 +28,11 @@ export default function TablaTareas({ lista, filas, vacia, etiqueta }) {
         : ['Hecha', 'Hora', 'Tarea', 'Estado'];
 
     return (
-        <table className="panel-tareas tarjeta__desplazable" tabIndex="0" aria-label={etiqueta}>
+        <table className="panel-tareas tarjeta__desplazable" tabIndex="0">
+            {/* Título de la tabla para el lector de pantalla (también le da
+                nombre al recibir el foco). Oculto porque ya se ve el título de
+                la tarjeta justo encima. */}
+            <caption className="u-visualmente-oculto">{etiqueta}</caption>
             <thead>
                 <tr>
                     {columnas.map(function (columna) {

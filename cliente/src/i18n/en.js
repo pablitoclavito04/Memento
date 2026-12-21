@@ -192,7 +192,6 @@ const EN = {
 
     // --- Mis tareas ---
     'Aquí puedes ver y gestionar todas tus tareas.': 'Here you can see and manage all your tasks.',
-    'Tareas': 'Tasks',
     'Hecha': 'Done',
     'Fecha': 'Date',
     'Editar': 'Edit',
