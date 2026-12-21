@@ -107,6 +107,8 @@ La documentación del proyecto incluirá los siguientes archivos:
 
 - [`ORBITA3.md`](ORBITA3.md): Maquetar para dar forma.
 
+- [`ACCESIBILIDAD.md`](ACCESIBILIDAD.md): Auditar la accesibilidad.
+
 ## Estado del proyecto:
 
 La primera versión de Memento está terminada y funciona de principio a fin:

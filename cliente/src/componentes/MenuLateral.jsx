@@ -53,11 +53,12 @@ export default function MenuLateral() {
                 <Elemento a="/perfil" icono="icon-user" actual={ruta === '/perfil' ? 'page' : (ruta === '/ajustes' && 'true')}>{t('Perfil')}</Elemento>
             </ul>
 
-            <a className="cerrar-sesion" href="/" aria-haspopup="dialog"
-                onClick={function (evento) { evento.preventDefault(); cerrarMenu(); setConfirmar(true); }}>
+            {/* Botón y no enlace: no lleva a otra página, abre una ventana. */}
+            <button className="cerrar-sesion" type="button" aria-haspopup="dialog"
+                onClick={function () { cerrarMenu(); setConfirmar(true); }}>
                 <i className="icon-log-out" aria-hidden="true"></i>
                 {t('Cerrar sesión')}
-            </a>
+            </button>
 
             <Dialogo
                 abierto={confirmar}
