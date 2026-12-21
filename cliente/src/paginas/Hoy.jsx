@@ -51,13 +51,13 @@ export default function Hoy() {
     return (
         <>
             <header className="stack stack--sm">
-                <h2>{usuario && usuario.nombre ? formato('Hola, {0}. ¿Qué tal tu día?', [usuario.nombre]) : t('Hola. ¿Qué tal tu día?')}</h2>
+                <h1 className="u-titulo-lg">{usuario && usuario.nombre ? formato('Hola, {0}. ¿Qué tal tu día?', [usuario.nombre]) : t('Hola. ¿Qué tal tu día?')}</h1>
                 <p className="u-texto-secundario"><time dateTime={fecha}>{textoFecha.charAt(0).toUpperCase() + textoFecha.slice(1)}</time></p>
             </header>
 
             <article className="tarjeta tarjeta--progreso-diario">
                 <header className="tarjeta__cabecera">
-                    <h3 className="tarjeta__titulo">{t('Progreso del día')}</h3>
+                    <h2 className="tarjeta__titulo">{t('Progreso del día')}</h2>
                     <i className="icon-circle-check tarjeta__icono-estado" aria-hidden="true"></i>
                 </header>
                 <p className="tarjeta__resumen">
@@ -73,7 +73,7 @@ export default function Hoy() {
 
             <section className="tarjeta">
                 <header className="tarjeta__cabecera">
-                    <h3 className="tarjeta__titulo">{formato('Tareas de hoy ({0})', [total])}</h3>
+                    <h2 className="tarjeta__titulo">{formato('Tareas de hoy ({0})', [total])}</h2>
                     <Link className="boton tarjeta__boton" to="/tareas/nueva">
                         <i className="icon-plus" aria-hidden="true"></i>
                         {t('Nueva tarea')}

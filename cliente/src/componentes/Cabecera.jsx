@@ -85,9 +85,10 @@ export default function Cabecera() {
     const { t } = useIdioma();
     return (
         <header className="cabecera">
-            <h1 className="cabecera__logo">
+            {/* El logotipo no es un encabezado: el <h1> de cada pantalla es su título. */}
+            <p className="cabecera__logo">
                 <Link className="cabecera__enlace-logo" to="/" data-tooltip={t('Ir a la página de bienvenida')}>MEMENTO</Link>
-            </h1>
+            </p>
             <nav aria-label={t('Opciones de usuario')}>
                 <ul className="cabecera__acciones">
                     <li><BotonTema /></li>

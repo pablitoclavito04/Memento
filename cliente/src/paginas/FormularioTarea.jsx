@@ -90,6 +90,7 @@ export default function FormularioTarea({ modo }) {
     if (editar && !cargando && !tarea) {
         return (
             <div className="tarjeta stack">
+                <h1 className="tarjeta__titulo">{t('Tarea no encontrada')}</h1>
                 <p>{t('Esta tarea no existe o se ha eliminado.')}</p>
                 <p><Link className="boton" to="/mis-tareas">{t('Volver a Mis tareas')}</Link></p>
             </div>
@@ -100,7 +101,7 @@ export default function FormularioTarea({ modo }) {
         <>
             <header className="cluster cluster--between">
                 <hgroup className="stack stack--sm">
-                    <h2>{t(editar ? 'Editar esta tarea' : 'Nueva tarea')}</h2>
+                    <h1 className="u-titulo-lg">{t(editar ? 'Editar esta tarea' : 'Nueva tarea')}</h1>
                     <p className="u-texto-secundario">{t(editar ? 'Aquí puedes hacer cualquier cambio a la tarea seleccionada.' : 'Rellena los datos de la tarea para añadirla a tu lista.')}</p>
                 </hgroup>
                 {editar

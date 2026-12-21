@@ -142,7 +142,7 @@ export default function Perfil() {
         <>
             <header className="cluster cluster--between">
                 <hgroup className="stack stack--sm">
-                    <h2>{t('Perfil')}</h2>
+                    <h1 className="u-titulo-lg">{t('Perfil')}</h1>
                     <p className="u-texto-secundario">{t('Aquí puedes ver tu información personal y cambiar tu foto.')}</p>
                     <p className="u-texto-error" role="alert">{error}</p>
                 </hgroup>
@@ -153,7 +153,7 @@ export default function Perfil() {
             </header>
 
             <form className="tarjeta" onSubmit={function (evento) { evento.preventDefault(); }}>
-                <h3 className="tarjeta__titulo">{t('Datos personales')}</h3>
+                <h2 className="tarjeta__titulo">{t('Datos personales')}</h2>
 
                 <fieldset className="grid grid--lateral">
                     <figure className="tarjeta__foto stack stack--sm">
@@ -182,7 +182,7 @@ export default function Perfil() {
             </form>
 
             <section className="tarjeta">
-                <h3 className="tarjeta__titulo">{t('Información de la cuenta')}</h3>
+                <h2 className="tarjeta__titulo">{t('Información de la cuenta')}</h2>
 
                 <dl className="grid grid--lateral grid--tight">
                     <Dato icono="icon-calendar" nombre={t('Fecha de registro')}>

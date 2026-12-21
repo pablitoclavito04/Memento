@@ -54,7 +54,7 @@ export default function MisTareas() {
         <>
             <header className="cluster cluster--between">
                 <hgroup className="stack stack--sm">
-                    <h2>{t('Mis tareas')}</h2>
+                    <h1 className="u-titulo-lg">{t('Mis tareas')}</h1>
                     <p className="u-texto-secundario">{t('Aquí puedes ver y gestionar todas tus tareas.')}</p>
                 </hgroup>
                 <Link className="boton" to="/tareas/nueva">
@@ -64,7 +64,7 @@ export default function MisTareas() {
             </header>
 
             <section className="tarjeta">
-                <h3 className="tarjeta__titulo">{formato('Todas tus tareas ({0})', [todas.length])}</h3>
+                <h2 className="tarjeta__titulo">{formato('Todas tus tareas ({0})', [todas.length])}</h2>
 
                 {!cargando && <TablaTareas lista="todas" filas={enPagina} vacia={vacia} etiqueta={t('Todas tus tareas')} />}
 

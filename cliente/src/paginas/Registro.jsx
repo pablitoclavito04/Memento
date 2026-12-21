@@ -218,7 +218,10 @@ export default function Registro() {
                     </Link>
                 </header>
 
-                <h1 className="registro__logo">MEMENTO</h1>
+                <p className="registro__logo">MEMENTO</p>
+                {/* Título de la pantalla para el lector de pantalla: en el diseño
+                    cada paso tiene su propio título (la leyenda de su fieldset). */}
+                <h1 className="u-visualmente-oculto">{t('Crea tu cuenta')}</h1>
 
                 <form className="stack stack--lg" method="post" noValidate onSubmit={alEnviar} onKeyDown={alPulsarTecla}>
                     {/* Paso 1: correo electrónico */}

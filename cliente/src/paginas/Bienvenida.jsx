@@ -28,9 +28,9 @@ export default function Bienvenida() {
     return (
         <>
             <header className="cabecera cabecera--bienvenida">
-                <h1 className="cabecera__logo">
+                <p className="cabecera__logo">
                     <Link className="cabecera__enlace-logo" to="/" aria-current="page" data-tooltip={t('Ir a la página de bienvenida')}>MEMENTO</Link>
-                </h1>
+                </p>
                 <nav aria-label={t('Acceso')}>
                     <ul className="cabecera__acciones">
                         <li><Link className="boton boton--secundario" to="/registro">{t('Crear cuenta')}</Link></li>
@@ -42,7 +42,7 @@ export default function Bienvenida() {
             <main>
                 <section className="seccion seccion--destacada seccion--hero seccion--ilustrada grid grid--2">
                     <header className="stack stack--lg">
-                        <h2 className="seccion__titulo seccion__titulo--grande">{t('Organiza tus tareas. No vuelvas a olvidarlas.')}</h2>
+                        <h1 className="seccion__titulo seccion__titulo--grande">{t('Organiza tus tareas. No vuelvas a olvidarlas.')}</h1>
                         <p className="u-texto-secundario">{t('Gestiona tus tareas, recibe recordatorios y lleva un seguimiento de lo que tienes que hacer. Memento te ayuda a recordar lo importante.')}</p>
                         <BotonesAcceso clase="cluster" />
                     </header>

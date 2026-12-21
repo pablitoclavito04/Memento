@@ -60,6 +60,7 @@ const EN = {
 
     // --- Bienvenida ---
     'Crear cuenta': 'Create account',
+    'Crea tu cuenta': 'Create your account',
     'Iniciar sesión': 'Log in',
     'Organiza tus tareas. No vuelvas a olvidarlas.': 'Organize your tasks. Never forget them again.',
     'Gestiona tus tareas, recibe recordatorios y lleva un seguimiento de lo que tienes que hacer. Memento te ayuda a recordar lo importante.': 'Manage your tasks, get reminders and keep track of what you need to do. Memento helps you remember what matters.',
@@ -167,6 +168,7 @@ const EN = {
     'Página 1 de 1': 'Page 1 of 1',
     'Mañana: {0} a las {1}.': 'Tomorrow: {0} at {1}.',
     'Escribe el nombre de la tarea.': 'Type the task name.',
+    'Tarea no encontrada': 'Task not found',
     'Esta tarea no existe o se ha eliminado.': 'This task doesn’t exist or has been deleted.',
     'Volver a Mis tareas': 'Back to My tasks',
     'Se eliminará la tarea. Esta acción no se puede deshacer.': 'The task will be deleted. This can’t be undone.',

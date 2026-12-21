@@ -399,7 +399,7 @@ export default function Ajustes() {
         <>
             <header className="cluster cluster--between">
                 <hgroup className="stack stack--sm">
-                    <h2>{t('Ajustes')}</h2>
+                    <h1 className="u-titulo-lg">{t('Ajustes')}</h1>
                     <p className="u-texto-secundario">{t('Configura y personaliza tu experiencia. Los cambios se guardan solos.')}</p>
                     <p className="u-texto-pequeno" role="status">{estado && t(estado)}</p>
                 </hgroup>
@@ -411,10 +411,10 @@ export default function Ajustes() {
 
             <form className="stack stack--lg" onSubmit={function (evento) { evento.preventDefault(); }}>
                 <section className="tarjeta">
-                    <h3 className="tarjeta__titulo cluster cluster--sm">
+                    <h2 className="tarjeta__titulo cluster cluster--sm">
                         <i className="icon-bell" aria-hidden="true"></i>
                         {t('Notificaciones')}
-                    </h3>
+                    </h2>
                     <Interruptor id="recordatorios" icono="icon-clock" nombre={t('Recordatorios de tareas')}
                         ayuda={t('Recibe un aviso cuando se acerca la hora de una tarea.')}
                         marcado={recordatorios} alCambiar={cambiarRecordatorios} />
@@ -428,10 +428,10 @@ export default function Ajustes() {
                 </section>
 
                 <section className="tarjeta">
-                    <h3 className="tarjeta__titulo cluster cluster--sm">
+                    <h2 className="tarjeta__titulo cluster cluster--sm">
                         <i className="icon-calendar" aria-hidden="true"></i>
                         {t('Preferencias de tareas')}
-                    </h3>
+                    </h2>
                     <Desplegable id="vista" icono="icon-layout-grid" nombre={t('Vista por defecto')}
                         ayuda={t('Elige qué vista mostrar al iniciar sesión.')} valor={ajustes.vista}
                         opciones={[['hoy', t('Hoy')], ['mis-tareas', t('Mis tareas')]]}
@@ -446,10 +446,10 @@ export default function Ajustes() {
                 </section>
 
                 <section className="tarjeta">
-                    <h3 className="tarjeta__titulo cluster cluster--sm">
+                    <h2 className="tarjeta__titulo cluster cluster--sm">
                         <i className="icon-user" aria-hidden="true"></i>
                         {t('Cuenta')}
-                    </h3>
+                    </h2>
                     <FilaVentana icono="icon-user" nombre={t('Cambiar nombre de usuario')}
                         ayuda={t('Actualiza tu nombre en la app.')} alAbrir={abrir('nombre')} />
                     <FilaVentana icono="icon-mail" nombre={t('Cambiar correo electrónico')}

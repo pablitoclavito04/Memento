@@ -36,13 +36,13 @@ export default function IniciarSesion() {
         <main className="center container container--narrow">
             <section className="tarjeta">
                 <header className="tarjeta__cabecera">
-                    <h1>MEMENTO</h1>
+                    <p className="u-titulo-xl">MEMENTO</p>
                     <Link className="boton-utilidad" to="/">
                         <i className="icon-x" aria-hidden="true"></i><span className="u-visualmente-oculto">{t('Cerrar y volver a la página de bienvenida')}</span>
                     </Link>
                 </header>
 
-                <h2 className="tarjeta__titulo">{t('Inicia sesión en tu cuenta')}</h2>
+                <h1 className="tarjeta__titulo">{t('Inicia sesión en tu cuenta')}</h1>
 
                 <form className="stack stack--lg" method="post" onSubmit={alEnviar}>
                     <fieldset className="stack">

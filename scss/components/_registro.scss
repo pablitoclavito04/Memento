@@ -60,9 +60,11 @@
         }
     }
 
+    // Es un <p>, no un encabezado: el <h1> de la pantalla es "Crea tu cuenta".
     &__logo {
         font-family: var(--tipos-de-fuente-fuente-2);
         font-size: var(--tamano-de-fuente-32);
+        font-weight: var(--peso-de-la-fuente-700);
         text-align: center;
     }
 
