@@ -225,12 +225,12 @@ export default function Registro() {
                     <fieldset className="stack" hidden={paso !== 0}>
                         <legend className="registro__titulo" tabIndex="-1" ref={titulos[0]}>{t('Introduce el correo electrónico que usarás para tu cuenta')}</legend>
                         <p className="stack stack--sm">
-                            <label className="u-visualmente-oculto" htmlFor="correo">{t('Correo electrónico')}</label>
+                            <label htmlFor="correo">{t('Correo electrónico')}</label>
                             <input type="email" id="correo" ref={campos.correo} placeholder={t('Correo electrónico')} autoComplete="email" pattern={PATRON_CORREO} required
                                 value={v.correo} onChange={function (e) { cambiar('correo', e.target.value); }} />
                         </p>
                         <p className="stack stack--sm">
-                            <label className="u-visualmente-oculto" htmlFor="correo-confirmacion">{t('Confirmación de correo electrónico')}</label>
+                            <label htmlFor="correo-confirmacion">{t('Confirmación de correo electrónico')}</label>
                             <input type="email" id="correo-confirmacion" ref={campos.correo2} placeholder={t('Confirmación de correo electrónico')} autoComplete="email" pattern={PATRON_CORREO} required
                                 value={v.correo2} onChange={function (e) { cambiar('correo2', e.target.value); }} />
                         </p>
