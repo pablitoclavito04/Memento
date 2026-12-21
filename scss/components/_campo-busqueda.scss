@@ -1,12 +1,25 @@
-// Campo de búsqueda con la lupa dentro, a la izquierda (Mis tareas).
+// Campo de búsqueda con su etiqueta visible y la lupa dentro, a la izquierda
+// (Mis tareas).
 //
-// <p class="campo-busqueda">
-//     <i class="icon-search campo-busqueda__icono" aria-hidden="true"></i>
-//     <input class="campo-busqueda__entrada" type="search" ...>
+// <p class="campo-busqueda cluster cluster--sm">
+//     <label for="buscar">Buscar tarea:</label>
+//     <span class="campo-busqueda__caja">
+//         <i class="icon-search campo-busqueda__icono" aria-hidden="true"></i>
+//         <input class="campo-busqueda__entrada" type="search" id="buscar" ...>
+//     </span>
 // </p>
+//
+// La etiqueta y el campo van en la misma línea mientras quepan; si no, el
+// campo baja debajo de la etiqueta y ocupa el ancho que haya.
 .campo-busqueda {
-    position: relative;
-    width: min(100%, 20rem);
+    flex: 1 1 auto;
+
+    &__caja {
+        position: relative;
+        flex: 1 1 12rem;
+        max-width: 20rem;
+        min-width: 0;
+    }
 
     &__icono {
         position: absolute;

@@ -199,8 +199,7 @@ const EN = {
     'Editar Sacar al perro': 'Edit Walk the dog',
     'Editar Comprar el pan': 'Edit Buy bread',
     'Editar Partido de padel': 'Edit Padel match',
-    'Buscar tarea': 'Search task',
-    'Buscar tarea...': 'Search task...',
+    'Buscar tarea:': 'Search task:',
     'Tareas por página:': 'Tasks per page:',
     'No hay ninguna tarea que coincida con «{0}».': 'No task matches “{0}”.',
 

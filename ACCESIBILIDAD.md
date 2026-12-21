@@ -16,6 +16,7 @@ Qué barreras podrían encontrarse las personas que usan tu aplicación (permane
 | Pantalla | Problema | Criterio WCAG | Nivel | Cómo lo detecté |
 |---|---|---|---|---|
 | Todas las de la aplicación (menú lateral) | El botón Cerrar sesión es un enlace (`<a href="/">`), pero no lleva a ninguna página: abre la ventana de confirmación. | 4.1.2 Nombre, función y valor | A | Revisando el HTML del menú lateral: es un `<a>` que cancela su `href` con JavaScript para abrir una ventana. |
+| Mis tareas | El campo de búsqueda no tiene etiqueta visible: solo un `aria-label` (que no se ve) y el texto de ejemplo Buscar tarea..., que desaparece en cuanto se empieza a escribir. | 3.3.2 Etiquetas o instrucciones | A | Revisando el formulario de Mis tareas: el `<input type="search">` no tiene ningún `<label>` unido con `for`, a diferencia del desplegable Tareas por página, que está al lado. |
 
 
 ## Herramientas automáticas.
@@ -33,7 +34,8 @@ Qué has comprobado en cada navegador, a 320 píxeles, con zoom al 200 %, con la
 
 | Problema | Qué cambié y dónde | Commit | Por qué |
 |---|---|---|---|
-| El botón Cerrar sesión era un enlace que abría una ventana | Lo he cambiado a `<button type="button">` con la misma clase `cerrar-sesion`, en `cliente/src/componentes/MenuLateral.jsx` y en la guía de estilos (`cliente/componentes.html`). Se ve igual: el reset ya quita al botón el fondo y el borde del navegador. |  | Un lector de pantalla lo anunciaba como enlace, así que la persona esperaba ir a otra página y se encontraba con una ventana. Además, un enlace no se activa con la barra espaciadora, y quien usa el teclado espera poder pulsar un botón con ella. |
+| El botón Cerrar sesión era un enlace que abría una ventana | Lo he cambiado a `<button type="button">` con la misma clase `cerrar-sesion`, en `cliente/src/componentes/MenuLateral.jsx` y en la guía de estilos (`cliente/componentes.html`). Se ve igual: el reset ya quita al botón el fondo y el borde del navegador. | [9f95b16](https://github.com/pablitoclavito04/Memento/commit/9f95b1652649b218b7f07d0f9f3a5e8f711df2c7) | Un lector de pantalla lo anunciaba como enlace, así que la persona esperaba ir a otra página y se encontraba con una ventana. Además, un enlace no se activa con la barra espaciadora, y quien usa el teclado espera poder pulsar un botón con ella. |
+| El campo de búsqueda de Mis tareas no tenía etiqueta visible | He añadido la etiqueta visible Buscar tarea:, unida al campo con `for="buscar"`, y he quitado el `aria-label`. El texto de ejemplo pasa a ser Nombre de la tarea, para no repetir la etiqueta. Como el componente ahora incluye la etiqueta, he reorganizado `scss/components/_campo-busqueda.scss`: la etiqueta y el campo van en la misma línea mientras caben y, a 320 píxeles, el campo baja debajo sin salirse de la tarjeta. Cambios en `cliente/src/paginas/MisTareas.jsx`, el componente y la traducción en `cliente/src/i18n/en.js`. |  | Con el texto de ejemplo como única pista, al escribir desaparecía y quien tiene problemas de memoria o de atención dejaba de saber qué estaba rellenando. Una etiqueta visible ayuda a todo el mundo, y al estar unida con `for`, un clic en ella lleva al campo y el lector de pantalla la lee al entrar. |
 
 
 ## Web real.

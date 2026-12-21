@@ -91,10 +91,14 @@ export default function MisTareas() {
 
                 {/* La búsqueda es al momento: Intro no envía el formulario. */}
                 <form className="cluster cluster--between" role="search" onSubmit={function (e) { e.preventDefault(); }}>
-                    <p className="campo-busqueda">
-                        <i className="icon-search campo-busqueda__icono" aria-hidden="true"></i>
-                        <input className="campo-busqueda__entrada" type="search" name="buscar" placeholder={t('Buscar tarea...')} aria-label={t('Buscar tarea')} autoComplete="off"
-                            value={busqueda} onChange={function (e) { setBusqueda(e.target.value); setPagina(1); }} />
+                    {/* Etiqueta visible, como la de "Tareas por página": el placeholder desaparece al escribir. */}
+                    <p className="campo-busqueda cluster cluster--sm">
+                        <label htmlFor="buscar">{t('Buscar tarea:')}</label>
+                        <span className="campo-busqueda__caja">
+                            <i className="icon-search campo-busqueda__icono" aria-hidden="true"></i>
+                            <input className="campo-busqueda__entrada" type="search" id="buscar" name="buscar" placeholder={t('Nombre de la tarea')} autoComplete="off"
+                                value={busqueda} onChange={function (e) { setBusqueda(e.target.value); setPagina(1); }} />
+                        </span>
                     </p>
                     <p className="cluster cluster--sm">
                         <label htmlFor="por-pagina">{t('Tareas por página:')}</label>
