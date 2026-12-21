@@ -1,6 +1,8 @@
 // Tabla de tareas (Figma: "Panel de tareas del día" y "Fila de tarea").
-// - lista="hoy": columnas Estado, Hora, Tarea y Acción.
-// - lista="todas": además Fecha y el botón Editar.
+// - lista="hoy": columnas Hecha (la casilla), Hora, Tarea y Estado (la etiqueta).
+// - lista="todas": además Fecha y Acción (el botón Editar).
+// Cada cabecera dice lo que hay debajo: el lector de pantalla la lee al
+// entrar en cada celda.
 // Recibe ya las filas que se ven ({ tarea, fecha, hecha }), filtradas y
 // ordenadas, y el mensaje para cuando no hay ninguna (sin mensaje, vacía). Al marcar una casilla, se guarda (y si falla, se deshace).
 import { Link } from 'react-router';
@@ -23,7 +25,7 @@ export default function TablaTareas({ lista, filas, vacia, etiqueta }) {
     const todas = lista === 'todas';
     const columnas = todas
         ? ['Hecha', 'Fecha', 'Hora', 'Tarea', 'Estado', 'Acción']
-        : ['Estado', 'Hora', 'Tarea', 'Acción'];
+        : ['Hecha', 'Hora', 'Tarea', 'Estado'];
 
     return (
         <table className="panel-tareas tarjeta__desplazable" tabIndex="0" aria-label={etiqueta}>
