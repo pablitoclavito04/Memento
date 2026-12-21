@@ -23,7 +23,7 @@ const PASOS = [
 
 export default function Bienvenida() {
     const { t } = useIdioma();
-    useClasesPagina({ titulo: t('Página de bienvenida de Memento'), html: 'u-solo-claro' });
+    useClasesPagina({ titulo: t('Bienvenida · Memento'), html: 'u-solo-claro' });
 
     return (
         <>

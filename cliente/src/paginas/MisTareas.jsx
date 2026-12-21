@@ -20,7 +20,7 @@ export default function MisTareas() {
     const { tareas, cargando } = useTareas();
     const [busqueda, setBusqueda] = useState('');
     const [pagina, setPagina] = useState(1);
-    useClasesPagina({ titulo: t('Página de la sección Mis tareas.') });
+    useClasesPagina({ titulo: t('Mis tareas · Memento') });
 
     const desde = hoy();
     const todas = tareas.map(function (tarea) {

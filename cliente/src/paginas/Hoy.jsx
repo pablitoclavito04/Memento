@@ -30,7 +30,7 @@ export default function Hoy() {
     const { t, formato, locale } = useIdioma();
     const { usuario, ajustes } = useSesion();
     const { delDia, cargando } = useTareas();
-    useClasesPagina({ titulo: t('Página principal de Memento') });
+    useClasesPagina({ titulo: t('Hoy · Memento') });
 
     const fecha = hoy();
     const delDiaDeHoy = delDia(fecha);

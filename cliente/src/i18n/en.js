@@ -48,13 +48,13 @@ const EN = {
     'Cerrar': 'Close',
 
     // --- Títulos de las pestañas ---
-    'Página de bienvenida de Memento': 'Memento welcome page',
-    'Página principal de Memento': 'Memento home page',
-    'Página de la sección Mis tareas.': 'My tasks page.',
-    'Nueva tarea - Memento': 'New task - Memento',
-    'Página para editar una tarea.': 'Edit task page.',
-    'Página de perfil.': 'Profile page.',
-    'Página de ajustes.': 'Settings page.',
+    'Bienvenida · Memento': 'Welcome · Memento',
+    'Hoy · Memento': 'Today · Memento',
+    'Mis tareas · Memento': 'My tasks · Memento',
+    'Nueva tarea · Memento': 'New task · Memento',
+    'Editar tarea · Memento': 'Edit task · Memento',
+    'Perfil · Memento': 'Profile · Memento',
+    'Ajustes · Memento': 'Settings · Memento',
     'Inicia sesión · Memento': 'Log in · Memento',
     'Crea tu cuenta · Memento': 'Create your account · Memento',
 

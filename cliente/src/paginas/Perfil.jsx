@@ -88,7 +88,7 @@ function Dato({ icono, nombre, children }) {
 export default function Perfil() {
     const { t, locale } = useIdioma();
     const { usuario, ajustes, guardarFoto } = useSesion();
-    useClasesPagina({ titulo: t('Página de perfil.') });
+    useClasesPagina({ titulo: t('Perfil · Memento') });
     const [error, setError] = useState('');
     const campoFoto = useRef(null);
 

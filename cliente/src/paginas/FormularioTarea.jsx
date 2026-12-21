@@ -22,7 +22,7 @@ export default function FormularioTarea({ modo }) {
     const navegar = useNavigate();
     const editar = modo === 'editar';
     const tarea = editar ? tareas.find(function (x) { return x.id === id; }) : null;
-    useClasesPagina({ titulo: t(editar ? 'Página para editar una tarea.' : 'Nueva tarea - Memento') });
+    useClasesPagina({ titulo: t(editar ? 'Editar tarea · Memento' : 'Nueva tarea · Memento') });
 
     const [datos, setDatos] = useState(VACIA);
     const [error, setError] = useState('');

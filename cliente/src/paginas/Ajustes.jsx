@@ -311,7 +311,7 @@ function VentanaEliminar({ abierto, alCerrar }) {
 export default function Ajustes() {
     const { t } = useIdioma();
     const { usuario, ajustes, guardarAjuste, cambiarDatos } = useSesion();
-    useClasesPagina({ titulo: t('Página de ajustes.') });
+    useClasesPagina({ titulo: t('Ajustes · Memento') });
     // El mensaje se guarda en español y se traduce al pintarlo: así, al
     // cambiar el idioma, "Guardado." sale ya en el idioma nuevo.
     const [estado, setEstado] = useState('');
