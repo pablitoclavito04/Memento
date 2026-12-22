@@ -215,10 +215,18 @@ select {
                 display: none;
             }
 
-            &:hover,
+            &:hover {
+                background-color: var(--colores-surface-hover);
+            }
+
+            // Foco con el teclado (flechas): además del fondo, el contorno de
+            // foco por dentro (el fondo solo da 1,25:1 con la lista y no se
+            // distinguía de la opción elegida). Por dentro para que no lo
+            // corte el borde de la lista.
             &:focus-visible {
                 background-color: var(--colores-surface-hover);
-                outline: none;
+                outline: 2px solid var(--colores-primary);
+                outline-offset: -2px;
             }
 
             &:checked {
