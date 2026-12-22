@@ -21,6 +21,18 @@ function cerrarMenu() {
     }
 }
 
+// En el móvil, el menú también se cierra cuando el foco sale de él con el
+// teclado (Tab después de Cerrar sesión, o Mayús+Tab antes de Hoy): si no, el
+// foco iría a elementos que quedan tapados por el panel. Solo si el foco pasa a
+// otro elemento; un clic fuera ya lo cierra el propio popover.
+function alSalirDelMenu(evento) {
+    const menu = evento.currentTarget;
+    const destino = evento.relatedTarget;
+    if (menu.matches(':popover-open') && destino && !menu.contains(destino)) {
+        menu.hidePopover();
+    }
+}
+
 function Elemento({ a, icono, actual, children }) {
     return (
         <li>
@@ -60,7 +72,8 @@ export default function MenuLateral() {
 
     return (
         <>
-            <nav className="navegacion-lateral with-sidebar__lateral" id="menu-principal" popover="" aria-label={t('Menú principal')}>
+            <nav className="navegacion-lateral with-sidebar__lateral" id="menu-principal" popover="" aria-label={t('Menú principal')}
+                onBlur={alSalirDelMenu}>
                 <ul className="navegacion-lateral__lista">
                     <Elemento a="/hoy" icono="icon-house" actual={ruta === '/hoy' && 'page'}>{t('Hoy')}</Elemento>
                     <Elemento a="/mis-tareas" icono="icon-list" actual={ruta === '/mis-tareas' ? 'page' : (ruta.startsWith('/tareas') && 'true')}>{t('Mis tareas')}</Elemento>
