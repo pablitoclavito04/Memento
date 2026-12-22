@@ -45,6 +45,7 @@ const EN = {
     'Recordatorios desactivados: actívalos en Ajustes para recibir avisos': 'Reminders are off: turn them on in Settings to get alerts',
     'Se abre en una ventana': 'Opens in a window',
     'Ir a la página de bienvenida': 'Go to the welcome page',
+    '(página de bienvenida)': '(welcome page)',
     'Cerrar': 'Close',
     'Saltar al contenido': 'Skip to content',
 

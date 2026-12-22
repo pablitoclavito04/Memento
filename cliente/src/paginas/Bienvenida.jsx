@@ -29,7 +29,9 @@ export default function Bienvenida() {
         <>
             <header className="cabecera cabecera--bienvenida">
                 <p className="cabecera__logo">
-                    <Link className="cabecera__enlace-logo" to="/" aria-current="page" data-tooltip={t('Ir a la página de bienvenida')}>MEMENTO</Link>
+                    <Link className="cabecera__enlace-logo" to="/" aria-current="page" data-tooltip={t('Ir a la página de bienvenida')}>
+                        MEMENTO<span className="u-visualmente-oculto">{t('(página de bienvenida)')}</span>
+                    </Link>
                 </p>
                 <nav aria-label={t('Acceso')}>
                     <ul className="cabecera__acciones">
