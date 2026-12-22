@@ -46,7 +46,7 @@ export default function MenuLateral() {
     }
 
     return (
-        <nav className="navegacion-lateral" id="menu-principal" popover="" aria-label={t('Menú principal')}>
+        <nav className="navegacion-lateral with-sidebar__lateral" id="menu-principal" popover="" aria-label={t('Menú principal')}>
             <ul className="navegacion-lateral__lista">
                 <Elemento a="/hoy" icono="icon-house" actual={ruta === '/hoy' && 'page'}>{t('Hoy')}</Elemento>
                 <Elemento a="/mis-tareas" icono="icon-list" actual={ruta === '/mis-tareas' ? 'page' : (ruta.startsWith('/tareas') && 'true')}>{t('Mis tareas')}</Elemento>

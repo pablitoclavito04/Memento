@@ -7,6 +7,7 @@ import { useEffect } from 'react';
 import { Link, Outlet } from 'react-router';
 import { useSesion } from '../contextos/Sesion.jsx';
 import { activarAvisos, escucharSonidoDeAvisos } from '../lib/avisos.js';
+import useClasesPagina from '../hooks/useClasesPagina.js';
 import Cabecera from './Cabecera.jsx';
 import MenuLateral from './MenuLateral.jsx';
 import Pie from './Pie.jsx';
@@ -28,14 +29,17 @@ export default function DisenoAplicacion() {
 
     useEffect(escucharSonidoDeAvisos, []);
 
+    // El menú lateral va fuera del <main>: el <main> es solo el contenido de
+    // la pantalla. Las dos columnas las coloca el objeto with-sidebar (en el
+    // <body>), sin añadir ningún contenedor.
+    useClasesPagina({ body: 'with-sidebar' });
+
     return (
         <>
             <Cabecera />
-            <main className="with-sidebar">
-                <MenuLateral />
-                <section className="with-sidebar__principal stack stack--xl">
-                    <Outlet />
-                </section>
+            <MenuLateral />
+            <main className="with-sidebar__principal stack stack--xl">
+                <Outlet />
             </main>
             <Pie variante="aplicacion" enlaceSecciones={EnlaceSeccion} />
         </>

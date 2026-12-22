@@ -1,39 +1,69 @@
 // ==========================================================================
 // OBJETO: CON LATERAL (with-sidebar)
-// Una columna lateral fija y el contenido ocupando el resto.
+// Una columna lateral fija y el contenido ocupando el resto, con la cabecera
+// arriba y el pie abajo a todo el ancho.
 // En móvil solo hay una columna: el lateral se abre como menú.
 // Sin color, bordes ni tipografía.
 //
-// <main class="with-sidebar">
-//     <nav class="with-sidebar__lateral"> ... </nav>
-//     <section class="with-sidebar__principal"> ... </section>
-// </main>
+// No necesita ningún contenedor: la clase va en el <body> y la rejilla se
+// hace en el contenedor de React (#raiz), que ya existe. Así el <nav> queda
+// fuera del <main>, que es solo el contenido de la pantalla.
+//
+// <body class="with-sidebar">
+//     <div id="raiz">                                    (lo pone React)
+//         <header> ... </header>
+//         <nav class="with-sidebar__lateral"> ... </nav>
+//         <main class="with-sidebar__principal"> ... </main>
+//         <footer> ... </footer>
 // ==========================================================================
 
 @use "../tools/mixins" as *;
 
-.with-sidebar {
+.with-sidebar > #raiz {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    flex-grow: 1;
+    grid-template-areas:
+        "cabecera"
+        "principal"
+        "pie";
 
     @include from($bp-md) {
         grid-template-columns: 14rem minmax(0, 1fr);
+        grid-template-areas:
+            "cabecera cabecera"
+            "lateral  principal"
+            "pie      pie";
     }
 
     @include from($bp-lg) {
         grid-template-columns: 16rem minmax(0, 1fr);
     }
 
-    &__principal {
-        padding: var(--espaciado-numero-9) var(--espaciado-numero-7); // 24px 16px
+    > header {
+        grid-area: cabecera;
+    }
 
-        @include from($bp-md) {
-            padding: var(--espaciado-numero-13) var(--espaciado-numero-11); // 40px 32px
-        }
+    > footer {
+        grid-area: pie;
+    }
+}
 
-        @include from($bp-lg) {
-            padding-inline: var(--espaciado-numero-13); // 40px
-        }
+.with-sidebar__lateral {
+    // En móvil es un menú que se abre por encima (popover): no ocupa zona.
+    @include from($bp-md) {
+        grid-area: lateral;
+    }
+}
+
+.with-sidebar__principal {
+    grid-area: principal;
+    padding: var(--espaciado-numero-9) var(--espaciado-numero-7); // 24px 16px
+
+    @include from($bp-md) {
+        padding: var(--espaciado-numero-13) var(--espaciado-numero-11); // 40px 32px
+    }
+
+    @include from($bp-lg) {
+        padding-inline: var(--espaciado-numero-13); // 40px
     }
 }
