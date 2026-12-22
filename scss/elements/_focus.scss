@@ -1,0 +1,17 @@
+// ==========================================================================
+// ELEMENTOS: FOCO
+// Foco visible al navegar con el teclado, para todo lo que puede recibirlo.
+// Va en su propio archivo para que el foco sea un estado más del sistema,
+// con su token (--colores-focus), y no se pierda entre los demás estilos.
+//
+// :focus-visible solo se aplica cuando el foco llega con el teclado (Tab,
+// flechas), no al hacer clic con el ratón.
+// Nunca se quita (outline: none) sin poner otro foco en su lugar.
+// Un componente que necesite otro foco lo define en su propio archivo,
+// también con :focus-visible.
+// ==========================================================================
+
+:focus-visible {
+    outline: 2px solid var(--colores-focus);
+    outline-offset: 2px;
+}

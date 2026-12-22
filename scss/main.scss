@@ -30,6 +30,7 @@
 // 4. Elements: estilos de etiquetas
 @layer elements {
     @include meta.load-css('elements/base');
+    @include meta.load-css('elements/focus');
 }
 
 // 5. Objects: estructura (sin color ni tipografía)

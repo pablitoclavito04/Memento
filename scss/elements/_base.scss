@@ -77,12 +77,6 @@ p a:not([class]) {
     text-underline-offset: 0.2em;
 }
 
-// Foco visible al navegar con el teclado
-:focus-visible {
-    outline: 2px solid var(--colores-primary);
-    outline-offset: 2px;
-}
-
 // Formularios
 // Estilo por defecto de los campos, sin clases. No es un componente:
 // tu Figma no tiene componente de campo.
@@ -114,7 +108,7 @@ textarea {
     }
 
     &:focus-visible {
-        border-color: var(--colores-primary);
+        border-color: var(--colores-focus);
     }
 
     &:disabled {
@@ -225,7 +219,7 @@ select {
             // corte el borde de la lista.
             &:focus-visible {
                 background-color: var(--colores-surface-hover);
-                outline: 2px solid var(--colores-primary);
+                outline: 2px solid var(--colores-focus);
                 outline-offset: -2px;
             }
 
@@ -293,7 +287,7 @@ input[type="checkbox"][role="switch"] {
     }
 
     &:focus-visible {
-        outline: 2px solid var(--colores-primary);
+        outline: 2px solid var(--colores-focus);
         outline-offset: 2px;
     }
 
