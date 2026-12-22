@@ -197,10 +197,14 @@
 }
 
 // Cuando la tabla no cabe en la tarjeta (por ejemplo, las 6 columnas de
-// Mis tareas en un móvil), se puede desplazar en horizontal en vez de cortarse.
+// Mis tareas en un móvil), se puede desplazar en horizontal en vez de cortarse:
+// con el dedo, con la rueda o, con el foco en la tabla, con las flechas.
+// ".tarjeta .tarjeta__desplazable" (dos clases) para ganar al overflow: hidden
+// de .panel-tareas, que se carga después y antes cortaba la tabla.
 @container tarjeta (width < 40rem) {
-    .tarjeta__desplazable {
+    .tarjeta .tarjeta__desplazable {
         display: block;
         overflow-x: auto;
+        overflow-y: hidden;
     }
 }
