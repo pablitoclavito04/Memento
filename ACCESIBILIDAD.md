@@ -1,14 +1,23 @@
 # Auditoría de accesibilidad de Memento.
 
-**Aplicación publicada:**
+**Aplicación publicada:** https://memento-f55m.onrender.com
+
 **Nivel objetivo:** WCAG 2.2 AA
-**Pantallas revisadas:**
-**Navegadores y anchos:**
+
+**Pantallas revisadas:** las del happy path: Bienvenida, Registro (sus tres pasos), Iniciar sesión, Hoy, Mis tareas, Nueva tarea, Editar tarea, Perfil y Ajustes, con sus ventanas (Eliminar tarea, Cerrar sesión y las de la sección Cuenta de Ajustes). Las pantallas de la aplicación, en modo claro y oscuro; Bienvenida, Iniciar sesión y Registro solo tienen modo claro.
+
+**Navegadores y anchos:** Edge y Firefox, en escritorio y con el ancho de un móvil (375 píxeles, desde las herramientas de desarrollo del navegador).
 
 
 ## Barreras.
 
-Qué barreras podrían encontrarse las personas que usan tu aplicación (permanentes, temporales y de situación). 
+Memento está pensada para personas como Inmaculada Aznar (ver el BRIEF), que tiene que acordarse de muchas responsabilidades y usa sobre todo el móvil.
+
+- **Permanente:** una persona ciega que usa un lector de pantalla. En todas las pantallas oía MEMENTO como título, los títulos de pestaña no decían dónde estaba y las tablas de Hoy y Mis tareas no tenían título ni cabeceras correctas. Corregido con un h1 por pantalla, títulos de pestaña con la pantalla delante y caption y cabeceras correctas en las tablas.
+
+- **Temporal:** alguien con una mano escayolada que usa solo el teclado. Tenía que recorrer toda la cabecera y el menú en cada pantalla para llegar al contenido y, con la pantalla estrecha, no podía cerrar la sesión. Corregido con el enlace Saltar al contenido y la ventana de Cerrar sesión visible en pantallas estrechas.
+
+- **De situación:** Inmaculada rellenando un formulario y teniendo que dejarlo a medias por una interrupción. Al volver, en Mis tareas y en el registro no sabía qué campo era cada uno, porque solo estaba el texto de ejemplo, que desaparece al escribir. Corregido con etiquetas visibles.
 
 
 ## Revisión manual.
