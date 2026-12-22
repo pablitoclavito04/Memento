@@ -4,6 +4,7 @@ import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router';
 import { ProveedorIdioma } from './contextos/Idioma.jsx';
 import { ProveedorSesion, useSesion } from './contextos/Sesion.jsx';
 import { ProveedorTareas } from './contextos/Tareas.jsx';
+import SaltarAlContenido from './componentes/SaltarAlContenido.jsx';
 import Tooltips from './componentes/Tooltips.jsx';
 import Desplegables from './componentes/Desplegables.jsx';
 import DisenoAplicacion from './componentes/DisenoAplicacion.jsx';
@@ -49,6 +50,8 @@ export default function App() {
         <BrowserRouter>
             <ProveedorSesion>
                 <ConIdioma>
+                    {/* Lo primero de cada pantalla: el primer Tab llega aquí. */}
+                    <SaltarAlContenido />
                     <Tooltips />
                     <Desplegables />
                     <Routes>

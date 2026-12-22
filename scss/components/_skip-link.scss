@@ -1,0 +1,37 @@
+@use "../tools/mixins" as *;
+
+// Enlace para saltar al contenido (skip-link).
+// Es lo primero de cada pantalla: oculto encima de la página hasta que recibe
+// el foco con el teclado (el primer Tab) y entonces aparece arriba a la
+// izquierda. Lleva al <main id="contenido">, saltándose la cabecera y el menú.
+//
+// <a class="skip-link" href="#contenido">Saltar al contenido</a>
+// ...
+// <main id="contenido"> ... </main>
+.skip-link {
+    // Tokens de componente.
+    --skip-link-fondo: var(--colores-primary);
+    --skip-link-texto: var(--colores-on-primary);
+
+    position: absolute;
+    inset-block-start: var(--espaciado-numero-5); // 8px
+    inset-inline-start: var(--espaciado-numero-5);
+    z-index: 1; // Por encima de la cabecera.
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem; // 44px, objetivo táctil
+    padding: var(--espaciado-numero-5) var(--espaciado-numero-7); // 8px 16px
+    font-weight: var(--peso-de-la-fuente-700);
+    color: var(--skip-link-texto);
+    text-decoration: none;
+    background-color: var(--skip-link-fondo);
+    border-radius: var(--radio-md);
+    // Fuera de la pantalla, por encima, hasta recibir el foco. Sin transición:
+    // aparece al momento (y no molesta a quien prefiere poco movimiento).
+    transform: translateY(-200%);
+
+    &:focus-visible {
+        transform: none;
+        @include focus-ring;
+    }
+}

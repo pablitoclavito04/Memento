@@ -39,7 +39,7 @@ export default function Bienvenida() {
                 </nav>
             </header>
 
-            <main>
+            <main id="contenido">
                 <section className="seccion seccion--destacada seccion--hero seccion--ilustrada grid grid--2">
                     <header className="stack stack--lg">
                         <h1 className="seccion__titulo seccion__titulo--grande">{t('Organiza tus tareas. No vuelvas a olvidarlas.')}</h1>

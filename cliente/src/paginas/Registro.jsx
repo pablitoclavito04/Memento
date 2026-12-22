@@ -195,7 +195,7 @@ export default function Registro() {
     }
 
     return (
-        <main className="center container container--narrow">
+        <main id="contenido" className="center container container--narrow">
             <section className="tarjeta registro">
                 <header className="registro__cabecera">
                     <button className="boton-utilidad registro__atras" type="button" hidden={paso === 0}

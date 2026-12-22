@@ -33,7 +33,7 @@ export default function IniciarSesion() {
     }
 
     return (
-        <main className="center container container--narrow">
+        <main id="contenido" className="center container container--narrow">
             <section className="tarjeta">
                 <header className="tarjeta__cabecera">
                     <p className="u-titulo-xl">MEMENTO</p>

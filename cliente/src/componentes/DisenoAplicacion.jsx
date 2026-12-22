@@ -38,7 +38,7 @@ export default function DisenoAplicacion() {
         <>
             <Cabecera />
             <MenuLateral />
-            <main className="with-sidebar__principal stack stack--xl">
+            <main id="contenido" className="with-sidebar__principal stack stack--xl">
                 <Outlet />
             </main>
             <Pie variante="aplicacion" enlaceSecciones={EnlaceSeccion} />

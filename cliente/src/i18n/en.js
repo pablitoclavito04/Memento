@@ -46,6 +46,7 @@ const EN = {
     'Se abre en una ventana': 'Opens in a window',
     'Ir a la página de bienvenida': 'Go to the welcome page',
     'Cerrar': 'Close',
+    'Saltar al contenido': 'Skip to content',
 
     // --- Títulos de las pestañas ---
     'Bienvenida · Memento': 'Welcome · Memento',
