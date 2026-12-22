@@ -4,7 +4,9 @@
 // La sección actual se marca con aria-current: "page" en su página y "true"
 // en sus subpáginas (Nueva tarea y Editar tarea son de Mis tareas; Ajustes,
 // de Perfil).
-// "Cerrar sesión" pide confirmación en una ventana antes de cerrarla.
+// "Cerrar sesión" pide confirmación en una ventana antes de cerrarla. La
+// ventana va fuera del <nav>: en el móvil el menú se cierra al pulsar el botón,
+// y una ventana dentro de un menú oculto no se ve (y bloquearía la página).
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { useIdioma } from '../contextos/Idioma.jsx';
@@ -42,23 +44,36 @@ export default function MenuLateral() {
         if (valor === 'cerrar') {
             await cerrarSesion();
             navegar('/');
+            return;
+        }
+        // Al volver, el navegador devuelve el foco a "Cerrar sesión". En el
+        // móvil ese botón está dentro del menú, que ya se ha cerrado: el foco
+        // va entonces al botón que abre el menú, para no perderse.
+        const boton = document.querySelector('.cerrar-sesion');
+        if (boton && !boton.checkVisibility()) {
+            const abrirMenu = document.querySelector('.boton-utilidad--menu');
+            if (abrirMenu) {
+                abrirMenu.focus();
+            }
         }
     }
 
     return (
-        <nav className="navegacion-lateral with-sidebar__lateral" id="menu-principal" popover="" aria-label={t('Menú principal')}>
-            <ul className="navegacion-lateral__lista">
-                <Elemento a="/hoy" icono="icon-house" actual={ruta === '/hoy' && 'page'}>{t('Hoy')}</Elemento>
-                <Elemento a="/mis-tareas" icono="icon-list" actual={ruta === '/mis-tareas' ? 'page' : (ruta.startsWith('/tareas') && 'true')}>{t('Mis tareas')}</Elemento>
-                <Elemento a="/perfil" icono="icon-user" actual={ruta === '/perfil' ? 'page' : (ruta === '/ajustes' && 'true')}>{t('Perfil')}</Elemento>
-            </ul>
+        <>
+            <nav className="navegacion-lateral with-sidebar__lateral" id="menu-principal" popover="" aria-label={t('Menú principal')}>
+                <ul className="navegacion-lateral__lista">
+                    <Elemento a="/hoy" icono="icon-house" actual={ruta === '/hoy' && 'page'}>{t('Hoy')}</Elemento>
+                    <Elemento a="/mis-tareas" icono="icon-list" actual={ruta === '/mis-tareas' ? 'page' : (ruta.startsWith('/tareas') && 'true')}>{t('Mis tareas')}</Elemento>
+                    <Elemento a="/perfil" icono="icon-user" actual={ruta === '/perfil' ? 'page' : (ruta === '/ajustes' && 'true')}>{t('Perfil')}</Elemento>
+                </ul>
 
-            {/* Botón y no enlace: no lleva a otra página, abre una ventana. */}
-            <button className="cerrar-sesion" type="button" aria-haspopup="dialog"
-                onClick={function () { cerrarMenu(); setConfirmar(true); }}>
-                <i className="icon-log-out" aria-hidden="true"></i>
-                {t('Cerrar sesión')}
-            </button>
+                {/* Botón y no enlace: no lleva a otra página, abre una ventana. */}
+                <button className="cerrar-sesion" type="button" aria-haspopup="dialog"
+                    onClick={function () { cerrarMenu(); setConfirmar(true); }}>
+                    <i className="icon-log-out" aria-hidden="true"></i>
+                    {t('Cerrar sesión')}
+                </button>
+            </nav>
 
             <Dialogo
                 abierto={confirmar}
@@ -73,6 +88,6 @@ export default function MenuLateral() {
                 <p>{t('¿Seguro que quieres cerrar la sesión?')}</p>
                 <p className="u-texto-secundario">{t('Tus tareas y tus ajustes se quedan guardados. Para volver a entrar tendrás que iniciar sesión con tu nombre de usuario y tu contraseña.')}</p>
             </Dialogo>
-        </nav>
+        </>
     );
 }
