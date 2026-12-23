@@ -133,7 +133,8 @@ export default function Perfil() {
     // tampoco hay nombre, el icono de siempre.
     let avatar = <i className="icon-circle-user" aria-hidden="true"></i>;
     if (foto) {
-        avatar = <img src={foto} alt={t('Tu foto de perfil')} />;
+        // 240 × 240: el tamaño al que se guarda (LADO), el doble de como se ve.
+        avatar = <img src={foto} width={LADO} height={LADO} alt={t('Tu foto de perfil')} />;
     } else if (nombre) {
         avatar = <span className="tarjeta__inicial" aria-hidden="true">{nombre.charAt(0).toUpperCase()}</span>;
     }

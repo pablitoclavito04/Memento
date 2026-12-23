@@ -49,7 +49,7 @@ export default function Bienvenida() {
                         <BotonesAcceso clase="cluster" />
                     </header>
                     <figure>
-                        <img className="seccion__imagen" src="/img/hero-tareas.png" width="958" height="502" alt={t('Ejemplo de la lista de tareas de hoy en Memento: dos tareas realizadas y una pendiente')} />
+                        <img className="seccion__imagen" src="/img/hero-tareas.png" width="958" height="502" fetchPriority="high" alt={t('Ejemplo de la lista de tareas de hoy en Memento: dos tareas realizadas y una pendiente')} />
                     </figure>
                 </section>
 
