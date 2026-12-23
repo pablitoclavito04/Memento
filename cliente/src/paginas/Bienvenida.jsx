@@ -77,7 +77,7 @@ export default function Bienvenida() {
                         <p className="u-texto-secundario">{t('Una vista clara de lo que tienes que hacer y de lo que ya has hecho.')}</p>
                     </header>
                     <figure>
-                        <img className="seccion__imagen" src="/img/vista-tareas.png" width="1246" height="286" alt={t('Tabla de tareas de hoy con estado, hora, nombre de la tarea y acción')} loading="lazy" />
+                        <img className="seccion__imagen" src="/img/vista-tareas.png" width="1231" height="362" alt={t('Tabla de las tareas de hoy con las columnas Hecha, Hora, Tarea y Estado: dos tareas realizadas y una pendiente')} loading="lazy" />
                     </figure>
                 </section>
 
