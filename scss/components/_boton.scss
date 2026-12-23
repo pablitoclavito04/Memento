@@ -89,7 +89,7 @@
 
     // Variante: más compacto (como "Cambiar foto" en el perfil).
     &--pequeno {
-        min-height: 2.5rem; // 40px
+        min-height: 2.75rem; // 44px (objetivo táctil); antes 40px
         padding: var(--espaciado-numero-5) var(--espaciado-numero-7); // 8px 16px
     }
 

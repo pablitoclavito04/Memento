@@ -41,7 +41,7 @@
     &__list {
         display: flex;
         flex-direction: column;
-        gap: var(--espaciado-numero-6); // 12px
+        // Sin hueco: cada enlace ya mide 44px de alto (objetivo táctil).
 
         &--row {
             flex-direction: row;
@@ -52,6 +52,10 @@
     // Enlace del pie. También se usa en <button> (los que abren una ventana de
     // información), por eso se quita el relleno y se alinea a la izquierda.
     &__link {
+        // 44px de alto como mínimo (objetivo táctil), con el texto centrado.
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
         padding: 0;
         text-align: start;
         font-size: var(--tamano-de-fuente-14);
