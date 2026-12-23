@@ -122,6 +122,24 @@ La primera versión de Memento está terminada y funciona de principio a fin:
 
 Queda pendiente publicarla en internet (con la base de datos en MongoDB Atlas).
 
+## Créditos y licencias:
+
+De dónde sale cada imagen, fuente e icono que usa Memento, quién es su autor y con qué licencia se usa.
+
+| Archivo | Origen | Autor | Licencia |
+|---|---|---|---|
+| `cliente/public/img/hero-tareas.png` y `vista-tareas.png` | Capturas de la propia aplicación | Pablo Sanz Aznar | Propias |
+| `cliente/public/img/icono-192.png`, `icono-512.png` y `icono-apple.png` | Iconos de la aplicación, hechos para Memento con la M del logotipo | Pablo Sanz Aznar | Propios |
+| `cliente/public/img/hero-fondo.webp` | [Cuaderno en espiral con lista de tareas manuscrita](https://unsplash.com/es/fotos/un-bloc-de-notas-con-un-boligrafo-encima-pcpsVsyFp_s) (Unsplash) | [Thomas Bormans](https://unsplash.com/es/@thomasbormans) | [Licencia de Unsplash](https://unsplash.com/es/licencia) |
+| `cliente/public/img/llamada-fondo.webp` | [Marca de verificación roja en una caja](https://www.pexels.com/es-es/foto/cajas-rotulador-eleccion-cheque-8850721/) (Pexels) | [Tara Winstead](https://www.pexels.com/es-es/@tara-winstead/) | [Licencia de Pexels](https://www.pexels.com/es-es/license/) |
+| `cliente/public/img/login-fondo.webp` | [Un gradiente de color azul](https://www.pexels.com/es-es/foto/ligero-azul-colorido-de-colores-7135020/) (Pexels) | [Codioful (antes Gradienta)](https://www.pexels.com/es-es/@codioful/) | [Licencia de Pexels](https://www.pexels.com/es-es/license/) |
+| `cliente/public/img/registro-fondo.webp` | [Degradado azul a blanco](https://www.pexels.com/es-es/foto/ligero-arte-creativo-azul-7130505/) (Pexels) | [Codioful (antes Gradienta)](https://www.pexels.com/es-es/@codioful/) | [Licencia de Pexels](https://www.pexels.com/es-es/license/) |
+| Fuentes Inter y Space Mono | [Google Fonts](https://fonts.google.com/) | Rasmus Andersson (Inter) y Colophon Foundry (Space Mono) | [SIL Open Font License 1.1](https://openfontlicense.org/) |
+| Iconos | [Lucide](https://lucide.dev/) | Colaboradores de Lucide | [ISC](https://lucide.dev/license) |
+| Logotipos de X, GitHub y LinkedIn del pie | Trazados de [Simple Icons](https://simpleicons.org/) | Colaboradores de Simple Icons | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/); las marcas pertenecen a sus empresas |
+
+Las fotos de Unsplash y Pexels se pueden usar gratis y modificar sin pedir permiso; se citan aquí igualmente. Ninguna imagen se ha generado con inteligencia artificial.
+
 ## Autor:
 
 Realizado por Pablo Sanz Aznar - Proyecto desarrollado como parte del Ciclo Formativo de Grado Superior de Desarrollo de Aplicaciones Web (DAW).
