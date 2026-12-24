@@ -171,6 +171,8 @@ const EN = {
     'Mañana: {0} a las {1}.': 'Tomorrow: {0} at {1}.',
     'Escribe el nombre de la tarea.': 'Type the task name.',
     'Tarea no encontrada': 'Task not found',
+    'Datos de la tarea': 'Task details',
+    'Tu foto y tus datos': 'Your photo and details',
     'Esta tarea no existe o se ha eliminado.': 'This task doesn’t exist or has been deleted.',
     'Volver a Mis tareas': 'Back to My tasks',
     'Se eliminará la tarea. Esta acción no se puede deshacer.': 'The task will be deleted. This can’t be undone.',

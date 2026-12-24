@@ -116,6 +116,8 @@ export default function FormularioTarea({ modo }) {
 
             <form className="tarjeta" method="post" onSubmit={alEnviar}>
                 <fieldset className="grid grid--2">
+                    {/* El título del grupo de campos, para el lector de pantalla. */}
+                    <legend className="u-visualmente-oculto">{t('Datos de la tarea')}</legend>
                     <p className="stack stack--sm">
                         <label htmlFor="nombre">{t('Nombre de la tarea')}</label>
                         <input type="text" id="nombre" name="nombre" ref={nombre} placeholder={t('Escribe el nombre de la tarea')} maxLength="80" required

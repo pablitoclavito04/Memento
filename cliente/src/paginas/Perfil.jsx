@@ -157,6 +157,8 @@ export default function Perfil() {
                 <h2 className="tarjeta__titulo">{t('Datos personales')}</h2>
 
                 <fieldset className="grid grid--lateral">
+                    {/* El título del grupo de campos, para el lector de pantalla. */}
+                    <legend className="u-visualmente-oculto">{t('Tu foto y tus datos')}</legend>
                     <figure className="tarjeta__foto stack stack--sm">
                         <span className="tarjeta__avatar">{avatar}</span>
                         <figcaption className="stack stack--sm">
