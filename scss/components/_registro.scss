@@ -49,6 +49,14 @@
             background-color var(--duracion-corta) var(--curva-suave),
             scale var(--duracion-corta) var(--curva-suave);
 
+        // El texto oculto de cada paso (Paso 1: correo electrónico...) lo lee solo
+        // el lector de pantalla, pero con el color transparente del punto las
+        // herramientas lo daban como texto sin contraste. Con color normal se
+        // sigue sin ver y deja de dar el aviso.
+        .u-visualmente-oculto {
+            color: var(--colores-text);
+        }
+
         &[data-estado="actual"] {
             background-color: var(--colores-primary);
             scale: 1.3;
