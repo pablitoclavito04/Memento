@@ -48,12 +48,9 @@ export default function TablaTareas({ lista, filas, vacia, etiqueta }) {
                     return (
                         <tr className="fila-tarea" key={tarea.id + fecha}>
                             <td className="fila-tarea__celda">
-                                {/* El <label> agranda la zona que se puede pulsar a 44 × 44. */}
-                                <label className="fila-tarea__casilla">
-                                    <input className="casilla-tarea" type="checkbox" checked={hecha}
-                                        aria-label={formato('Marcar {0} como realizada', [tarea.nombre])}
-                                        onChange={function (evento) { marcar(tarea, fecha, evento.target.checked).catch(function () {}); }} />
-                                </label>
+                                <input className="casilla-tarea" type="checkbox" checked={hecha}
+                                    aria-label={formato('Marcar {0} como realizada', [tarea.nombre])}
+                                    onChange={function (evento) { marcar(tarea, fecha, evento.target.checked).catch(function () {}); }} />
                             </td>
                             {todas && <td className="fila-tarea__celda"><time dateTime={fecha}>{deTexto(fecha).toLocaleDateString(locale)}</time></td>}
                             <td className="fila-tarea__celda"><time dateTime={tarea.hora}>{tarea.hora}</time></td>

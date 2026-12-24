@@ -31,18 +31,6 @@
         }
     }
 
-    // Zona que se puede pulsar alrededor de la casilla (26px): 44 × 44. El margen
-    // negativo compensa los 18px de más para que la fila no cambie de altura.
-    &__casilla {
-        display: inline-grid;
-        place-content: center;
-        min-width: 2.75rem; // 44px
-        min-height: 2.75rem;
-        margin: -0.5625rem; // (26px - 44px) / 2
-        vertical-align: middle;
-        cursor: pointer;
-    }
-
     &__nombre {
         font-weight: var(--peso-de-la-fuente-600);
         text-align: left;

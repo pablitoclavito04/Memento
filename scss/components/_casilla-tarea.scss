@@ -15,6 +15,7 @@
     --casilla-marca: var(--colores-surface);
 
     appearance: none;
+    position: relative; // Para la zona que se puede pulsar (::before).
     display: inline-grid;
     place-content: center;
     flex-shrink: 0;
@@ -25,6 +26,15 @@
     border: 1.5px solid var(--casilla-borde);
     border-radius: var(--radio-sm);
     cursor: pointer;
+
+    // Zona que se puede pulsar: 44 × 44 (la casilla mide 26). Es un pseudoelemento
+    // transparente del propio control, así que un toque en él la marca, sin
+    // etiquetas extra ni mover nada.
+    &::before {
+        content: "";
+        position: absolute;
+        inset: -0.5625rem; // (44px - 26px) / 2 por cada lado
+    }
 
     // La marca (✓) se dibuja con un borde girado.
     &::after {

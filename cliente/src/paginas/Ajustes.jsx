@@ -48,12 +48,9 @@ function Interruptor({ id, icono, nombre, ayuda, describir, marcado, deshabilita
     const idAyuda = describir ? id + '-ayuda' : undefined;
     return (
         <Fila icono={icono} nombre={<label htmlFor={id}>{nombre}</label>} ayuda={ayuda} idAyuda={idAyuda}>
-            {/* El <label> sin texto agranda la zona que se puede pulsar a 44 px de alto. */}
-            <label>
-                <input type="checkbox" role="switch" id={id} name={id} aria-describedby={idAyuda}
-                    checked={marcado} disabled={deshabilitado}
-                    onChange={function (evento) { alCambiar(evento.target.checked); }} />
-            </label>
+            <input type="checkbox" role="switch" id={id} name={id} aria-describedby={idAyuda}
+                checked={marcado} disabled={deshabilitado}
+                onChange={function (evento) { alCambiar(evento.target.checked); }} />
         </Fila>
     );
 }
