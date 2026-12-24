@@ -79,7 +79,8 @@ export default function Dialogo({ abierto, titulo, alCerrar, alEnviar, pie, chil
         >
             <form className="dialogo__contenido" method="dialog" onSubmit={alEnviarFormulario} onKeyDown={alPulsarTecla}>
                 <header className="dialogo__cabecera">
-                    <h2 id={idTitulo}>{titulo}</h2>
+                    {/* Sin título (ventana cerrada y sin contenido) no se pinta: un encabezado vacío no dice nada. */}
+                    {titulo && <h2 id={idTitulo}>{titulo}</h2>}
                     <button className="boton-utilidad dialogo__cerrar" type="submit" value="cancelar" formNoValidate>
                         <i className="icon-x" aria-hidden="true"></i><span className="u-visualmente-oculto">{t('Cerrar')}</span>
                     </button>
