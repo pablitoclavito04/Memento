@@ -77,7 +77,7 @@ const EN = {
     'Marca las tareas como realizadas y consulta su estado en cualquier momento.': 'Mark tasks as done and check their status at any time.',
     'Así se ven tus tareas en Memento': 'This is how your tasks look in Memento',
     'Una vista clara de lo que tienes que hacer y de lo que ya has hecho.': 'A clear view of what you need to do and what you’ve already done.',
-    'Tabla de las tareas de hoy con las columnas Hecha, Hora, Tarea y Estado: dos tareas realizadas y una pendiente': 'Table of today’s tasks with the columns Done, Time, Task and Status: two tasks done and one pending',
+    'Tabla de tareas de hoy: dos realizadas y una pendiente': 'Table of today’s tasks: two done and one pending',
     'Empieza a organizar tus tareas': 'Start organizing your tasks',
     'Crea tu cuenta y deja de depender de la memoria. Memento se encarga de recordarte lo importante.': 'Create your account and stop relying on your memory. Memento takes care of reminding you what matters.',
 
