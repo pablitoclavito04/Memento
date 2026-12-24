@@ -64,7 +64,8 @@ export default function Dialogo({ abierto, titulo, alCerrar, alEnviar, pie, chil
         <dialog
             ref={referencia}
             className="dialogo"
-            aria-labelledby={idTitulo}
+            // Solo apunta al título cuando lo hay: sin título no se pinta el <h2>.
+            aria-labelledby={titulo ? idTitulo : undefined}
             onClose={function () {
                 if (alCerrar) {
                     alCerrar(referencia.current.returnValue);
