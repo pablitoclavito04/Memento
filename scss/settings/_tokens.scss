@@ -181,8 +181,8 @@
     //    Son los que se usan en los componentes.
     // ----------------------------------------------------------------------
 
-    --colores-primary: light-dark(var(--cerulean-600), var(--cerulean-200));           // Color principal de acciones y elementos destacados.
-    --colores-primary-hover: light-dark(var(--cerulean-700), var(--cerulean-100));     // Color de la acción principal al pasar el cursor.
+    --colores-primary: light-dark(var(--cerulean-650), var(--cerulean-100));           // Color principal de acciones y elementos destacados. Antes cerulean-600 y cerulean-200: como texto de enlace daba 6,57:1 y 6,46:1; ahora 7,99:1 y 7,61:1 en el fondo más claro (AAA pide 7:1).
+    --colores-primary-hover: light-dark(var(--cerulean-700), var(--cerulean-50));      // Color de la acción principal al pasar el cursor. En oscuro, un paso más claro que primary.
     --colores-on-primary: light-dark(var(--coral-0), var(--cerulean-900));             // Texto e iconos sobre el color principal.
     --colores-accent: light-dark(var(--coral-400), var(--coral-400));                  // Color de acento para destacar elementos.
     --colores-accent-subtle: light-dark(var(--coral-50), var(--coral-900));            // Fondo suave del color de acento.
@@ -190,14 +190,14 @@
     --colores-background: light-dark(var(--cerulean-50), var(--cerulean-800));         // Fondo general de la aplicación.
     --colores-surface: light-dark(var(--coral-0), var(--frosted-blue-800));            // Fondo de tarjetas, paneles y contenedores.
     --colores-surface-subtle: light-dark(var(--frosted-blue-50), var(--cerulean-750)); // Fondo secundario de superficies.
-    --colores-surface-hover: light-dark(var(--frosted-blue-200), var(--cerulean-600)); // Fondo al pasar el cursor por botones y enlaces claros. Más marcado que surface-subtle.
+    --colores-surface-hover: light-dark(var(--frosted-blue-200), var(--cerulean-650)); // Fondo al pasar el cursor por botones y enlaces claros. Más marcado que surface-subtle. En oscuro era cerulean-600 (el texto daba 6,57:1); con cerulean-650, 7,99:1.
     --colores-text: light-dark(var(--cerulean-850), var(--cerulean-50));               // Color del texto principal.
-    --colores-text-secondary: light-dark(var(--gris-650), var(--cerulean-200));        // Color del texto secundario.
+    --colores-text-secondary: light-dark(var(--gris-700), var(--cerulean-100));        // Color del texto secundario. Antes gris-650 y cerulean-200 (6,44:1 y 6,46:1 en el peor fondo); ahora 7,78:1 y 7,12:1.
     --colores-border: light-dark(var(--cerulean-100), var(--cerulean-650));            // Color de bordes y separadores.
     --colores-focus: light-dark(var(--cerulean-600), var(--cerulean-200));             // Contorno de foco del teclado (elements/_focus.scss). Con el fondo da 6,57:1 en claro y 10,12:1 en oscuro (WCAG pide 3:1).
     --colores-separador: light-dark(var(--cerulean-200), var(--cerulean-400));         // Líneas que separan cabecera, menú lateral y pie: más marcadas que border. En oscuro era cerulean-650 (1,07:1 con la cabecera, no se veía); cerulean-400 da 2:1 con la cabecera y 3,2:1 con el fondo.
-    --colores-success: light-dark(var(--honeydew-800), var(--honeydew-300));           // Color del estado de éxito.
+    --colores-success: light-dark(var(--honeydew-850), var(--honeydew-300));           // Color del estado de éxito. En claro era honeydew-800 (6,13:1 con la tarjeta); con honeydew-850, 9,25:1.
     --colores-success-subtle: light-dark(var(--honeydew-100), var(--honeydew-900));    // Fondo suave del estado de éxito.
-    --colores-danger: light-dark(var(--coral-800), var(--coral-300));                  // Color de errores y acciones destructivas.
+    --colores-danger: light-dark(var(--coral-850), var(--coral-100));                  // Color de errores y acciones destructivas. Antes coral-800 y coral-300 (6,12:1 en el botón de peligro y 4,83:1 en los errores de la tarjeta oscura); ahora 8,15:1 y 7,32:1.
     --colores-danger-subtle: light-dark(var(--coral-100), var(--coral-900));           // Fondo suave de errores y alertas.
 }

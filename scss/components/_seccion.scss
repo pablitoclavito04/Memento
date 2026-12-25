@@ -42,10 +42,11 @@
     // light-dark(), el texto y el velo cambian solos, también si la página
     // está en claro.
     // Sube o baja el % de --seccion-velo para oscurecer más o menos la ilustración.
-    // 80 %: con el 65 % de antes, el texto pequeño se quedaba en 3,3:1 sobre las
-    // zonas claras de la ilustración; con el 80 % pasa de 5,2:1 (WCAG pide 4,5:1).
+    // 85 %: con el 65 % del principio, el texto pequeño se quedaba en 3,3:1 sobre
+    // las zonas claras de la ilustración, y con el 80 % en 6,6:1. Con el 85 % pasa
+    // de 7:1 en el peor píxel, a 1280 y a 375 píxeles (AAA, 1.4.6).
     &--ilustrada {
-        --seccion-velo: color-mix(in oklch, var(--colores-background) 80%, transparent);
+        --seccion-velo: color-mix(in oklch, var(--colores-background) 85%, transparent);
 
         color-scheme: dark;
         color: var(--colores-text); // El color heredado del <body> es el del modo claro.

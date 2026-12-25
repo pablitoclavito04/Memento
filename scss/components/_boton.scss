@@ -78,7 +78,9 @@
     // Sale en las pantallas de Figma aunque no esté en la página de componentes.
     &--peligro {
         --boton-fondo: var(--colores-danger-subtle);
-        --boton-fondo-hover: color-mix(in oklch, var(--colores-danger-subtle), var(--colores-danger) 15%);
+        // Al pasar el cursor, el fondo se oscurece un poco. Con el 15 % el texto
+        // quedaba en 6,26:1 en claro; con el 8 % da 7,12:1 (11,45:1 en oscuro).
+        --boton-fondo-hover: color-mix(in oklch, var(--colores-danger-subtle), var(--colores-danger) 8%);
         --boton-texto: var(--colores-danger);
         --boton-borde: var(--colores-danger);
 
