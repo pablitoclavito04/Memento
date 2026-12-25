@@ -92,3 +92,36 @@ Registro del uso de herramientas de inteligencia artificial durante el desarroll
 - **Qué cambié y por qué:** pedí que me explicara la parte del movimiento antes de darla por buena, porque no la había entendido.
 
 
+### 9. Búsqueda y corrección de los fallos de accesibilidad:
+
+- **Qué pedí:** ayuda para revisar las pantallas del happy path con los criterios WCAG 2.2 AA y  encontrar los fallos.
+
+- **Qué devolvió la IA:** la lista de fallos de cada pantalla con su criterio, su nivel y las correcciones del código.
+
+- **Qué conservé:** el orden de prioridad: primero lo que impedía el happy path y los fallos de nivel A, después los AA y luego los AAA.
+
+- **Qué cambié y por qué:** Pedí deshacer los cambios que no había pedido, dejé el contorno de foco en 2 píxeles y no usé las imágenes de pago que salían en la búsqueda, sino fotos gratuitas de Unsplash y Pexels.
+
+
+### 10. Redacción de ACCESIBILIDAD.md:
+
+- **Qué pedí:** ayuda para redactar el informe de accesibilidad siguiendo la plantilla.
+
+- **Qué devolvió la IA:** los borradores de cada sección, con el criterio, el nivel y el motivo de cada cambio.
+
+- **Qué conservé:** la estructura de la plantilla, las tablas de fallos y de correcciones y el resumen por principios.
+
+- **Qué cambié y por qué:** pedí quitar los datos que no se habían comprobado de verdad, quitar las tablas donde la plantilla no las pedía y ordenar los fallos de nivel A antes que los AA.
+
+
+### 11. Uso de NVDA y comprobaciones en el navegador:
+
+- **Qué pedí:** que me explicara cómo usar el lector de pantalla NVDA y cómo hacer las comprobaciones en el navegador: WAVE, Lighthouse y axe DevTools, los colores forzados, el zoom, el tamaño de la letra y el movimiento reducido.
+
+- **Qué devolvió la IA:** los pasos para instalar y usar NVDA (moverse con Tab y por regiones y copiar lo que anuncia desde el Visualizador de voz) y cómo activar cada comprobación en Edge y en Firefox.
+
+- **Qué conservé:** el orden de las pruebas y la forma de anotar lo que anuncia NVDA en el informe.
+
+- **Qué cambié y por qué:** hice yo las pruebas y pasé las herramientas, y solo anoté en el informe lo que vi en ellas.
+
+
