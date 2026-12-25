@@ -28,6 +28,11 @@ export default function FormularioTarea({ modo }) {
     const [error, setError] = useState('');
     const [enviando, setEnviando] = useState(false);
     const [confirmar, setConfirmar] = useState(false);
+    // Si ya se ha intentado guardar. Chromium da los campos de fecha y hora
+    // vacíos por inválidos desde el principio, y el lector de pantalla decía
+    // "entrada inválida" nada más llegar, sin haber escrito nada. Con
+    // aria-invalid solo se anuncian así después de intentar guardar.
+    const [intentado, setIntentado] = useState(false);
     const nombre = useRef(null);
 
     // Al editar, se rellena en cuanto llega la tarea del servidor.
@@ -114,7 +119,10 @@ export default function FormularioTarea({ modo }) {
                     )}
             </header>
 
-            <form className="tarjeta" method="post" onSubmit={alEnviar}>
+            {/* Si un campo obligatorio está vacío, el navegador no llega a enviar el
+                formulario: avisa con su globo y lanza "invalid" en cada campo, que
+                se recoge aquí (en captura, porque ese evento no sube). */}
+            <form className="tarjeta" method="post" onSubmit={alEnviar} onInvalidCapture={function () { setIntentado(true); }}>
                 <fieldset className="grid grid--2">
                     {/* El título del grupo de campos, para el lector de pantalla. */}
                     <legend className="u-visualmente-oculto">{t('Datos de la tarea')}</legend>
@@ -130,11 +138,13 @@ export default function FormularioTarea({ modo }) {
                     </p>
                     <p className="stack stack--sm">
                         <label htmlFor="fecha">{t('Fecha')}</label>
-                        <input type="date" id="fecha" name="fecha" required value={datos.fecha} onChange={cambiar} />
+                        <input type="date" id="fecha" name="fecha" required value={datos.fecha} onChange={cambiar}
+                            aria-invalid={intentado && !datos.fecha} />
                     </p>
                     <p className="stack stack--sm">
                         <label htmlFor="hora">{t('Hora')}</label>
-                        <input type="time" id="hora" name="hora" required value={datos.hora} onChange={cambiar} />
+                        <input type="time" id="hora" name="hora" required value={datos.hora} onChange={cambiar}
+                            aria-invalid={intentado && !datos.hora} />
                     </p>
                     <p className="stack stack--sm">
                         <label htmlFor="repeticion">{t('Repetición')}</label>
