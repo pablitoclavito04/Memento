@@ -43,6 +43,10 @@ Memento está pensada para personas como Inmaculada Aznar (ver el BRIEF), que ti
 | Bienvenida | El texto pequeño que va sobre las ilustraciones (debajo de Organiza tus tareas y de Empieza a organizar tus tareas) no llega a 4,5:1 en las zonas claras de la imagen: se queda en 3,3:1. Los títulos grandes sí cumplen (4,3:1, piden 3:1). | 1.4.3 Contraste (mínimo) | AA | axe DevTools no pudo calcularlo por la imagen de fondo y lo dejó como dudoso. Lo medí ocultando el texto, capturando la ilustración que queda detrás de cada párrafo y calculando el contraste del color del texto con el píxel más desfavorable, a 1280 y a 375 píxeles. |
 | Hoy, Mis tareas, Perfil, Ajustes, la cabecera y el pie | Varios controles no llegan a los 44 por 44 píxeles que pide el enunciado: los enlaces del pie (21 de alto), las casillas de las tablas (26 por 26), los interruptores de Ajustes (44 por 24), el enlace del logotipo en el móvil (41 de alto) y los botones pequeños como Cambiar foto (42 de alto). Todos superan el mínimo de 24 por 24 de 2.5.8 (AA). | 2.5.5 Tamaño del objetivo | AAA | Midiendo en el navegador el tamaño de cada enlace, botón y campo de todas las pantallas, a 1280 y a 320 píxeles. |
 
+### Resumen por principios.
+
+De los 18 fallos de la revisión manual, 9 son de Operable (títulos de pestaña, enlace para saltar al contenido, teclado en el móvil, propósito de los enlaces, encabezados, foco visible y no tapado y tamaño de los controles), 6 de Perceptible (estructura de las tablas y del menú, texto alternativo, contraste del texto y reajuste a 320 píxeles; el foco de los desplegables, contado en Operable, incumple también el contraste de los controles de este principio), 2 de Comprensible (etiquetas visibles) y 1 de Robusto (un enlace que hacía de botón). Operable es el que más falla porque Memento se diseñó pensando en el ratón y en la pantalla del ordenador: la navegación con teclado, el foco y el uso en el móvil no se habían probado hasta esta auditoría. Las herramientas automáticas encontraron después fallos sobre todo de Perceptible y Robusto (etiquetas, leyendas, referencias ARIA), que son los que se pueden detectar leyendo el código.
+
 ### Prueba sin CSS.
 
 He desactivado los estilos en Firefox (Ver, Estilo de página, Sin estilo) y he leído las pantallas de arriba abajo: se entienden y el contenido sale en el mismo orden que en pantalla.
@@ -143,4 +147,8 @@ Amazon y Memento comparten lo básico bien resuelto: enlace para saltar al conte
 
 ## Pendiente.
 
-Lo que no has podido corregir y por qué.
+- **Los iconos son una fuente (Lucide) y no SVG.** No es un fallo de WCAG, porque todos los iconos llevan aria-hidden y los botones tienen su texto, pero el tema de multimedia pide iconos en SVG y la fuente pesa 216 KB de los 556 de Bienvenida. No lo he hecho porque cambia la forma de pintar los iconos en casi todos los componentes. Se resolvería con un único archivo SVG (sprite) con los unos 30 iconos que se usan y un componente que los pinte con `<svg><use>` y `currentColor`, ahorrando unos 228 KB por pantalla.
+
+- **Las imágenes no tienen `srcset`.** En el móvil se descargan las capturas de Bienvenida al tamaño de escritorio (37 y 24 KB). Con lo poco que pesan no compensa ahora; se resolvería exportando cada captura a 400 y 800 píxeles y añadiendo `srcset` y `sizes`.
+
+- **El foco de las opciones de los desplegables solo se puede personalizar en Chrome y Edge.** En Firefox y Safari la lista abierta es la del sistema, que marca la opción con el foco a su manera y no se puede cambiar con CSS. Se aplicará solo cuando esos navegadores permitan personalizar el `<select>` (`appearance: base-select`), porque la regla ya está escrita.
