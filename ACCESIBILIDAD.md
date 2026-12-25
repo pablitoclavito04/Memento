@@ -128,12 +128,17 @@ Lo que falló: a 320 y a 375 píxeles la tabla de Mis tareas se cortaba y no se 
 
 ## Web real.
 
-**Web analizada:**
+**Web analizada:** la página principal de Amazon (https://www.amazon.es/), recorrida con el teclado en Edge y analizada con axe DevTools.
 
 | Problema | Criterio WCAG | Nivel | Cómo lo detecté |
 |---|---|---|---|
+| El buscador y una de las listas usan atributos ARIA que no les corresponden (por ejemplo, aria-expanded y aria-haspopup en un campo con role="searchbox"), así que el lector de pantalla puede anunciarlos de forma confusa. | 4.1.2 Nombre, función y valor | A | axe DevTools: Los elementos solo deben usar atributos ARIA permitidos (2 elementos, crítico). |
+| En cuatro controles, el texto que se ve no forma parte de su nombre accesible: quien usa el control por voz y dice lo que lee en pantalla no consigue activarlos. | 2.5.3 Etiqueta en el nombre | A | axe DevTools: Los elementos deben tener su texto visible como parte de su nombre accesible (4 elementos). |
+| No hay ningún h1 en la página principal: el primer encabezado es un h2, así que quien salta al h1 con el lector de pantalla no encuentra el título de la página. | 1.3.1 Información y relaciones | A | Revisando los encabezados de la página (HeadingsMap y el inspector). |
+| El espaciado del texto está fijado con estilos en línea en tres elementos, y quien necesita más espacio entre letras, palabras o líneas para leer no puede cambiarlo con sus propios estilos. | 1.4.12 Espaciado del texto | AA | axe DevTools: El espaciado de texto inline debe poder ajustarse mediante hojas de estilo personalizadas (3 elementos). |
+| Al llegar con el teclado al botón de buscar (la lupa), el contorno de foco es naranja sobre el naranja del botón y casi no se distingue. | 1.4.11 Contraste no textual | AA | Recorriendo la página con el teclado: en el sexto Tab, el foco está en la lupa y apenas se nota. |
 
-Comparación con tu aplicación.
+Amazon y Memento comparten lo básico bien resuelto: enlace para saltar al contenido como primer Tab, idioma de la página y un único main. También compartían un tipo de fallo: Memento tenía un indicador de foco sin contraste suficiente en las opciones de los desplegables, como Amazon en la lupa, y un h1 que no describía la pantalla, mientras que Amazon directamente no tiene h1. La diferencia está en cómo se ha corregido: en Memento el foco sale de un único token (colores-focus) con contraste medido en los dos modos, así que no puede quedar un control con un foco distinto, y cada pantalla tiene su propio h1. En Amazon, cada parte de la página resuelve el foco y el ARIA a su manera, y por eso aparecen fallos sueltos en una web tan cuidada.
 
 
 ## Pendiente.
