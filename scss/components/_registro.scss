@@ -66,6 +66,23 @@
             color: var(--colores-on-primary);
             background-color: var(--colores-success);
         }
+
+        // Colores forzados: el color transparente de la marca se pierde, así que
+        // los tres puntos salían con la marca (como si todos los pasos estuvieran
+        // hechos) y sin su fondo. Cada punto lleva un borde; la marca solo se ve
+        // en los hechos, y el actual se rellena con el color de selección.
+        @include colores-forzados {
+            border: 1px solid CanvasText;
+
+            &:not([data-estado="hecho"]) i {
+                visibility: hidden;
+            }
+
+            &[data-estado="actual"] {
+                background-color: Highlight;
+                border-color: Highlight;
+            }
+        }
     }
 
     // Es un <p>, no un encabezado: el <h1> de la pantalla es "Crea tu cuenta".

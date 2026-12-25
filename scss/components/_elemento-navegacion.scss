@@ -38,5 +38,16 @@
         --navegacion-fondo-hover: var(--colores-primary-hover);
         --navegacion-texto: var(--colores-on-primary);
         --navegacion-peso: var(--peso-de-la-fuente-600);
+
+        // Colores forzados: el fondo de color desaparece y el activo solo se
+        // distinguía por la negrita. Se rellena con el color de selección.
+        // forced-color-adjust: none evita que el navegador pinte detrás del
+        // texto una placa del color del fondo de la página, que dejaba el texto
+        // en blanco sobre blanco; los dos colores siguen siendo los del sistema.
+        @include colores-forzados {
+            forced-color-adjust: none;
+            color: HighlightText;
+            background-color: Highlight;
+        }
     }
 }

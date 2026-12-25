@@ -176,6 +176,23 @@
             background-color: var(--tarjeta-progreso);
             border-radius: var(--radio-entero);
         }
+
+        // Colores forzados: la pista y el relleno eran dos fondos y la barra no
+        // se veía. La pista lleva un borde y el relleno el color de selección.
+        @include colores-forzados {
+            height: 0.75rem; // 12px, para que el relleno se vea dentro del borde
+            border: 1px solid CanvasText;
+
+            // Por separado: si van juntos, cada navegador descarta la regla
+            // entera por no entender el seudoelemento del otro.
+            &::-webkit-progress-value {
+                background-color: Highlight;
+            }
+
+            &::-moz-progress-bar {
+                background-color: Highlight;
+            }
+        }
     }
 }
 

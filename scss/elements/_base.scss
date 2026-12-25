@@ -1,3 +1,5 @@
+@use "../tools/mixins" as *;
+
 // ==========================================================================
 // ELEMENTOS
 // Estilo por defecto de las etiquetas HTML, sin clases.
@@ -229,6 +231,18 @@ select {
             }
         }
     }
+
+    // Colores forzados: la flecha de los degradados desaparece y el campo
+    // parecería de texto. Se vuelve a la flecha del propio navegador, que
+    // toma los colores del sistema.
+    @include colores-forzados {
+        background-image: none;
+
+        &,
+        &::picker(select) {
+            appearance: auto;
+        }
+    }
 }
 
 input[type="checkbox"],
@@ -303,6 +317,29 @@ input[type="checkbox"][role="switch"] {
     &:disabled {
         opacity: 0.4;
         cursor: not-allowed;
+    }
+
+    // Colores forzados: la pista y el círculo eran solo fondos de color y el
+    // interruptor desaparecía. La pista lleva un borde y el círculo el color
+    // del texto; encendido, la pista se rellena con el color de selección del
+    // sistema y el círculo pasa a su color de texto, así que se distingue
+    // encendido de apagado también por la forma, no solo por la posición.
+    @include colores-forzados {
+        --interruptor-hueco: 2px; // 1px menos, por el borde
+        border: 1px solid ButtonText;
+
+        &::before {
+            background-color: ButtonText;
+        }
+
+        &:checked {
+            background-color: Highlight;
+            border-color: Highlight;
+
+            &::before {
+                background-color: HighlightText;
+            }
+        }
     }
 }
 

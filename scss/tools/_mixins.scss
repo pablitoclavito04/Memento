@@ -23,3 +23,16 @@
     outline: 2px solid $color;
     outline-offset: 2px;
 }
+
+// Modo de colores forzados (Contraste alto de Windows): el navegador cambia
+// todos los colores por los pocos del tema del sistema, quita las sombras y
+// los fondos de color pasan a ser el fondo de la página. Lo que solo se
+// distinguía por el fondo (interruptores, barra de progreso, elemento activo)
+// necesita aquí un borde o un color del sistema (Canvas, CanvasText,
+// Highlight, HighlightText, ButtonText...), que el navegador sí respeta.
+// Uso: @include colores-forzados { ... }
+@mixin colores-forzados {
+    @media (forced-colors: active) {
+        @content;
+    }
+}
